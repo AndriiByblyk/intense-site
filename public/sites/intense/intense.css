@@ -2170,6 +2170,46 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .ifoot__photo img { transition: none; } }
 .ifoot__nb { white-space: nowrap; } @media (min-width: 1024px) { .ifoot__title { max-width: 14ch; } }
 
+/* Footer contact icons (all sizes): round outline buttons in a row */
+.ifoot__icons { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 2px 0 0; padding: 0; }
+.ifoot__icon {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  color: var(--paper); border: 1px solid rgba(241, 239, 233, 0.22);
+  transition: color 0.25s, border-color 0.25s, background-color 0.25s, transform 0.25s var(--ease-out);
+}
+a.ifoot__icon:hover { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+a.ifoot__icon:active { transform: scale(0.94); }
+a.ifoot__icon:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ifoot__icon.is-todo { color: rgba(241, 239, 233, 0.55); border-style: dashed; cursor: default; }
+@media (max-width: 1023px) { .ifoot__icons { gap: 12px; } .ifoot__icon { width: 48px; height: 48px; } }
+
+/* Footer v3 (phones + tablets): the same invitation, stacked — title, lead,
+   booking button + Instagram, then the facade photo; the compact photo card
+   in the columns goes (the big one replaces it) */
+.ifoot__t-dev { display: none; }
+@media (max-width: 1023px) {
+  .ifoot__t-desk { display: none; }
+  .ifoot__t-dev { display: inline; }
+  .ifoot { padding-top: 80px; }
+  .ifoot__hero { display: flex; flex-direction: column; gap: 36px; padding-bottom: 56px; margin-bottom: 52px; border-bottom: 1px solid var(--line); }
+  .ifoot__invite { display: flex; flex-direction: column; align-items: flex-start; }
+  .ifoot__title { margin-top: 2px; font-size: clamp(40px, 11.2vw, 64px); line-height: 1.02; font-weight: 400; letter-spacing: -0.045em; color: var(--paper); text-wrap: balance; }
+  .ifoot__lead { margin-top: 20px; max-width: 46ch; font-size: 16px; line-height: 1.55; color: rgba(241, 239, 233, 0.7); text-wrap: pretty; }
+  .ifoot__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 30px; }
+  .ifoot__social { font-size: 15px; color: var(--paper); border-bottom: 1px solid rgba(241, 239, 233, 0.25); padding-bottom: 3px; }
+  .ifoot__photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 20px; border: 1px solid var(--line); isolation: isolate; }
+  .ifoot__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; filter: grayscale(1) brightness(0.62) contrast(1.05); }
+  .ifoot__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(11, 10, 7, 0.9)); pointer-events: none; }
+  .ifoot__photo-cap { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; color: var(--paper); font-size: 15px; font-weight: 500; line-height: 1.25; white-space: nowrap; }
+  .ifoot__photo-cap small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: rgba(241, 239, 233, 0.6); }
+  .ifoot__photo-cta { flex: none; padding: 9px 13px; border: 1px solid rgba(184, 164, 108, 0.6); border-radius: 999px; font-size: 14px; white-space: nowrap; color: var(--gold); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background: rgba(11, 10, 7, 0.45); }
+  .ifoot__photo:active .ifoot__photo-cta { background: var(--gold); color: var(--ink); }
+  .ifoot__photo:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .ifoot__place { display: none !important; }
+  .ifoot__mark { margin: 72px 0 56px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .ifoot__photo { aspect-ratio: 16 / 9; } }
+
 /* ---------------------------------------------------------------------
    Booking v2 (bk-*): intro on the left, form on the right; labels above
    the fields, muted placeholders, readable description, inline errors
