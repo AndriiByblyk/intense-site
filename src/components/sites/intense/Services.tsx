@@ -4,6 +4,7 @@ import { SectionMark } from "./motion/SectionMark";
 import { rise } from "./motion/Rise";
 import { Carousel } from "./Carousel";
 import { SvcMorph } from "./SvcMorph";
+import { PriceSheet } from "./PriceSheet";
 import { CATEGORIES, EUR_NOTE, allItems, hasEur } from "./prices";
 
 // Services, as on the reference card:
@@ -124,6 +125,7 @@ export function Services() {
               );
             })}
           </Carousel>
+          <PriceSheet />
         </div>
       </div>
     </section>
