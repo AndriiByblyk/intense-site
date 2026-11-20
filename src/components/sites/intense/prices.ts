@@ -41,7 +41,7 @@ export const CATEGORIES: Category[] = [
     desc: "Здорові ясна — основа будь-якого лікування. Професійна гігієна з PSR-тестом, лікування пародонту й пародонтальна карта, а вдома — правильно підібрані засоби догляду.",
     num: "02",
     title: "Пародонтологія",
-    photo: "clinic-27-uv-closeup",
+    photo: "clinic-41-perio-plaque",
     from: "800 грн",
     groups: [
       {
