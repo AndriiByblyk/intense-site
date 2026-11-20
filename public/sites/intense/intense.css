@@ -1741,6 +1741,14 @@ html { scroll-behavior: smooth; }
 .car--services .car__nav { margin-right: max(32px, (100vw - 1440px) / 2 + 32px); }
 @media (max-width: 767px) { .car--services .car__nav { margin-right: 16px; } }
 .car--services .car__slide > .services__card { width: 100%; height: 100%; }
+/* arrows step through all 7 cards: a spacer after the last one lets it reach
+   the left edge, so the row has one stop per card (7 clicks, then the next
+   click rewinds) instead of stopping when the last card first fits */
+@media (min-width: 768px) {
+  .car--services .car__rail::after {
+    content: ""; flex: 0 0 calc(100cqi - (100cqi - (var(--pv) - 1) * var(--gap)) / var(--pv) - var(--gap));
+  }
+}
 .car--services .car__slide { transition: opacity 0.5s var(--ease-out); }
 .car--services .car__slide.is-partial { opacity: 0.5; cursor: pointer; }
 .car--services .car__slide.is-partial:hover { opacity: 0.75; }
