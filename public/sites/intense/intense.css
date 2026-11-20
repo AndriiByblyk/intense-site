@@ -2071,12 +2071,26 @@ html { scroll-behavior: smooth; }
 
 /* phones: doctors centred too, so the row opens on the third doctor with neighbours on both sides */
 @media (max-width: 767px) {
-  .car--team { --pv: 1.35; --gap: 12px; --c: 1; }
+  .car--team { --pv: 1.16; --gap: 12px; --c: 1; }
   .car--team .car__track {
     padding-inline: calc((100cqi - (100cqi - (var(--pv) - 1) * var(--gap)) / var(--pv)) / 2);
     scroll-padding-inline: calc((100cqi - (100cqi - (var(--pv) - 1) * var(--gap)) / var(--pv)) / 2);
   }
   .car--team .car__slide { scroll-snap-align: center; }
+}
+
+/* devices (phones + tablets): bigger doctor cards, portrait 4:5, and a
+   finer frame — gold hairline on the card in front, soft depth below */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .car--team { --pv: 1.6; --gap: 20px; }
+}
+@media (max-width: 1100px) {
+  .car--team .team-card.dcard { aspect-ratio: 4 / 5; height: auto !important; border-radius: 22px; }
+  .car--team .car__slide.is-active .team-card.dcard {
+    border-color: rgba(184, 164, 108, 0.55);
+    box-shadow: 0 0 0 1px rgba(184, 164, 108, 0.12), 0 18px 48px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(241, 239, 233, 0.08);
+  }
+  .car--team .team-card.dcard { transition: transform 0.5s var(--ease-out), border-color 0.4s, box-shadow 0.4s; }
 }
 
 /* ---------------------------------------------------------------------
