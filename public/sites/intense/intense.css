@@ -1863,6 +1863,18 @@ html { scroll-behavior: smooth; }
   .car--smile .car__slide .case-cap { opacity: 1; }
   .case-cap__title { font-size: 17px; }
 }
+/* phones: service name above the photo, description + story button below */
+.case-head { display: none; }
+@media (max-width: 767px) {
+  .smile-card .case-head {
+    display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px;
+  }
+  .smile-card .case-head .case-cap__num { grid-row: auto; }
+  .smile-card .case-cap > .case-cap__num,
+  .smile-card .case-cap > .case-cap__title { display: none; }
+  .smile-card .case-cap { display: block; margin-top: 12px; }
+  .smile-card .case-cap .case-cap__text { display: block; max-width: none; }
+}
 
 /* Footer: the clinic's corner as a compact photo card that opens Google Maps */
 .ifoot__grid { grid-template-columns: repeat(3, minmax(0, 1fr)) 200px; }

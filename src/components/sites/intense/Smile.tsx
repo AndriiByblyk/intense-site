@@ -25,19 +25,17 @@ export function Smile() {
               Реальні пацієнти INTENSE до та після лікування. Кожну усмішку ми плануємо під обличчя, прикус і
               характер людини — а як саме, розповідає історія кейсу.
             </p>
-            <p className="ismile__how">
-              <span className="ismile__grip" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              Тягніть повзунок: «до» і «після»
-            </p>
           </div>
           {IS_NY && <Garland className="ny-garland--smile" seed={11} />}
           <Carousel name="smile" centreStart={1} clickToFront ignore=".cmp__handle, .smile-slide__btn" label="Галерея усмішок">
             {CASES.map((c, i) => (
               <div className="smile-card" key={c.id}>
+                {/* phones: number + service name above the photo (the caption
+                    below then carries only the description) */}
+                <div className="case-head" aria-hidden="true">
+                  <span className="case-cap__num">{c.id}</span>
+                  <strong className="case-cap__title">{c.title}</strong>
+                </div>
                 <CompareReveal
                   before={`/sites/intense/cases/case-${c.id}-before.webp`}
                   after={`/sites/intense/cases/case-${c.id}-after.webp`}
