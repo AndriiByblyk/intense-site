@@ -80,7 +80,7 @@ export const CATEGORIES: Category[] = [
     desc: "Естетика, що виглядає природно: польовошпатні вініри, реставрації E.max, монолітна безметалева кераміка та коронки з діоксиду цирконію.",
     num: "04",
     title: "Керамічні реставрації",
-    photo: "clinic-40-cabinet",
+    photo: "clinic-42-ceramics-gold",
     from: "270 €",
     groups: [
       {
