@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { openBooking } from "./booking";
+import { openBooking, SEND_FAILED, sendBooking } from "./booking";
 
 // TODO: clinic phone number — when set, a direct "call" link appears in the panel.
 const PHONE: { href: string; label: string } | null = null;
@@ -20,6 +20,8 @@ export function CallButton() {
   const [hint, setHint] = useState(false);
   const [left, setLeft] = useState<number | null>(null); // countdown after submit
   const [error, setError] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
@@ -81,16 +83,24 @@ export function CallButton() {
     return () => window.clearTimeout(t);
   }, [left]);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     const v = inputRef.current?.value ?? "";
     if (!/^(\s*)?(\+)?([- _():=+]?\d[- _():=+]?){9,14}(\s*)?$/.test(v)) {
       setError(true);
       inputRef.current?.focus();
       return;
     }
-    // TODO: send the number to the clinic (Binotel GetCall / Telegram / CRM) — no backend yet.
     setError(false);
+    setFailed(false);
+    setSending(true);
+    const ok = await sendBooking({ kind: "callback", source: "call", phone: v });
+    setSending(false);
+    if (!ok) {
+      setFailed(true);
+      return;
+    }
     setLeft(WAIT);
   };
 
@@ -213,15 +223,16 @@ export function CallButton() {
                     el.value = "+380 " + rest;
                   }
                   if (error) setError(false);
+                  if (failed) setFailed(false);
                 }}
               />
-              <button type="submit" className="qpanel__send">
-                Чекаю дзвінка
+              <button type="submit" className="qpanel__send" disabled={sending} aria-busy={sending}>
+                {sending ? "Надсилаю…" : "Чекаю дзвінка"}
               </button>
             </div>
-            {error && (
-              <span id="qcall-err" className="qpanel__err">
-                Перевірте номер телефону
+            {(error || failed) && (
+              <span id="qcall-err" className="qpanel__err" role="alert">
+                {error ? "Перевірте номер телефону" : SEND_FAILED}
               </span>
             )}
             <div className="qpanel__more">

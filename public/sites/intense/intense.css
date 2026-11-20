@@ -2181,6 +2181,9 @@ html { scroll-behavior: smooth; }
 .bk__field.is-error { border-color: #d98a7a; }
 .bk__field.is-error label { color: #e3a597; }
 .bk__err { font-size: 13px; color: #e3a597; }
+.bk__fail { margin: 22px 0 -8px; line-height: 1.45; }
+.bk__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.bk__submit:disabled, .qpanel__send:disabled { cursor: progress; opacity: 0.7; }
 .bk__submit {
   margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 62px; padding: 0 10px 0 30px; border: 0; border-radius: 999px; cursor: pointer;

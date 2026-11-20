@@ -128,6 +128,8 @@ window.addEventListener("DOMContentLoaded", () => {
     })
 
     window.intenseOpenModal = () => openModal()
+    // SiteScripts.tsx sends the modal form, then calls this.
+    window.intenseBookingSent = () => { closeModal(); openSuccessModal() }
     function openModal() {
         body.style.overflowY = "hidden"
         modal.classList.add('active')

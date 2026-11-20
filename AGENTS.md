@@ -25,5 +25,7 @@ Single-page site for INTENSE Dental Clinic, Uzhhorod (вул. Закарпатс
 
 ## Notes
 - Hero video files keep their names: bump `HERO_V` in `HeroVideo.tsx` whenever they change (30-day CDN cache).
-- The booking form has no delivery channel yet — submissions are not sent anywhere.
+- Booking (block, modal, quick-call button) → `POST /api/booking` → Telegram reception chat. Bot code in
+  `src/lib/reception/*`, webhook `/api/telegram` (status buttons, /start /id /test /help), setup `npm run bot:setup -- <site-url>`.
+  Env: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (comma list), `TELEGRAM_WEBHOOK_SECRET`. Without them forms show a send error.
 - Footer phone / email / Telegram are still placeholders.

@@ -5,11 +5,11 @@ import { Ribbon } from "./season/Ornaments";
 import { riseWords } from "./motion/Rise";
 import { useState } from "react";
 import { IntenseLogo } from "./IntenseLogo";
+import { SEND_FAILED, sendBooking } from "./booking";
 
 // Booking card before the footer. Own markup (bk-*) instead of the theme's
 // contact-form classes, so the theme's form rules don't fight it.
-// NOTE: there is no delivery channel yet — a valid form only shows the thank-you
-// state. Connect it (Telegram bot / email / CRM) before relying on it.
+// A valid form goes to /api/booking → the reception chat in Telegram.
 const PURPOSES = [
   "Консультація",
   "Профілактика та пародонтологічне лікування",
@@ -30,10 +30,14 @@ const PHONE_RE = /^\+?[\d\s()-]{9,18}$/;
 export function Advice() {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    if (sending) return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const name = String(f.get("full-name") ?? "").trim();
     const phone = String(f.get("phone") ?? "").trim();
     const purpose = String(f.get("purpose") ?? "");
@@ -47,7 +51,23 @@ export function Advice() {
       document.getElementById(`bk-${firstBad}`)?.focus();
       return;
     }
-    e.currentTarget.reset();
+    setSending(true);
+    setFailed(false);
+    const ok = await sendBooking({
+      kind: "booking",
+      source: "block",
+      name,
+      phone,
+      purpose,
+      doctor: String(f.get("doctor") ?? ""),
+      website: String(f.get("website") ?? ""),
+    });
+    setSending(false);
+    if (!ok) {
+      setFailed(true);
+      return;
+    }
+    form.reset();
     setSent(true);
   };
 
@@ -152,8 +172,15 @@ export function Advice() {
                   </select>
                   {errors.purpose && <span className="bk__err" id="bk-purpose-err">{errors.purpose}</span>}
                 </div>
-                <button type="submit" className="bk__submit">
-                  <span>Запланувати консультацію</span>
+                {/* honeypot: hidden from people, bots fill it */}
+                <input className="bk__hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                {failed && (
+                  <p className="bk__err bk__fail" role="alert">
+                    {SEND_FAILED}
+                  </p>
+                )}
+                <button type="submit" className="bk__submit" disabled={sending} aria-busy={sending}>
+                  <span>{sending ? "Надсилаємо…" : "Запланувати консультацію"}</span>
                   <span className="bk__submit-arrow" aria-hidden="true">
                     →
                   </span>
