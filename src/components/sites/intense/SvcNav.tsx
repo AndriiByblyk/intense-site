@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { CATEGORIES } from "./prices";
 
 // All seven directions at a glance, above the service cards: a row of
-// numbered tabs with the lowest price on desktop, wrapped chips on devices.
+// pill buttons (name + lowest price on desktop). The active pill has a gold
+// border with a flowing gradient; a sheen runs across the pills in a wave.
 // A click scrolls the carousel to that card; scrolling the carousel moves the
 // highlight (the Carousel's `carousel:change` / `carousel:goto` events).
 export function SvcNav() {
@@ -31,10 +32,10 @@ export function SvcNav() {
             <button
               type="button"
               className={`svc-nav__item${i === active ? " is-active" : ""}`}
+              style={{ "--i": i } as React.CSSProperties}
               aria-current={i === active ? "true" : undefined}
               onClick={() => go(i)}
             >
-              <span className="svc-nav__num">{c.num}</span>
               <span className="svc-nav__name">{c.short}</span>
               <span className="svc-nav__from">від {c.from}</span>
             </button>
