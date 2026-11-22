@@ -48,8 +48,9 @@ export function Smile() {
                   <strong className="case-cap__title">{c.title}</strong>
                   <span className="case-cap__text">{c.caption}</span>
                 </div>
-                {/* "Story" pill: gold ≡ mark, label, arrow. Opens the case story. */}
-                <button type="button" className="smile-slide__btn case-btn" data-modal={`modal-history-${i + 1}`}>
+                {/* "Story" pill: gold ≡ mark, label, arrow. Opens the case story.
+                    Only for cases the clinic has written a story for. */}
+                {c.story && <button type="button" className="smile-slide__btn case-btn" data-modal={`modal-history-${i + 1}`}>
                   <span className="case-btn__mark" aria-hidden="true">
                     <i />
                     <i />
@@ -57,7 +58,7 @@ export function Smile() {
                   </span>
                   <span className="case-btn__label">Історія кейсу</span>
                   <span className="case-btn__arrow" aria-hidden="true">→</span>
-                </button>
+                </button>}
               </div>
             ))}
           </Carousel>

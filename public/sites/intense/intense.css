@@ -1692,6 +1692,11 @@ html { scroll-behavior: smooth; }
   }
 }
 .history-modal__block--todo p { color: rgba(241, 239, 233, 0.6); font-style: italic; }
+/* Case story steps: numbered with gold indices, same size as the story text */
+.history-modal__steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 12px; }
+.history-modal__steps li { counter-increment: step; display: grid; grid-template-columns: 2.2em 1fr; font-size: 18px; line-height: 24px; color: rgba(241, 239, 233, 0.82); }
+.history-modal__steps li::before { content: counter(step, decimal-leading-zero); color: var(--gold); font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) { .history-modal__steps li { font-size: 14px; line-height: 20px; } .history-modal__steps { gap: 10px; } }
 .smile-card .case-btn .case-btn__label { text-transform: none !important; letter-spacing: 0.01em !important; font-weight: 600 !important; }
 
 /* =====================================================================

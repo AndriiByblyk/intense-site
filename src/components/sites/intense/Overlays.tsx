@@ -63,7 +63,7 @@ export function Overlays() {
       </div>
     </div>
   </div>
-  {CASES.map((c, i) => (
+  {CASES.map((c, i) => c.story && (
     <div className="modal-bg" id={`modal-history-${i + 1}`} key={c.id}>
       <div className="modal history-modal">
         <div className="modal-close modal-history-close" />
@@ -71,11 +71,27 @@ export function Overlays() {
           <h3 className="history-modal__title">{c.title}</h3>
           <div className="history-modal__scroll-wrapper">
             <div className="history-modal__text">
-              <div className="history-modal__block history-modal__block--todo">
+              <div className="history-modal__block">
                 <div className="history-modal__block-label">
                   <span>історія кейсу</span>
                 </div>
-                <p>Текст кейсу потрібно узгодити з клінікою.</p>
+                <p>{c.story.lead}</p>
+              </div>
+              {c.story.steps && (
+                <div className="history-modal__block">
+                  <div className="history-modal__block-label">
+                    <span>етапи</span>
+                  </div>
+                  <ol className="history-modal__steps">
+                    {c.story.steps.map((s) => <li key={s}>{s}</li>)}
+                  </ol>
+                </div>
+              )}
+              <div className="history-modal__block">
+                <div className="history-modal__block-label">
+                  <span>результат</span>
+                </div>
+                <p>{c.story.result}</p>
               </div>
             </div>
           </div>
