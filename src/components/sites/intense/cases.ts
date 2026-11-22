@@ -11,8 +11,18 @@ export type CaseStory = {
   result: string;
 };
 
+// Gallery filter. Labels follow the service names (03 Терапевтичне лікування,
+// 04 Керамічні реставрації, 02 Профілактика): smile makeovers → aesthetics.
+export const CASE_DIRS = [
+  { id: "aesthetic", label: "Естетика усмішки" },
+  { id: "restoration", label: "Терапія та реставрації" },
+  { id: "hygiene", label: "Гігієна" },
+] as const;
+export type CaseDir = (typeof CASE_DIRS)[number]["id"];
+
 export type SmileCase = {
   id: string;
+  dir: CaseDir;
   title: string;
   caption: string;
   story?: CaseStory;
@@ -21,21 +31,25 @@ export type SmileCase = {
 export const CASES: readonly SmileCase[] = [
   {
     id: "01",
+    dir: "aesthetic",
     title: "Повна реабілітація усмішки",
     caption: "Нова форма, колір і висота прикусу на обох щелепах — усмішка знову повна та рівна.",
   },
   {
     id: "02",
+    dir: "aesthetic",
     title: "Гармонія форми",
     caption: "Вирівняли контури й пропорції передніх зубів — природний блиск без «штучної» білизни.",
   },
   {
     id: "03",
+    dir: "aesthetic",
     title: "Оновлення реставрацій",
     caption: "Замість старих реставрацій — рівна лінія різців і тон, що пасує до обличчя.",
   },
   {
     id: "04",
+    dir: "aesthetic",
     title: "Світла природна усмішка",
     caption: "Колір і форма в гармонії: рівний ряд і світлий відтінок, що виглядає по-справжньому.",
   },
@@ -43,6 +57,7 @@ export const CASES: readonly SmileCase[] = [
   // onto the after photo so the slider lines up.
   {
     id: "05",
+    dir: "aesthetic",
     title: "Рівний ряд і світлий тон",
     caption: "Вирівняли довжину й контури передніх зубів і висвітлили тон — лінія усмішки повторює лінію губ.",
   },
@@ -54,6 +69,7 @@ export const CASES: readonly SmileCase[] = [
   // without renaming files that browsers keep cached for 30 days.
   {
     id: "06",
+    dir: "aesthetic",
     title: "Керамічні вініри",
     caption: "Відновили естетику й функцію зубів натуральною керамікою — усмішка виглядає природно.",
     story: {
@@ -74,31 +90,37 @@ export const CASES: readonly SmileCase[] = [
   // (first and last of its three stages).
   {
     id: "08",
+    dir: "aesthetic",
     title: "Нова форма і колір",
     caption: "Рівні краї замість сколів і світлий тон — усмішка стала ширшою та яскравішою.",
   },
   {
     id: "09",
+    dir: "aesthetic",
     title: "Відновлення передніх зубів",
     caption: "Повернули різцям довжину й контури, прибрали плями — однорідний колір і природний блиск.",
   },
   {
     id: "10",
+    dir: "aesthetic",
     title: "Рівний світлий ряд",
     caption: "Вирівняли контури й колір передніх зубів — усмішка рівна від ікла до ікла.",
   },
   {
     id: "11",
+    dir: "restoration",
     title: "Реставрація зуба",
     caption: "Пролікували карієс під кофердамом і відновили жувальну поверхню — форма й колір як у власного зуба.",
   },
   {
     id: "12",
+    dir: "restoration",
     title: "Реставрація жувальних зубів",
     caption: "Замінили старі пломби й пролікували карієс — відтворили природний рельєф жувальних зубів.",
   },
   {
     id: "07",
+    dir: "hygiene",
     title: "Професійна гігієна",
     caption: "Прибрали наліт і зубний камінь — чисті зуби, здорові ясна й відчуття «нових зубів».",
     story: {

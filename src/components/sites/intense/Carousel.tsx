@@ -77,6 +77,22 @@ export function Carousel({
     [n, leftFor],
   );
 
+  // Outside controls (the services directions bar) jump with a
+  // `carousel:goto` event ({ detail: { index } }) on the root.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const onGoto = (e: Event) => {
+      const i = (e as CustomEvent<{ index: number }>).detail?.index;
+      if (typeof i === "number") {
+        moved.current = true;
+        goTo(i);
+      }
+    };
+    root.addEventListener("carousel:goto", onGoto);
+    return () => root.removeEventListener("carousel:goto", onGoto);
+  }, [goTo]);
+
   // Work out the active slide and which slides are fully on screen.
   useEffect(() => {
     const track = trackRef.current;
@@ -280,7 +296,8 @@ export function Carousel({
         </div>
       </div>
 
-      <div className="car__nav">
+      {/* nothing to step through with a single slide (filtered gallery) */}
+      <div className="car__nav" hidden={n < 2}>
         <button
           type="button"
           className="car__arrow"

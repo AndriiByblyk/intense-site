@@ -87,12 +87,12 @@ window.addEventListener("DOMContentLoaded", () => {
             }
         })
     })
-    simileBtns.forEach((item) => {
-        item.addEventListener('click', (e) => {
-            const btn = e.target.closest('.smile-slide__btn, .smile-card__tooltip');
-            const modalId = btn.dataset.modal;
-            openHistoryModal(document.getElementById(modalId))
-        })
+    // delegated: the gallery re-renders its cards when a direction filter changes
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest && e.target.closest('.smile-slide__btn[data-modal]')
+        if (!btn) return
+        const target = document.getElementById(btn.dataset.modal)
+        if (target) openHistoryModal(target)
     })
     simileTooltips.forEach((item) => {
         item.addEventListener('click', (e) => {

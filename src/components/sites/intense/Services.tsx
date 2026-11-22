@@ -5,6 +5,7 @@ import { rise } from "./motion/Rise";
 import { Carousel } from "./Carousel";
 import { SvcMorph } from "./SvcMorph";
 import { PriceSheet } from "./PriceSheet";
+import { SvcNav } from "./SvcNav";
 import { CATEGORIES, EUR_NOTE, allItems, hasEur } from "./prices";
 
 // Services, as on the reference card:
@@ -44,6 +45,7 @@ export function Services() {
               Від першої консультації до повної реабілітації. Наведіть на картку, щоб побачити ціни.
             </p>
           </div>
+          <SvcNav />
           <Carousel name="services" className="services__cards" nudge clickPeek morph label="Послуги та ціни">
             {CATEGORIES.map((c) => {
               const n = allItems(c).length;
