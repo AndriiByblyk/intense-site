@@ -125,8 +125,19 @@ export function Carousel({
     };
     track.addEventListener("touchstart", onTouchStart, { passive: true });
     track.addEventListener("touchend", onTouchEnd, { passive: true });
+    // A smooth programmatic scroll (arrows, dots, click-to-front) can stop a
+    // few dozen px short of the snap point while the morph runs, and the
+    // browser does not re-snap it. When a scroll ends off-centre, finish it.
+    const onScrollEnd = () => {
+      measure();
+      if (!isCentred()) return;
+      const want = leftFor(activeRef.current);
+      const max = track.scrollWidth - track.clientWidth;
+      const target = Math.max(0, Math.min(max, want));
+      if (Math.abs(track.scrollLeft - target) > 2) track.scrollTo({ left: target, behavior: "smooth" });
+    };
     track.addEventListener("scroll", onScroll, { passive: true });
-    track.addEventListener("scrollend", measure);
+    track.addEventListener("scrollend", onScrollEnd);
     // keep the node this effect subscribed to, so cleanup unsubscribes the same one
     const rail = railRef.current;
     rail?.addEventListener("animationend", measure);
@@ -142,7 +153,7 @@ export function Carousel({
     measure();
     return () => {
       track.removeEventListener("scroll", onScroll);
-      track.removeEventListener("scrollend", measure);
+      track.removeEventListener("scrollend", onScrollEnd);
       rail?.removeEventListener("animationend", measure);
       track.removeEventListener("pointerdown", onUser);
       track.removeEventListener("touchstart", onUser);

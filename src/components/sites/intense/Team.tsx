@@ -6,7 +6,8 @@ import { ScrollWords } from "./ScrollWords";
 import { Carousel } from "./Carousel";
 import { DOCTORS, STAFF } from "./staff";
 
-// Doctors slider + a smaller "Команда" row (administrator, assistants).
+// One carousel: doctors first (tap opens details), then the staff
+// (administrator, assistants) as plain cards without details.
 // Card: colour portrait + name/role. Tap/click opens it: the photo changes to
 // a second shot (another pose, B/W) and the facts slide up. Data in team.ts.
 export function Team() {
@@ -26,7 +27,7 @@ export function Team() {
             />
           </div>
           {IS_NY && <Garland className="ny-garland--team" seed={19} />}
-          <Carousel name="team" centreStart={1} morph clickToFront ignore=".dcard__book" label="Лікарі INTENSE">
+          <Carousel name="team" centreStart={1} morph clickToFront ignore=".dcard__book" label="Лікарі та команда INTENSE">
             {DOCTORS.map((d, i) => (
               <article
                 key={d.id}
@@ -82,27 +83,30 @@ export function Team() {
                 </div>
               </article>
             ))}
-          </Carousel>
-          <div className="crew" aria-labelledby="crew-title">
-            <h3 className="crew__title" id="crew-title">
-              Команда, яка зустріне вас у клініці
-            </h3>
-            <ul className="crew__list">
-              {STAFF.map((m) => (
-                <li className="crew__item" key={m.name}>
-                  <span className="crew__photo">
-                    {m.photo ? (
-                      <img src={`/sites/intense/team/${m.photo}`} alt={`${m.name}, ${m.role}`} loading="lazy" decoding="async" />
-                    ) : (
-                      <span className="crew__mono" aria-hidden="true">{m.initials}</span>
-                    )}
+            {/* Staff after the doctors: same card, no details, not clickable */}
+            {STAFF.map((m) => (
+              <article key={m.name} className="team-card dcard dcard--staff" aria-label={`${m.name}, ${m.role}`}>
+                {m.photo ? (
+                  <img
+                    className="dcard__img dcard__img--main"
+                    src={`/sites/intense/team/${m.photo}`}
+                    alt={`${m.name}, ${m.role}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span className="dcard__mono" aria-hidden="true">
+                    <span>{m.initials}</span>
                   </span>
-                  <span className="crew__name">{m.name}</span>
-                  <span className="crew__role">{m.role}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+                )}
+                <span className="dcard__shade" aria-hidden="true" />
+                <div className="dcard__body">
+                  <p className="dcard__role">{m.role}</p>
+                  <h4 className="dcard__name">{m.name}</h4>
+                </div>
+              </article>
+            ))}
+          </Carousel>
         </div>
       </div>
     </section>

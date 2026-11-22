@@ -213,7 +213,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (teamSlider) {
         teamSlider.addEventListener('click', (e) => {
             const card = e.target.closest('.dcard')
-            if (!card) return
+            if (!card || card.classList.contains('dcard--staff')) return
             const book = e.target.closest('.dcard__book')
             if (book) {
                 e.stopPropagation()
