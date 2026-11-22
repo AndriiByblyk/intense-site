@@ -7,6 +7,7 @@ import { About } from "@/components/sites/intense/About";
 import { Services } from "@/components/sites/intense/Services";
 import { Smile } from "@/components/sites/intense/Smile";
 import { Team } from "@/components/sites/intense/Team";
+import { Reviews } from "@/components/sites/intense/Reviews";
 import { Advice } from "@/components/sites/intense/Advice";
 import { Footer } from "@/components/sites/intense/Footer";
 import { Overlays } from "@/components/sites/intense/Overlays";
@@ -99,6 +100,7 @@ export default function Home() {
         <About />
         <Services />
         <Smile />
+        <Reviews />
         <Team />
         <Advice />
       </main>
