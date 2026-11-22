@@ -2390,3 +2390,44 @@ html.is-price-open { overflow: hidden; }
   .psheet__name, .psheet__group b { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .psheet[open], .psheet[open]::backdrop { animation: none; } }
+
+/* ── Team: doctor without a photo yet (initials card) ───────────────────── */
+.dcard__mono {
+  position: absolute; inset: 0; z-index: -2; display: grid; place-items: center;
+  background:
+    radial-gradient(120% 80% at 50% 20%, rgba(184, 164, 108, 0.14), transparent 60%),
+    repeating-linear-gradient(180deg, transparent 0 46px, rgba(241, 239, 233, 0.035) 46px 47px),
+    var(--ink-2);
+}
+.dcard__mono span {
+  margin-top: -18%;
+  font-size: clamp(72px, 9vw, 128px); font-weight: 300; letter-spacing: 0.06em; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(184, 164, 108, 0.75);
+}
+
+/* ── Team: "Команда" row under the doctors (administrator, assistants) ──── */
+.crew { margin-top: clamp(48px, 6vw, 88px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); }
+.crew__title {
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+  font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; line-height: 1.25; color: var(--paper);
+}
+.crew__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+.crew__item { display: grid; gap: 4px; min-width: 0; }
+.crew__photo {
+  position: relative; display: block; aspect-ratio: 4 / 5; margin-bottom: 12px; overflow: hidden;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--ink-2);
+}
+.crew__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: transform 1.2s var(--ease-out); }
+@media (hover: hover) { .crew__item:hover .crew__photo img { transform: scale(1.03); } }
+.crew__mono {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(120% 80% at 50% 20%, rgba(184, 164, 108, 0.12), transparent 60%), var(--ink-2);
+  font-size: clamp(44px, 5vw, 72px); font-weight: 300; letter-spacing: 0.06em;
+  color: transparent; -webkit-text-stroke: 1px rgba(184, 164, 108, 0.7);
+}
+.crew__name { font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; line-height: 1.25; color: var(--paper); overflow-wrap: anywhere; }
+.crew__role { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.4; color: var(--gold); }
+@media (max-width: 767px) {
+  .crew__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .crew__role { font-size: 11px; letter-spacing: 0.1em; }
+}

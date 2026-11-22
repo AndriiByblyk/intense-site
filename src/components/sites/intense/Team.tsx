@@ -4,23 +4,11 @@ import { Decor } from "./motion/Decor";
 import { SectionMark } from "./motion/SectionMark";
 import { ScrollWords } from "./ScrollWords";
 import { Carousel } from "./Carousel";
+import { DOCTORS, STAFF } from "./staff";
 
-// Doctors only (sorted from "Фото лікарі + команда"; assistants, the
-// administrator and group shots are not in this slider).
+// Doctors slider + a smaller "Команда" row (administrator, assistants).
 // Card: colour portrait + name/role. Tap/click opens it: the photo changes to
-// a second shot (another pose, B/W) and the description slides up.
-// TODO: real names, roles and descriptions — placeholders until the clinic
-// sends them.
-const DOCTORS = [
-  { id: "1", name: "Ім’я Прізвище", role: "Лікар-стоматолог" },
-  { id: "2", name: "Ім’я Прізвище", role: "Лікар-стоматолог" },
-  { id: "3", name: "Ім’я Прізвище", role: "Лікар-стоматолог" },
-  { id: "4", name: "Ім’я Прізвище", role: "Лікар-стоматолог" },
-  { id: "5", name: "Ім’я Прізвище", role: "Лікар-стоматолог" },
-];
-
-const PLACEHOLDER_FACTS = ["Спеціалізація — додамо.", "Досвід — додамо.", "Освіта та курси — додамо."];
-
+// a second shot (another pose, B/W) and the facts slide up. Data in team.ts.
 export function Team() {
   return (
     <section className="team" id="section-team">
@@ -38,7 +26,7 @@ export function Team() {
             />
           </div>
           {IS_NY && <Garland className="ny-garland--team" seed={19} />}
-          <Carousel name="team" centreStart={2} morph clickToFront ignore=".dcard__book" label="Лікарі INTENSE">
+          <Carousel name="team" centreStart={1} morph clickToFront ignore=".dcard__book" label="Лікарі INTENSE">
             {DOCTORS.map((d, i) => (
               <article
                 key={d.id}
@@ -48,20 +36,28 @@ export function Team() {
                 aria-expanded="false"
                 aria-label={`${d.name}, ${d.role}: показати опис`}
               >
-                <img
-                  className="dcard__img dcard__img--main"
-                  src={`/sites/intense/team/doc-${d.id}.webp`}
-                  alt={`${d.name}, ${d.role}`}
-                  loading={i < 3 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-                <img
-                  className="dcard__img dcard__img--alt"
-                  src={`/sites/intense/team/doc-${d.id}-alt.webp`}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
+                {d.photo ? (
+                  <>
+                    <img
+                      className="dcard__img dcard__img--main"
+                      src={`/sites/intense/team/doc-${d.photo}.webp`}
+                      alt={`${d.name}, ${d.role}`}
+                      loading={i < 3 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                    <img
+                      className="dcard__img dcard__img--alt"
+                      src={`/sites/intense/team/doc-${d.photo}-alt.webp`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </>
+                ) : (
+                  <span className="dcard__mono" aria-hidden="true">
+                    <span>{d.initials}</span>
+                  </span>
+                )}
                 <span className="dcard__shade" aria-hidden="true" />
                 <span className="dcard__toggle" aria-hidden="true">
                   <i />
@@ -73,11 +69,12 @@ export function Team() {
                   <div className="dcard__more">
                     <div className="dcard__more-inner">
                       <ul className="dcard__facts">
-                        {PLACEHOLDER_FACTS.map((f) => (
+                        <li>{d.fullName}</li>
+                        {d.facts.map((f) => (
                           <li key={f}>{f}</li>
                         ))}
                       </ul>
-                      <button type="button" className="dcard__book">
+                      <button type="button" className="dcard__book" data-doctor={d.name}>
                         Записатися до лікаря <span aria-hidden="true">→</span>
                       </button>
                     </div>
@@ -86,6 +83,26 @@ export function Team() {
               </article>
             ))}
           </Carousel>
+          <div className="crew" aria-labelledby="crew-title">
+            <h3 className="crew__title" id="crew-title">
+              Команда, яка зустріне вас у клініці
+            </h3>
+            <ul className="crew__list">
+              {STAFF.map((m) => (
+                <li className="crew__item" key={m.name}>
+                  <span className="crew__photo">
+                    {m.photo ? (
+                      <img src={`/sites/intense/team/${m.photo}`} alt={`${m.name}, ${m.role}`} loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="crew__mono" aria-hidden="true">{m.initials}</span>
+                    )}
+                  </span>
+                  <span className="crew__name">{m.name}</span>
+                  <span className="crew__role">{m.role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

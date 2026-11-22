@@ -34,7 +34,7 @@ export function Smile() {
                 {/* phones: number + service name above the photo (the caption
                     below then carries only the description) */}
                 <div className="case-head" aria-hidden="true">
-                  <span className="case-cap__num">{c.id}</span>
+                  <span className="case-cap__num">{String(i + 1).padStart(2, "0")}</span>
                   <strong className="case-cap__title">{c.title}</strong>
                 </div>
                 <CompareReveal
@@ -44,7 +44,7 @@ export function Smile() {
                 />
                 {/* Case caption: over the photo's top-left on desktop, under it on phones */}
                 <div className="smile-slide__text case-cap">
-                  <span className="case-cap__num">{c.id}</span>
+                  <span className="case-cap__num">{String(i + 1).padStart(2, "0")}</span>
                   <strong className="case-cap__title">{c.title}</strong>
                   <span className="case-cap__text">{c.caption}</span>
                 </div>

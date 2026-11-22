@@ -1,4 +1,5 @@
 import { CASES } from "./cases";
+import { DOCTORS } from "./staff";
 
 export function Overlays() {
   return (
@@ -23,7 +24,7 @@ export function Overlays() {
               </div>
               <div className="row-data">
                 <div className="select-wrapper">
-                  <select className="wpcf7-form-control wpcf7-select" aria-invalid="false" name="doctor"><option value="">Вибір лікаря</option><option value="Будь-який лікар">Будь-який лікар — підберемо</option></select>
+                  <select className="wpcf7-form-control wpcf7-select" aria-invalid="false" name="doctor"><option value="">Вибір лікаря</option><option value="Будь-який лікар">Будь-який лікар — підберемо</option>{DOCTORS.map((d) => <option key={d.id} value={d.name}>{d.name}</option>)}</select>
                 </div>
               </div>
               <div className="row-data">

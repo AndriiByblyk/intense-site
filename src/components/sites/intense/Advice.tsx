@@ -5,6 +5,7 @@ import { Ribbon } from "./season/Ornaments";
 import { riseWords } from "./motion/Rise";
 import { useState } from "react";
 import { IntenseLogo } from "./IntenseLogo";
+import { DOCTORS } from "./staff";
 import { SEND_FAILED, sendBooking } from "./booking";
 
 // Booking card before the footer. Own markup (bk-*) instead of the theme's
@@ -148,6 +149,11 @@ export function Advice() {
                   <label htmlFor="bk-doctor">Лікар</label>
                   <select id="bk-doctor" name="doctor" defaultValue="">
                     <option value="">Будь-який — підберемо</option>
+                    {DOCTORS.map((d) => (
+                      <option key={d.id} value={d.name}>
+                        {d.name}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div className={`bk__field bk__field--select${errors.purpose ? " is-error" : ""}`}>

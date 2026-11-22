@@ -1,0 +1,62 @@
+// Clinic staff, as given by the clinic on 22 Nov 2026.
+// Photos: Сергій = 107A3406 (doc-3), Еліна = 107A9418/9953 (doc-5, her name
+// tag reads «Еліна Вікторівна, лікар стоматолог»), Володимир = 107A3273,
+// Олеся = 107A3390, Таїсія = 107A3285. No confirmed photo yet for Олександр
+// and Стас: their cards show initials. (doc-1 = an unnamed man with curly
+// hair, doc-4 = «Іван, асистент» by his tag: both not on the clinic's list.)
+
+export type Doctor = {
+  id: string;
+  /** Short name on the card and in the booking selects. */
+  name: string;
+  fullName: string;
+  role: string;
+  facts: readonly string[];
+  /** `team/doc-<photo>.webp` + `-alt`; no photo → initials card. */
+  photo?: string;
+  initials: string;
+};
+
+export const DOCTORS: readonly Doctor[] = [
+  {
+    id: "kolyadyuk",
+    name: "Еліна Колядюк",
+    fullName: "Колядюк Еліна Вікторівна",
+    role: "Лікар-стоматолог",
+    facts: ["Пародонтологія", "Досвід — понад 5 років"],
+    photo: "5",
+    initials: "ЕК",
+  },
+  {
+    id: "payonk",
+    name: "Сергій Пайонк",
+    fullName: "Пайонк Сергій Сергійович",
+    role: "Головний лікар",
+    facts: ["Ортопед, хірург", "Досвід — понад 10 років"],
+    photo: "3",
+    initials: "СП",
+  },
+  {
+    id: "kostenko",
+    name: "Олександр Костенко",
+    fullName: "Костенко Олександр Євгенійович",
+    role: "Лікар-стоматолог",
+    facts: ["Ортодонт", "Досвід — понад 10 років"],
+    initials: "ОК",
+  },
+];
+
+export type StaffMember = {
+  name: string;
+  role: string;
+  /** file in /sites/intense/team/; none → initials */
+  photo?: string;
+  initials: string;
+};
+
+export const STAFF: readonly StaffMember[] = [
+  { name: "Олеся Медяник", role: "Адміністратор", photo: "staff-olesia.webp", initials: "ОМ" },
+  { name: "Володимир Деяк", role: "Старший асистент", photo: "staff-volodymyr.webp", initials: "ВД" },
+  { name: "Таїсія", role: "Асистент стоматолога", photo: "staff-taisiia.webp", initials: "Т" },
+  { name: "Стас", role: "Асистент стоматолога", initials: "С" },
+];

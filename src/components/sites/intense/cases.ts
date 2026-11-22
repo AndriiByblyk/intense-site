@@ -49,6 +49,9 @@ export const CASES: readonly SmileCase[] = [
   // Added 22 Nov from the clinic's material. 06 = IMG_3879 (stacked
   // before/after, from Сергій Пайонк), halves aligned on the lips. 07 = the
   // frontal «CASE · Профілактична гігієна» card. Stories = the clinic's texts.
+  // `id` names the image files; the number on the card is the position in
+  // this list, so cases can be grouped (smiles → restorations → hygiene)
+  // without renaming files that browsers keep cached for 30 days.
   {
     id: "06",
     title: "Керамічні вініри",
@@ -63,6 +66,36 @@ export const CASES: readonly SmileCase[] = [
       ],
       result: "Бездоганна усмішка, яка виглядає абсолютно природно та додає впевненості.",
     },
+  },
+  // Added 22 Nov (second batch). Titles/captions are my wording from what the
+  // photos show, except «Реставрація зуба» (the clinic's label on the card).
+  // 08 = IMG_4229 / IMG_4240, 09 = IMG_3391 (upper arch, stacked),
+  // 10 = після-2.png (stacked), 11 = IMG_2736 (rubber dam), 12 = Кейс 1.jpg
+  // (first and last of its three stages).
+  {
+    id: "08",
+    title: "Нова форма і колір",
+    caption: "Рівні краї замість сколів і світлий тон — усмішка стала ширшою та яскравішою.",
+  },
+  {
+    id: "09",
+    title: "Відновлення передніх зубів",
+    caption: "Повернули різцям довжину й контури, прибрали плями — однорідний колір і природний блиск.",
+  },
+  {
+    id: "10",
+    title: "Рівний світлий ряд",
+    caption: "Вирівняли контури й колір передніх зубів — усмішка рівна від ікла до ікла.",
+  },
+  {
+    id: "11",
+    title: "Реставрація зуба",
+    caption: "Пролікували карієс під кофердамом і відновили жувальну поверхню — форма й колір як у власного зуба.",
+  },
+  {
+    id: "12",
+    title: "Реставрація жувальних зубів",
+    caption: "Замінили старі пломби й пролікували карієс — відтворили природний рельєф жувальних зубів.",
   },
   {
     id: "07",

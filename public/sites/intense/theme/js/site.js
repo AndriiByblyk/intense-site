@@ -214,9 +214,13 @@ window.addEventListener("DOMContentLoaded", () => {
         teamSlider.addEventListener('click', (e) => {
             const card = e.target.closest('.dcard')
             if (!card) return
-            if (e.target.closest('.dcard__book')) {
+            const book = e.target.closest('.dcard__book')
+            if (book) {
                 e.stopPropagation()
                 openModal()
+                // preselect this doctor in the booking window
+                const sel = document.querySelector('#modal select[name="doctor"]')
+                if (sel && book.dataset.doctor) sel.value = book.dataset.doctor
                 return
             }
             toggleDoc(card)
