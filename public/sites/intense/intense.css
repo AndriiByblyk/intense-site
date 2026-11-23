@@ -2803,8 +2803,9 @@ body:has(.hmsg.is-open) .qcall { opacity: 0; pointer-events: none; }
   .ihero .main__inner { padding-bottom: 22px; }
 }
 @media (max-width: 767px) {
-  .ihero .main__inner { justify-content: flex-end; padding-bottom: 16px; }
-  .ihero .main-top { margin: 0 0 18px; }
+  /* title in the upper half (user, 23 Nov 2026); line + buttons at the bottom */
+  .ihero .main__inner { justify-content: space-between; padding-bottom: 16px; }
+  .ihero .main-top { margin: clamp(28px, 9svh, 96px) 0 18px; }
   .main-bottom.ihero__bottom { gap: 20px; }
   .ihero__bottom .ihero__sub { padding-right: 66px; }
   .ihero__cta { gap: 10px; }
@@ -2815,3 +2816,23 @@ body:has(.hmsg.is-open) .qcall { opacity: 0; pointer-events: none; }
      hero is on screen, so it never covers the hero line */
   .qcall { bottom: 84px; }
 }
+
+/* ── Audit fixes, 23 Nov 2026 ───────────────────────────────────────────── */
+/* messengers open: the floating contact button really steps aside (its
+   entrance animation held opacity at 1, so the earlier rule did nothing) */
+body:has(.hmsg.is-open) .qcall { animation: none; opacity: 0; visibility: hidden; pointer-events: none; }
+/* messenger labels: solid, readable over any frame of the video */
+.hmsg__label { background: #0e0d09; border-color: rgba(184, 164, 108, 0.25); }
+/* tap targets on phones ≥ 40 px */
+@media (max-width: 767px) {
+  .svc-nav__item, .svc-nav__extra .psheet__open { min-height: 40px; }
+  .case-filter__chip { min-height: 40px; }
+  .smile-card .smile-slide__btn.case-btn,
+  .smile .swiper-slide.swiper-slide-active .smile-slide__btn.case-btn { height: 40px !important; }
+  .ifoot__social { display: inline-block; padding: 10px 0 6px; }
+}
+/* carousel dots: same look, a finger-sized hit area */
+.car__dot { position: relative; }
+.car__dot::after { content: ""; position: absolute; inset: -12px -5px; }
+/* smallest text on the page */
+.rvm__reply span { font-size: 11px; }

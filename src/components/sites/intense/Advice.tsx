@@ -6,6 +6,7 @@ import { riseWords } from "./motion/Rise";
 import { useState } from "react";
 import { IntenseLogo } from "./IntenseLogo";
 import { DOCTORS } from "./staff";
+import { PURPOSES } from "./purposes";
 import { SEND_FAILED, sendBooking } from "./booking";
 import { ArrowIcon } from "./ArrowIcon";
 
@@ -13,18 +14,7 @@ import { ArrowIcon } from "./ArrowIcon";
 // the doctor list shows each doctor's specialisation). Own markup (bk-*) instead of the theme's
 // contact-form classes, so the theme's form rules don't fight it.
 // A valid form goes to /api/booking → the reception chat in Telegram.
-const PURPOSES = [
-  "Консультація",
-  "Профілактика та пародонтологічне лікування",
-  "Ортопедичне лікування",
-  "Терапевтичне лікування",
-  "Ендодонтичне лікування",
-  "Ортодонтичне лікування",
-  "Хірургічне лікування",
-  "Обстеження та діагностика",
-  "Лікування м’язової та суглобової дисфункції",
-  "Не впевнений/-а, що саме мені потрібно",
-];
+
 
 type Errors = Partial<Record<"name" | "phone" | "purpose", string>>;
 

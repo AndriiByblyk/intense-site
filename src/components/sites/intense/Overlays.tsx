@@ -1,5 +1,6 @@
 import { CASES } from "./cases";
 import { DOCTORS } from "./staff";
+import { PURPOSES } from "./purposes";
 
 export function Overlays() {
   return (
@@ -17,19 +18,19 @@ export function Overlays() {
                 <span>зручний час</span>
               </h3>
               <div className="row-data">
-                <input size={40} maxLength={400} className="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="Ім’я та прізвище" defaultValue="" type="text" name="full-name" />
+                <input size={40} maxLength={400} className="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="Ім’я та прізвище" aria-label="Ім’я та прізвище" autoComplete="name" defaultValue="" type="text" name="full-name" />
               </div>
               <div className="row-data">
-                <input size={40} maxLength={400} className="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel" aria-required="true" aria-invalid="false" placeholder="Номер телефону" defaultValue="" type="tel" name="phone" />
+                <input size={40} maxLength={400} className="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel" aria-required="true" aria-invalid="false" placeholder="Номер телефону" aria-label="Номер телефону" autoComplete="tel" inputMode="tel" defaultValue="" type="tel" name="phone" />
               </div>
               <div className="row-data">
                 <div className="select-wrapper">
-                  <select className="wpcf7-form-control wpcf7-select" aria-invalid="false" name="doctor"><option value="">Вибір лікаря</option><option value="Будь-який лікар">Будь-який лікар — підберемо</option>{DOCTORS.map((d) => <option key={d.id} value={d.name}>{`${d.name} — ${d.spec.toLowerCase()}`}</option>)}</select>
+                  <select className="wpcf7-form-control wpcf7-select" aria-invalid="false" aria-label="Лікар" name="doctor"><option value="">Вибір лікаря</option><option value="Будь-який лікар">Будь-який лікар — підберемо</option>{DOCTORS.map((d) => <option key={d.id} value={d.name}>{`${d.name} — ${d.spec.toLowerCase()}`}</option>)}</select>
                 </div>
               </div>
               <div className="row-data">
                 <div className="select-wrapper">
-                  <select className="wpcf7-form-control wpcf7-select wpcf7-validates-as-required" aria-required="true" aria-invalid="false" name="purpose"><option value="">Мета Вашого візиту</option><option value="Консультація">Консультація</option><option value="Профілактика та парадонтологічне лікування">Профілактика та парадонтологічне лікування</option><option value="Ортопедичне лікування">Ортопедичне лікування</option><option value="Терапевтичне лікування">Терапевтичне лікування</option><option value="Ендодонтичне лікування">Ендодонтичне лікування</option><option value="Ортодонтичне лікування">Ортодонтичне лікування</option><option value="Хірургічне лікування">Хірургічне лікування</option><option value="Обстеження та діагностика">Обстеження та діагностика</option><option value="Лікування м'язової та суглобової дисфункції">Лікування м'язової та суглобової дисфункції</option><option value="Не впевнений/-а, що саме мені потрібно">Не впевнений/-а, що саме мені потрібно</option></select>
+                  <select className="wpcf7-form-control wpcf7-select wpcf7-validates-as-required" aria-required="true" aria-invalid="false" aria-label="Мета візиту" name="purpose"><option value="">Мета Вашого візиту</option>{PURPOSES.map((p) => <option key={p} value={p}>{p}</option>)}</select>
                 </div>
               </div>
               <div className="form__btns">
