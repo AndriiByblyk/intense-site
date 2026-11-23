@@ -3083,3 +3083,6 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .ifoot__photo:hover img { filter: brightness(0.96) saturate(1) !important; }
 .ifoot__place img { filter: brightness(0.86) !important; }
 .ifoot__place:hover img { filter: brightness(0.96) !important; }
+/* reviews mosaic photos (23 Nov 2026): 107A3120 top-left, 107A3553 bottom-right */
+.rvm__img--envelope { object-position: 45% 42%; }
+.rvm__img--reception { object-position: 50% 52%; }
