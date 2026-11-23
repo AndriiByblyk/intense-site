@@ -6,6 +6,7 @@ import { Carousel } from "./Carousel";
 import { SvcMorph } from "./SvcMorph";
 import { PriceSheet } from "./PriceSheet";
 import { SvcNav } from "./SvcNav";
+import { PriceScroll } from "./PriceScroll";
 import { CATEGORIES, EUR_NOTE, allItems, hasEur } from "./prices";
 
 // Services, as on the reference card:
@@ -48,6 +49,7 @@ export function Services() {
             </p>
           </div>
           <SvcNav extra={<PriceSheet />} />
+          <PriceScroll />
           <Carousel name="services" className="services__cards" nudge clickPeek morph label="Послуги та ціни">
             {CATEGORIES.map((c) => {
               const n = allItems(c).length;
@@ -103,6 +105,10 @@ export function Services() {
                   <div className="svc__bottom">
                     <p className="svc__desc">{c.desc}</p>
 
+                    {/* price list scrolls inside the card: a gold rail on the right shows
+                        where you are and can be dragged; a fade + "гортайте" while
+                        there is more below (PriceScroll.tsx) */}
+                    <div className="svc__scroll">
                     <div className="svc__prices">
                       {c.groups.map((g, gi) => (
                         <div className="svc__group" key={gi}>
@@ -122,6 +128,13 @@ export function Services() {
                         </div>
                       ))}
                       {hasEur(c) && <p className="svc__note">* {EUR_NOTE}</p>}
+                    </div>
+                    <span className="svc__rail" aria-hidden="true">
+                      <i />
+                    </span>
+                    <span className="svc__more" aria-hidden="true">
+                      <b>Гортайте ↓</b>
+                    </span>
                     </div>
                   </div>
                   <span className="sr-only">{n} позицій у прайсі</span>

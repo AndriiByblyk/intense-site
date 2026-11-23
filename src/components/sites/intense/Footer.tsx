@@ -49,6 +49,9 @@ export function Footer() {
               <MagneticButton>Запланувати візит</MagneticButton>
               <ContactButton />
               <a className="ifoot__social" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
+                <span className="ifoot__social-ico" aria-hidden="true">
+                  <ContactIcon id="instagram" />
+                </span>
                 @intense.dental.clinic <span aria-hidden="true">↗</span>
               </a>
             </div>

@@ -2703,10 +2703,6 @@ a.hmsg__item:focus-visible .hmsg__ico { outline: 2px solid var(--gold); outline-
   background: radial-gradient(80% 60% at 100% 0%, rgba(184, 164, 108, 0.16), transparent 60%), #f1efe9;
 }
 .rvm--light > .container { padding-top: clamp(56px, 6vw, 96px); padding-bottom: clamp(56px, 6vw, 96px); }
-.rvm__strip {
-  height: 46px; background: #0b0a07 url("/sites/intense/theme/images/divider-bars.svg") repeat-x center / 72px 14px;
-  border-block: 1px solid rgba(184, 164, 108, 0.35);
-}
 .rvm--light .section-label span { color: var(--rv-ink); opacity: 0.55; }
 .rvm--light .rvm__title { color: var(--rv-ink); }
 .rvm--light .rvm__title em { color: var(--rv-accent); }
@@ -2730,7 +2726,6 @@ a.hmsg__item:focus-visible .hmsg__ico { outline: 2px solid var(--gold); outline-
 .rvm--light .rvm__btn { color: var(--rv-ink); border-color: rgba(11, 10, 7, 0.22); }
 .rvm--light .section-label img { filter: brightness(0.75); }
 @media (max-width: 767px) {
-  .rvm__strip { height: 34px; background-size: 60px 12px; }
   .rvm--light .rvm__list { margin-inline: -16px; }
 }
 /* the next block (doctors) starts after the strip, not glued to it */
@@ -2811,8 +2806,6 @@ body:has(.hmsg.is-open) .qcall { opacity: 0; pointer-events: none; }
 .rvm__card.is-photo img { transition: transform 1.2s var(--ease-out); }
 @media (hover: hover) { .rvm__card.is-photo:hover img { transform: scale(1.04); } }
 
-/* the ≡ strips: a touch slimmer */
-.rvm__strip { height: 38px; background-size: 64px 12px; }
 @media (max-width: 767px) {
   .rvm__score .rvm__score-num { font-size: 40px; }
   .rvm--light .rvm__score { padding: 12px 12px 12px 18px; gap: 14px; }
@@ -2820,7 +2813,6 @@ body:has(.hmsg.is-open) .qcall { opacity: 0; pointer-events: none; }
   .rvm--light .rvm__text p { font-size: 16px; }
   .rvm__slide.is-featured .rvm__text p { font-size: 18px; }
   .rvm__quote { font-size: 72px; }
-  .rvm__strip { height: 30px; background-size: 54px 10px; }
 }
 .rvm--light .rvm__score > .rvm__score-go { color: var(--gold); font-size: inherit; }
 .rvm__who .rvm__avatar { grid-column: 1; grid-row: 1 / span 2; }
@@ -2931,4 +2923,63 @@ body:has(.hmsg.is-open) .qcall { animation: none; opacity: 0; visibility: hidden
   .modal--bk .bk__field input, .modal--bk .bk__field select { font-size: 17px; }
   .modal--bk .bk__field--select::after { top: 44px; }
   .modal--bk .bk__submit { margin-top: 18px; min-height: 54px; }
+}
+
+/* ── Service cards: price list with a gold rail (23 Nov 2026) ───────────── */
+.svc__desc, .svc__scroll { grid-area: 1 / 1; }
+.svc__scroll { position: relative; align-self: end; min-width: 0; }
+.svc__scroll .svc__prices { padding-right: 22px; margin-right: 0; scrollbar-width: none; }
+.svc__scroll .svc__prices::-webkit-scrollbar { display: none; }
+.svc__rail {
+  position: absolute; top: 4px; bottom: 4px; right: 0; width: 18px; display: none;
+  cursor: grab; touch-action: none; opacity: 0; transition: opacity 0.4s;
+}
+.svc__rail::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; border-radius: 2px; background: rgba(241, 239, 233, 0.14); }
+.svc__rail i {
+  position: absolute; left: 50%; width: 4px; margin-left: -2px; border-radius: 4px; background: var(--gold);
+  height: var(--thumb-h, 30%); top: calc(var(--thumb, 0) * (100% - var(--thumb-h, 30%)));
+  box-shadow: 0 0 10px rgba(216, 197, 142, 0.45); transition: width 0.2s, margin 0.2s;
+}
+.svc__rail.is-drag { cursor: grabbing; }
+.svc__rail.is-drag i, .svc__rail:hover i { width: 6px; margin-left: -3px; }
+.svc__scroll.has-more .svc__rail { display: block; }
+/* fade + "Гортайте ↓" while more is below */
+.svc__more {
+  position: absolute; left: 0; right: 22px; bottom: 0; display: none; justify-content: center; align-items: flex-end;
+  height: 64px; padding-bottom: 4px; cursor: pointer; opacity: 0; pointer-events: none;
+  background: linear-gradient(transparent, rgba(11, 10, 7, 0.92) 70%);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold);
+  transition: opacity 0.35s;
+}
+.svc__scroll.has-more .svc__more { display: flex; }
+.svc__scroll.is-end .svc__more { opacity: 0 !important; pointer-events: none !important; }
+/* rail and hint only when the prices are showing */
+.services .svc.is-open .svc__rail, .services .svc:focus-visible .svc__rail,
+.services .svc.is-open .svc__more, .services .svc:focus-visible .svc__more { opacity: 1; pointer-events: auto; transition-delay: 0.3s; }
+@media (hover: hover) and (pointer: fine) {
+  .services .svc:hover .svc__rail, .services .svc:hover .svc__more { opacity: 1; pointer-events: auto; transition-delay: 0.3s; }
+}
+@media (max-width: 767px) {
+  .svc__rail { width: 24px; right: -4px; }
+}
+
+/* footer invite: Instagram link with its icon */
+.ifoot__social { display: inline-flex; align-items: center; gap: 10px; }
+.ifoot__social-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(184, 164, 108, 0.45); color: var(--gold); transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+.ifoot__social-ico svg { width: 18px; height: 18px; }
+@media (hover: hover) { .ifoot__social:hover .ifoot__social-ico { background: var(--gold); border-color: var(--gold); color: var(--ink); } }
+
+/* the fade lets the finger through (scroll anywhere in the list); only the
+   "Гортайте" label itself is a button */
+.services .svc .svc__more { pointer-events: none !important; }
+.svc__more b { font: inherit; padding: 6px 10px; cursor: pointer; pointer-events: none; }
+.services .svc.is-open .svc__scroll:not(.is-end) .svc__more b,
+.services .svc:focus-visible .svc__scroll:not(.is-end) .svc__more b { pointer-events: auto; }
+@media (hover: hover) and (pointer: fine) { .services .svc:hover .svc__scroll:not(.is-end) .svc__more b { pointer-events: auto; } }
+/* the fade is the list itself dissolving (no dark box over the photo) */
+.svc__more { background: none; height: auto; padding-bottom: 2px; }
+.svc__more b { padding: 6px 12px; border-radius: 999px; background: rgba(11, 10, 7, 0.78); border: 1px solid rgba(184, 164, 108, 0.4); font-size: 11px; }
+.svc__scroll.has-more:not(.is-end) .svc__prices {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 72px), transparent);
 }

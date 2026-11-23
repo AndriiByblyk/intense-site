@@ -190,7 +190,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)')
     document.querySelectorAll('.services__card').forEach((card) => {
         card.addEventListener('click', (e) => {
-            if (canHover.matches || e.target.closest('.group-btns, .svc__all, .svc__prices')) return
+            if (canHover.matches || e.target.closest('.group-btns, .svc__all, .svc__prices, .svc__rail, .svc__more')) return
             const wasOpen = card.classList.contains('is-open')
             document.querySelectorAll('.services__card.is-open').forEach((c) => c.classList.remove('is-open'))
             if (!wasOpen) card.classList.add('is-open')

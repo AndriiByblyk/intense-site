@@ -12,8 +12,8 @@ import { ArrowIcon } from "./ArrowIcon";
 // become a swipe slider with a 01/05 counter and arrows (native scroll-snap).
 // Texts are short on purpose (reviewsData.ts), so there is no "read more" and
 // every card keeps the same height in its row.
-// 23 Nov 2026: light block (paper ground, ink type) framed by the brandbook's
-// ≡ strip at the top and bottom edge — `rvm--light`; drop the class to go dark.
+// 23 Nov 2026: light block (paper ground, ink type) — `rvm--light`; drop the
+// class to go dark. (The ≡ strips at its edges were removed: too intrusive.)
 function Stars({ value }: { value: number }) {
   return (
     <span className="rvm-stars" role="img" aria-label={`${value} з 5`}>
@@ -88,8 +88,6 @@ export function Reviews() {
 
   return (
     <section className="rvm rvm--light" id="section-reviews">
-      {/* brandbook motif ≡ as a narrow strip between blocks (top and bottom edge) */}
-      <div className="rvm__strip" aria-hidden="true" />
       <div className="container">
         <div className="rvm__head">
           <div className="section-label" data-reveal>
@@ -180,7 +178,6 @@ export function Reviews() {
           </div>
         </div>
       </div>
-      <div className="rvm__strip" aria-hidden="true" />
     </section>
   );
 }
