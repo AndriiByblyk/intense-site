@@ -3118,3 +3118,20 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   .car--smile .smile-card { position: relative; }
   .car--smile .smile-card .smile-slide__btn.case-btn { position: absolute !important; top: 49px !important; right: 10px; margin: 0; background: rgba(11, 10, 7, 0.72) !important; }
 }
+
+/* ── Service price lists fit the card (23 Nov 2026): only 05 (surgery) needs
+   to scroll. The list may grow up to just under the title, rows a bit tighter. */
+.svc__prices { max-height: calc(100% + 0px); }
+.services .svc .svc__scroll .svc__prices { max-height: var(--svc-list-h, 420px); }
+.svc__prices li { padding: 7px 0; }
+.svc__group + .svc__group { margin-top: 10px; }
+.svc__prices > :last-child, .svc__group:last-child ul li:last-child { margin-bottom: 0; }
+.svc__note { margin-top: 6px; }
+@media (max-width: 767px) { .services .svc .svc__scroll .svc__prices { max-height: var(--svc-list-h, 370px); } }
+/* small phones: slightly tighter price rows so 06 fits too */
+@media (max-width: 420px) {
+  .svc__prices li { padding: 6px 0; font-size: 13.5px; gap: 10px; }
+  .svc__name small { font-size: 11.5px; }
+  .svc__gtitle { margin-bottom: 0; }
+}
+@media (max-width: 420px) { .services .services__card.svc { min-height: 560px; } }

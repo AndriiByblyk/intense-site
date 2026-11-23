@@ -17,11 +17,21 @@ export function PriceScroll() {
       const rail = box.querySelector<HTMLElement>(".svc__rail");
       const more = box.querySelector<HTMLElement>(".svc__more b");
       if (!list || !rail) continue;
+      // room from the bottom of the card up to just under the title
+      const card = box.closest<HTMLElement>(".svc");
+      const title = card?.querySelector<HTMLElement>(".svc__titlerow, .svc__title");
+      const fit = () => {
+        if (!card || !title) return;
+        const room = box.getBoundingClientRect().bottom - title.getBoundingClientRect().bottom - 18;
+        if (room > 120) box.style.setProperty("--svc-list-h", `${Math.floor(room)}px`);
+      };
+      fit();
       const update = () => {
         const max = list.scrollHeight - list.clientHeight;
         const h = list.scrollHeight ? list.clientHeight / list.scrollHeight : 1;
-        box.classList.toggle("has-more", max > 4);
-        box.classList.toggle("is-end", list.scrollTop >= max - 4);
+        // rows slide in by 8 px while closed: ignore that much
+        box.classList.toggle("has-more", max > 12);
+        box.classList.toggle("is-end", list.scrollTop >= max - 12);
         box.style.setProperty("--thumb-h", `${Math.max(h * 100, 12).toFixed(2)}%`);
         box.style.setProperty("--thumb", max > 0 ? (list.scrollTop / max).toFixed(4) : "0");
       };
@@ -56,8 +66,14 @@ export function PriceScroll() {
       rail.addEventListener("pointercancel", up);
       rail.addEventListener("click", stop);
       more?.addEventListener("click", step);
-      const ro = new ResizeObserver(update);
+      const ro = new ResizeObserver(() => {
+        fit();
+        update();
+      });
       ro.observe(list);
+      if (card) ro.observe(card);
+      // the open/close transition changes the rows' offset: measure again after it
+      card?.addEventListener("transitionend", update);
       update();
       offs.push(() => {
         list.removeEventListener("scroll", update);
@@ -68,6 +84,7 @@ export function PriceScroll() {
         rail.removeEventListener("click", stop);
         more?.removeEventListener("click", step);
         ro.disconnect();
+        card?.removeEventListener("transitionend", update);
       });
     }
     return () => offs.forEach((f) => f());
