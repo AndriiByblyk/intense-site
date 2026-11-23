@@ -57,7 +57,7 @@ export function Overlays() {
           <span>за довіру</span>
         </h3>
         <div className="success-modal__text">
-          <img src="/sites/intense/theme/images/mark.svg" alt="link" />
+          <b className="sl-bars" aria-hidden="true"><i /><i /><i /></b>
           <span>Наш Менеджер зв’яжеться з вами,</span>
           <span className="text-opacity">щоб підібрати зручний час консультації.</span>
         </div>

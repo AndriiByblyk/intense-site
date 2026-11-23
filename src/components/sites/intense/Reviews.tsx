@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SectionMark } from "./motion/SectionMark";
 import { GOOGLE_REVIEWS, REVIEWS } from "./reviewsData";
+import { ArrowIcon } from "./ArrowIcon";
 
 // Patient reviews (between the smile gallery and the doctors). Layout taken
 // from the lab copy (intense-lab, reference nova-dental), in our type only:
@@ -29,6 +30,18 @@ function Arrow({ dir }: { dir: "prev" | "next" }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       {dir === "prev" ? <path d="M19 12H5m6-6-6 6 6 6" /> : <path d="M5 12h14m-6-6 6 6-6 6" />}
+    </svg>
+  );
+}
+
+// Google "G" as a single-colour outline mark (brand-neutral on our palette).
+function GoogleMark() {
+  return (
+    <svg className="rvm-g" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3ZM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Zm-5.6-8c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Zm5.6-8c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4 5.6-4Z"
+      />
     </svg>
   );
 }
@@ -90,10 +103,15 @@ export function Reviews() {
             <div className="rvm__sub" data-reveal>
               <p>Комфорт. Довіра. Результат. Саме про це розповідають наші пацієнти.</p>
               <a className="rvm__score" href={GOOGLE_REVIEWS.url} target="_blank" rel="noopener noreferrer">
-                <b>{GOOGLE_REVIEWS.rating}</b>
-                <Stars value={5} />
-                <span>
-                  {GOOGLE_REVIEWS.count} відгуків у Google <span aria-hidden="true">↗</span>
+                <b className="rvm__score-num">{GOOGLE_REVIEWS.rating}</b>
+                <span className="rvm__score-side">
+                  <Stars value={5} />
+                  <span className="rvm__score-count">
+                    <GoogleMark /> {GOOGLE_REVIEWS.count} відгуків у Google
+                  </span>
+                </span>
+                <span className="rvm__score-go" aria-hidden="true">
+                  <ArrowIcon size={18} />
                 </span>
               </a>
             </div>
@@ -104,13 +122,19 @@ export function Reviews() {
           <div className="rvm__slide is-photo is-wide" data-reveal>
             <div className="rvm__card is-photo">
               <img src="/sites/intense/reviews/micro.webp" alt="Лікування під операційним мікроскопом в INTENSE" loading="lazy" decoding="async" />
+              <span className="rvm__cap">Лікування під мікроскопом</span>
             </div>
           </div>
-          {REVIEWS.map((r) => (
-            <div className="rvm__slide is-review" key={r.name} data-reveal>
+          {REVIEWS.map((r, i) => (
+            <div className={`rvm__slide is-review${i === 0 ? " is-featured" : ""}`} key={r.name} data-reveal>
               <figure className="rvm__card">
                 <div className="rvm__body">
-                  <Stars value={r.stars} />
+                  <div className="rvm__top">
+                    <Stars value={r.stars} />
+                    <span className="rvm__quote" aria-hidden="true">
+                      “
+                    </span>
+                  </div>
                   <blockquote className="rvm__text">
                     <p>{r.text}</p>
                   </blockquote>
@@ -126,7 +150,10 @@ export function Reviews() {
                     {r.name.charAt(0)}
                   </span>
                   <span className="rvm__name">{r.name}</span>
-                  <span className="rvm__meta">{r.doctor ? `Лікар: ${r.doctor}` : "Відгук у Google"}</span>
+                  <span className="rvm__meta">{r.doctor ? `Лікар: ${r.doctor}` : "Пацієнт INTENSE"}</span>
+                  <span className="rvm__src" title="Відгук у Google">
+                    <GoogleMark />
+                  </span>
                 </figcaption>
               </figure>
             </div>
@@ -134,6 +161,7 @@ export function Reviews() {
           <div className="rvm__slide is-photo" data-reveal>
             <div className="rvm__card is-photo">
               <img src="/sites/intense/reviews/smile.webp" alt="Усмішка після керамічних вінірів, кейс INTENSE" loading="lazy" decoding="async" />
+              <span className="rvm__cap">Керамічні вініри</span>
             </div>
           </div>
         </div>

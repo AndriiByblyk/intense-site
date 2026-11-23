@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { openBooking, SEND_FAILED, sendBooking } from "./booking";
+import { ArrowIcon } from "./ArrowIcon";
 
 // TODO: clinic phone number — when set, a direct "call" link appears in the panel.
 const PHONE: { href: string; label: string } | null = null;
@@ -260,7 +261,7 @@ export function CallButton() {
                   openBooking();
                 }}
               >
-                Записатися онлайн →
+                Записатися онлайн <ArrowIcon size={15} className="qpanel__alt-arrow" />
               </button>
             </div>
           </form>

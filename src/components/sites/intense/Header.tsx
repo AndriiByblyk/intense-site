@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { IntenseLogo } from "./IntenseLogo";
 import { openBooking } from "./booking";
 import { NAV } from "./nav";
+import { ArrowIcon } from "./ArrowIcon";
 
 
 // Each label is rendered twice, stacked; on hover the stack rolls up one line.
@@ -17,20 +18,17 @@ function RollText({ children }: { children: string }) {
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // The header lives in the hero: it compacts a little as you start
-  // scrolling, slides away once you're past ~480px and only comes back when
-  // you return to the top (it no longer pops in on every scroll up).
+  // The header compacts a little as you start scrolling and then STAYS on
+  // screen the whole way down (23 Nov 2026, user: the menu must be static
+  // while scrolling — it used to slide away past ~480px).
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      setHidden(y > 480);
+      setScrolled(window.scrollY > 40);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -92,7 +90,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`ih${scrolled ? " is-scrolled" : ""}${hidden && !open ? " is-hidden" : ""}${open ? " is-open" : ""}`}
+        className={`ih${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
       >
         <div className="ih__bar container">
           <a className="ih__logo" href="#top" aria-label="INTENSE — на початок">
@@ -170,7 +168,7 @@ export function Header() {
               }}
             >
               Запланувати візит
-              <span aria-hidden="true">→</span>
+              <ArrowIcon size={18} />
             </button>
             <IntenseLogo intro={false} className="mmenu__mark" />
           </div>
