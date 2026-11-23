@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { openBooking } from "./booking";
 import { ArrowIcon } from "./ArrowIcon";
 
@@ -40,15 +40,33 @@ export function MagneticButton({ children }: { children: string }) {
     ref.current?.style.setProperty("--my", "0px");
   };
 
+  // Touch: no hover, so the gold fill grows from the finger on press, and the
+  // window opens a beat later (150 ms) so the press is seen, not a blue flash.
+  const [pressed, setPressed] = useState(false);
+  const onDown = (e: React.PointerEvent) => {
+    setPoint(e);
+    if (e.pointerType !== "mouse") setPressed(true);
+  };
+  const onClick = (e: React.MouseEvent) => {
+    const touch = (e.nativeEvent as PointerEvent).pointerType && (e.nativeEvent as PointerEvent).pointerType !== "mouse";
+    if (!touch && !pressed) return openBooking();
+    window.setTimeout(() => {
+      openBooking();
+      window.setTimeout(() => setPressed(false), 400);
+    }, 150);
+  };
+
   return (
     <button
       ref={ref}
       type="button"
-      className="mbtn"
+      className={`mbtn${pressed ? " is-pressed" : ""}`}
       onPointerEnter={setPoint}
+      onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      onClick={openBooking}
+      onPointerCancel={() => setPressed(false)}
+      onClick={onClick}
     >
       <span className="mbtn__fill" aria-hidden="true" />
       <span className="mbtn__label">{children}</span>
