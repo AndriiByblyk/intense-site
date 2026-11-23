@@ -124,7 +124,10 @@ export function BookingForm({ id, source }: { id: string; source: "block" | "mod
       <div className="bk__field bk__field--select">
         <label htmlFor={f("doctor")}>Лікар</label>
         <select id={f("doctor")} name="doctor" defaultValue="">
-          <option value="">Будь-який — підберемо</option>
+          <option value="" disabled hidden>
+            Оберіть лікаря
+          </option>
+          <option value="Будь-який лікар">Будь-який — підберемо</option>
           {DOCTORS.map((d) => (
             <option key={d.id} value={d.name}>
               {`${d.name} — ${d.spec.toLowerCase()}`}

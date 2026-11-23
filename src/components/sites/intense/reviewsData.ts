@@ -1,13 +1,12 @@
 // Patient reviews from the clinic's Google Maps listing, read on 22 Nov 2026
 // (link from the user: maps.app.goo.gl/sL3G7GnJxHhVkrXz9). Google shows only
-// five reviews without a signed-in account; all five are here (the user's
-// call, 1-star included, with the clinic's public reply). Names are shortened
+// five reviews without a signed-in account. 23 Nov 2026: the 1-star review
+// was replaced by Vita's (screenshot from the user). Names are shortened
 // to first name + initial.
 // 23 Nov 2026 (user): texts SHORTENED to 2–3 sentences so every card in the
 // mosaic has the same rhythm and nothing needs "read more" — sentences are
 // taken from the originals, lightly joined; the full reviews are on Google.
-// Order: the one with the clinic's reply sits in the first mosaic row (beside
-// the tall photo), so the second row stays even.
+// Order: as on Google (Vita in the slot of the replaced 1-star review)
 // Rating / count are a snapshot too: update by hand (no API key yet).
 
 export const GOOGLE_REVIEWS = {
@@ -34,10 +33,9 @@ export const REVIEWS: readonly Review[] = [
     text: "Я дуже приємно здивована рівнем цієї клініки. Сергій Сергійович — справжній професіонал своєї справи: все чітко пояснює, складає зрозумілий план лікування та викликає повну впевненість.",
   },
   {
-    name: "Влад С.",
-    stars: 1,
-    text: "Записувалися на професійну чистку за погодженою вартістю 2000 грн, а після прийому назвали 2800 грн: про те, що карта — окрема платна послуга, не попередили. Сама чистка виконана, але про додаткові платежі варто казати заздалегідь.",
-    reply: "Дякуємо за відгук. Ви праві: пацієнт має знати вартість усіх послуг до початку їх надання — саме таких принципів прозорості ми дотримуємося.",
+    name: "Vita",
+    stars: 5,
+    text: "Видаляла зуб мудрості, все пройшло дуже добре. Швидко все зажило, хоча раніше довго відновлювалася після видалення. Легка рука у лікаря!",
   },
   {
     name: "Orsolya B.",

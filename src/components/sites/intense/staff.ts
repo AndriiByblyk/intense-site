@@ -25,7 +25,7 @@ export const DOCTORS: readonly Doctor[] = [
     id: "kolyadyuk",
     name: "Еліна Колядюк",
     fullName: "Колядюк Еліна Вікторівна",
-    role: "Лікар-стоматолог",
+    role: "Лікар-пародонтолог",
     spec: "Пародонтолог",
     facts: ["Пародонтологія", "Досвід — понад 5 років"],
     photo: "5",
@@ -45,7 +45,7 @@ export const DOCTORS: readonly Doctor[] = [
     id: "kostenko",
     name: "Олександр Костенко",
     fullName: "Костенко Олександр Євгенійович",
-    role: "Лікар-стоматолог",
+    role: "Лікар-ортодонт",
     spec: "Ортодонт",
     facts: ["Ортодонт", "Досвід — понад 10 років"],
     // 23 Nov 2026: the user confirmed the orthodontist's photos are the ones
