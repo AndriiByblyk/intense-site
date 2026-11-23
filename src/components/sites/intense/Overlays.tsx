@@ -1,53 +1,28 @@
+import { BookingForm } from "./BookingForm";
 import { CASES } from "./cases";
-import { DOCTORS } from "./staff";
-import { PURPOSES } from "./purposes";
 
 export function Overlays() {
   return (
     <>
 <div className="modal-bg" id="modal">
-    <div className="modal">
-      <div className="wpcf7 no-js" id="wpcf7-f50-o2" lang="en-US" dir="ltr" data-wpcf7-id={50}>
-        <div className="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true" /> <ul /></div>
-        <form method="post" className="wpcf7-form init" aria-label="Contact form" noValidate data-status="init">
-          
-          <div className="form">
-            <div className="form__content">
-              <h3 className="form__title">
-                <span>Скажіть</span>
-                <span>зручний час</span>
-              </h3>
-              <div className="row-data">
-                <input size={40} maxLength={400} className="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="Ім’я та прізвище" aria-label="Ім’я та прізвище" autoComplete="name" defaultValue="" type="text" name="full-name" />
-              </div>
-              <div className="row-data">
-                <input size={40} maxLength={400} className="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel" aria-required="true" aria-invalid="false" placeholder="Номер телефону" aria-label="Номер телефону" autoComplete="tel" inputMode="tel" defaultValue="" type="tel" name="phone" />
-              </div>
-              <div className="row-data">
-                <div className="select-wrapper">
-                  <select className="wpcf7-form-control wpcf7-select" aria-invalid="false" aria-label="Лікар" name="doctor"><option value="">Вибір лікаря</option><option value="Будь-який лікар">Будь-який лікар — підберемо</option>{DOCTORS.map((d) => <option key={d.id} value={d.name}>{`${d.name} — ${d.spec.toLowerCase()}`}</option>)}</select>
-                </div>
-              </div>
-              <div className="row-data">
-                <div className="select-wrapper">
-                  <select className="wpcf7-form-control wpcf7-select wpcf7-validates-as-required" aria-required="true" aria-invalid="false" aria-label="Мета візиту" name="purpose"><option value="">Мета Вашого візиту</option>{PURPOSES.map((p) => <option key={p} value={p}>{p}</option>)}</select>
-                </div>
-              </div>
-              <div className="form__btns">
-                <div className="group-btns">
-                  <button className="group-btns__text-btn" type="submit">
-                    Надіслати заявку
-                  </button>
-                  <button type="submit" className="group-btns__img-btn">
-                    <img src="/sites/intense/theme/images/arrow-top-black.svg" alt="arrow-top" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div><div className="wpcf7-response-output" aria-hidden="true" />
-        </form>
+    {/* Booking window (hero CTA, menu, footer, doctor cards): the same form
+        and look as the booking block — BookingForm, 23 Nov 2026. Open/close,
+        Esc and doctor preselect stay in theme/js/site.js. */}
+    <div className="modal modal--bk" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+      <div className="bk__label">
+        <span className="bk__mark" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        Запис на прийом
       </div>
-      <div className="modal-close" id="modal-close" />
+      <h3 className="bk__title bk__title--modal" id="bm-title">
+        Скажіть зручний час для візиту
+      </h3>
+      <p className="bk__lead">Залиште контакти — адміністратор передзвонить, узгодить дату й підбере лікаря під ваш запит.</p>
+      <BookingForm id="bm" source="modal" />
+      <div className="modal-close" id="modal-close" aria-label="Закрити" role="button" tabIndex={0} />
     </div>
   </div><div className="modal-bg" id="modal-success">
     <div className="modal success-modal">

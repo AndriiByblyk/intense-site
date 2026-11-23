@@ -29,7 +29,8 @@ export function CallButton() {
   const inputRef = useRef<HTMLInputElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  // Hide near the booking block (and below it: the footer has the contacts).
+  // Shown only after the hero; hidden again near the booking block (and
+  // below it: the footer has its own contact button). 23 Nov 2026.
   const [away, setAway] = useState(false);
   const wasAway = useRef(false);
   const opener = useRef<HTMLElement | null>(null);
@@ -43,11 +44,15 @@ export function CallButton() {
   }, []);
   useEffect(() => {
     const bk = document.getElementById("section-booking");
+    const hero = document.querySelector(".ihero");
     if (!bk) return;
     let raf = 0;
     const check = () => {
       raf = 0;
-      const a = bk.getBoundingClientRect().top < window.innerHeight * 0.85;
+      // hidden over the hero (it has its own CTA + messengers button) and
+      // from the booking block down; on screen everywhere in between
+      const overHero = !!hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.4;
+      const a = overHero || bk.getBoundingClientRect().top < window.innerHeight * 0.85;
       setAway(a);
       // the window closes with the button — only at the moment it hides, so the
       // footer's contact button can still open it down there
