@@ -69,8 +69,8 @@ export function Footer() {
               alt="Фасад клініки INTENSE на вул. Закарпатській, 22"
               loading="lazy"
               decoding="async"
-              width={1400}
-              height={1050}
+              width={1200}
+              height={900}
             />
             <span className="ifoot__photo-cap">
               <span>
