@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import { CATEGORIES, EUR_NOTE, hasEur } from "./prices";
 
-// "Переглянути весь прайс": a button under the service cards that opens the
+// "Переглянути весь прайс": a pill at the end of the directions bar (SvcNav;
+// under the cards until 23 Nov 2026) that opens the
 // whole price list in a window (native <dialog>: Esc, focus trap and the
 // backdrop come with it). Closes with ×, Esc or a click on the backdrop.
 export function PriceSheet() {
@@ -53,10 +54,10 @@ export function PriceSheet() {
             <div>
               <p className="psheet__kicker">INTENSE Dental Clinic</p>
               <h2 id="psheet-title" className="psheet__title">
-                Прайс
+                Послуги та ціни
               </h2>
             </div>
-            <button type="button" className="psheet__close" onClick={close} aria-label="Закрити прайс">
+            <button type="button" className="psheet__close" onClick={close} aria-label="Закрити">
               <i />
               <i />
             </button>

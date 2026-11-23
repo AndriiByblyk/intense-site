@@ -4,6 +4,7 @@ import { Garland } from "./season/Garland";
 import { rise } from "./motion/Rise";
 import { IntenseLogo } from "./IntenseLogo";
 import { MagneticButton } from "./MagneticButton";
+import { ContactButton } from "./ContactButton";
 import { NAV } from "./nav";
 
 // Intense footer. Address and the facade photo link to the clinic's Google Maps
@@ -103,6 +104,7 @@ export function Footer() {
             </p>
             <div className="ifoot__actions">
               <MagneticButton>Запланувати візит</MagneticButton>
+              <ContactButton />
               <a className="ifoot__social" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
                 @intense.dental.clinic <span aria-hidden="true">↗</span>
               </a>

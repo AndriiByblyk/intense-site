@@ -8,9 +8,8 @@ import { IntenseLogo } from "./IntenseLogo";
 import { DOCTORS } from "./staff";
 import { SEND_FAILED, sendBooking } from "./booking";
 
-// Booking card before the footer (23 Nov 2026 redesign: new title and lead,
-// three "what's next" steps + hours on the left, doctor chosen from cards
-// that show each doctor's specialisation). Own markup (bk-*) instead of the theme's
+// Booking card before the footer (23 Nov 2026: new title, lead and button;
+// the doctor list shows each doctor's specialisation). Own markup (bk-*) instead of the theme's
 // contact-form classes, so the theme's form rules don't fight it.
 // A valid form goes to /api/booking → the reception chat in Telegram.
 const PURPOSES = [
@@ -24,13 +23,6 @@ const PURPOSES = [
   "Обстеження та діагностика",
   "Лікування м’язової та суглобової дисфункції",
   "Не впевнений/-а, що саме мені потрібно",
-];
-
-// What happens after the form: three short steps under the lead.
-const STEPS = [
-  { title: "Заявка", text: "Ім’я та телефон — це хвилина." },
-  { title: "Дзвінок", text: "Узгодимо дату, час і лікаря." },
-  { title: "Візит", text: "Огляд, сканування і чіткий план." },
 ];
 
 type Errors = Partial<Record<"name" | "phone" | "purpose", string>>;
@@ -104,16 +96,6 @@ export function Advice() {
             <p className="bk__lead">
               Залиште контакти — адміністратор передзвонить, узгодить дату й підбере лікаря під ваш запит.
             </p>
-            <ol className="bk__steps">
-              {STEPS.map((st, i) => (
-                <li key={st.title}>
-                  <span className="bk__step-num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="bk__step-title">{st.title}</span>
-                  <span className="bk__step-text">{st.text}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="bk__hours">Пн–Пт 9:00–19:00 · Сб 9:00–17:00 · Нд вихідний</p>
           </div>
 
           <div className="bk__panel">
@@ -139,7 +121,6 @@ export function Advice() {
               </div>
             ) : (
               <form className="bk__form" noValidate onSubmit={onSubmit} aria-label="Запис на прийом">
-                <div className="bk__row">
                   <div className={`bk__field${errors.name ? " is-error" : ""}`}>
                     <label htmlFor="bk-name">Ім’я та прізвище</label>
                     <input
@@ -179,62 +160,17 @@ export function Advice() {
                       </span>
                     )}
                   </div>
-                </div>
-                <fieldset className="bk__field bk__doctors">
-                  <legend>Лікар</legend>
-                  <div className="bk__doc-grid">
-                    {[
-                      {
-                        id: "any",
-                        name: "",
-                        label: "Будь-який лікар",
-                        spec: "Підберемо під ваш запит",
-                        initials: "",
-                        photo: undefined as string | undefined,
-                      },
-                      ...DOCTORS.map((d) => ({
-                        id: d.id,
-                        name: d.name,
-                        label: d.name,
-                        spec: d.spec,
-                        initials: d.initials,
-                        photo: d.photo,
-                      })),
-                    ].map((d) => (
-                      <label key={d.id} className="bk__doc">
-                        <input type="radio" name="doctor" value={d.name} defaultChecked={d.id === "any"} />
-                        <span className="bk__doc-ava" aria-hidden="true">
-                          {d.photo ? (
-                            <img
-                              src={`/sites/intense/team/doc-${d.photo}.webp`}
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : d.initials ? (
-                            d.initials
-                          ) : (
-                            <svg
-                              viewBox="0 0 24 24"
-                              width="18"
-                              height="18"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                            >
-                              <path d="M4 7h16M4 12h11M4 17h7" />
-                            </svg>
-                          )}
-                        </span>
-                        <span className="bk__doc-text">
-                          <span className="bk__doc-name">{d.label}</span>
-                          <span className="bk__doc-spec">{d.spec}</span>
-                        </span>
-                      </label>
+                <div className="bk__field bk__field--select">
+                  <label htmlFor="bk-doctor">Лікар</label>
+                  <select id="bk-doctor" name="doctor" defaultValue="">
+                    <option value="">Будь-який — підберемо</option>
+                    {DOCTORS.map((d) => (
+                      <option key={d.id} value={d.name}>
+                        {`${d.name} — ${d.spec.toLowerCase()}`}
+                      </option>
                     ))}
-                  </div>
-                </fieldset>
+                  </select>
+                </div>
                 <div className={`bk__field bk__field--select${errors.purpose ? " is-error" : ""}`}>
                   <label htmlFor="bk-purpose">Мета візиту</label>
                   <select

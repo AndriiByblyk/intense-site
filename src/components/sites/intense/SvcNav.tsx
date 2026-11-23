@@ -8,7 +8,7 @@ import { CATEGORIES } from "./prices";
 // border with a flowing gradient; a sheen runs across the pills in a wave.
 // A click scrolls the carousel to that card; scrolling the carousel moves the
 // highlight (the Carousel's `carousel:change` / `carousel:goto` events).
-export function SvcNav() {
+export function SvcNav({ extra }: { extra?: React.ReactNode }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -41,6 +41,7 @@ export function SvcNav() {
             </button>
           </li>
         ))}
+        {extra && <li className="svc-nav__extra">{extra}</li>}
       </ol>
     </nav>
   );

@@ -10,6 +10,10 @@ const WAIT = 30; // seconds promised in the window
 
 const INSTAGRAM = "https://www.instagram.com/intense.dental.clinic";
 
+const OPEN_EVENT = "intense:contact";
+/** Opens the contact window from anywhere (the footer button). */
+export const openContact = () => window.dispatchEvent(new Event(OPEN_EVENT));
+
 // Floating contact button (23 Nov 2026, replaces the pulsing tooth): a calm
 // round button with a handset — no pulse, no idle motion. Fixed on every
 // screen; it steps aside once the booking block at the bottom comes into view
@@ -26,6 +30,16 @@ export function CallButton() {
 
   // Hide near the booking block (and below it: the footer has the contacts).
   const [away, setAway] = useState(false);
+  const wasAway = useRef(false);
+  const opener = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const onOpen = () => {
+      opener.current = document.activeElement as HTMLElement | null;
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_EVENT, onOpen);
+  }, []);
   useEffect(() => {
     const bk = document.getElementById("section-booking");
     if (!bk) return;
@@ -34,7 +48,10 @@ export function CallButton() {
       raf = 0;
       const a = bk.getBoundingClientRect().top < window.innerHeight * 0.85;
       setAway(a);
-      if (a) setOpen(false); // the window closes with the button
+      // the window closes with the button — only at the moment it hides, so the
+      // footer's contact button can still open it down there
+      if (a && !wasAway.current) setOpen(false);
+      wasAway.current = a;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -54,7 +71,7 @@ export function CallButton() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
-        btnRef.current?.focus();
+        (opener.current ?? btnRef.current)?.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -115,7 +132,7 @@ export function CallButton() {
 
   const close = () => {
     setOpen(false);
-    btnRef.current?.focus();
+    (opener.current ?? btnRef.current)?.focus();
   };
 
   const mmss = (s: number) => `00:${String(s).padStart(2, "0")}`;
@@ -131,7 +148,10 @@ export function CallButton() {
         aria-label={open ? "Закрити" : "Зв’язатися з нами"}
         aria-hidden={away || undefined}
         tabIndex={away ? -1 : undefined}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          opener.current = null;
+          setOpen((o) => !o);
+        }}
       >
         <svg className="qcall__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
           <path

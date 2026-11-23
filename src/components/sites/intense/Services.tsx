@@ -45,7 +45,7 @@ export function Services() {
               Від першої консультації до повної реабілітації. Наведіть на картку, щоб побачити ціни.
             </p>
           </div>
-          <SvcNav />
+          <SvcNav extra={<PriceSheet />} />
           <Carousel name="services" className="services__cards" nudge clickPeek morph label="Послуги та ціни">
             {CATEGORIES.map((c) => {
               const n = allItems(c).length;
@@ -127,7 +127,6 @@ export function Services() {
               );
             })}
           </Carousel>
-          <PriceSheet />
         </div>
       </div>
     </section>
