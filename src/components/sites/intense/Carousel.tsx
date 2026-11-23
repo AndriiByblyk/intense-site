@@ -69,11 +69,35 @@ export function Carousel({
       : el.offsetLeft - pad;
   }, []);
 
+  const setActiveIndex = useCallback((i: number) => {
+    if (i === activeRef.current) return;
+    activeRef.current = i;
+    setActive(i);
+    rootRef.current?.dispatchEvent(new CustomEvent("carousel:change", { bubbles: true, detail: { index: i } }));
+  }, []);
+
+  const atMax = () => {
+    const t = trackRef.current;
+    return t ? t.scrollLeft >= t.scrollWidth - t.clientWidth - 2 : false;
+  };
+
   const goTo = useCallback(
     (i: number, smooth = true) => {
       const track = trackRef.current;
       if (!track) return;
       const k = ((i % n) + n) % n;
+      const want = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, leftFor(k)));
+      // nothing to scroll (the row is already where that card lands, e.g. at
+      // its right end): just make the card active
+      if (Math.abs(track.scrollLeft - want) <= 2 && !isCentred()) {
+        targetRef.current = null;
+        if (k !== activeRef.current) {
+          activeRef.current = k;
+          setActive(k);
+          rootRef.current?.dispatchEvent(new CustomEvent("carousel:change", { bubbles: true, detail: { index: k } }));
+        }
+        return;
+      }
       targetRef.current = { i: k, tries: 0 };
       track.scrollTo({ left: leftFor(k), behavior: smooth ? "smooth" : "instant" });
     },
@@ -118,6 +142,11 @@ export function Carousel({
         vis.push(r.left >= tr.left - 4 && r.right <= tr.right + 4);
       });
       setVisible(vis);
+      // Left-aligned row scrolled to its end: the last cards can't reach the
+      // left edge, so an active card further right (picked by an arrow, dot
+      // or the directions bar) stays active while it is fully on screen.
+      const maxed = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+      if (!centred && maxed && activeRef.current > best && vis[activeRef.current]) best = activeRef.current;
       if (best !== activeRef.current) {
         activeRef.current = best;
         setActive(best);
@@ -159,6 +188,14 @@ export function Carousel({
       const target = Math.max(0, Math.min(max, leftFor(goal)));
       if (Math.abs(track.scrollLeft - target) <= 2 || (t && t.tries >= 3)) {
         targetRef.current = null;
+        // a card the row can't bring to the left edge (the last ones): it
+        // still becomes the active one
+        if (t && !isCentred() && t.i !== activeRef.current && slideEls()[t.i]) {
+          activeRef.current = t.i;
+          setActive(t.i);
+          rootRef.current?.dispatchEvent(new CustomEvent("carousel:change", { bubbles: true, detail: { index: t.i } }));
+          measure();
+        }
         return;
       }
       if (t) t.tries++;
@@ -322,6 +359,12 @@ export function Carousel({
           aria-label="Попередній"
           onClick={() => {
             moved.current = true;
+            // at the right end of a left-aligned row: step the highlight back
+            // through the cards already on screen before scrolling
+            if (!isCentred() && atMax() && active > 0 && visible[active - 1] && slideEls()[active - 1]?.getBoundingClientRect().left > (trackRef.current?.getBoundingClientRect().left ?? 0) + 4) {
+              setActiveIndex(active - 1);
+              return;
+            }
             goTo(active - 1);
           }}
         >
@@ -351,10 +394,15 @@ export function Carousel({
           aria-label="Наступний"
           onClick={() => {
             moved.current = true;
-            // left-aligned rows: once the last slide is fully shown, rewind
-            const track = trackRef.current;
-            const atEnd = track ? track.scrollLeft + track.clientWidth >= track.scrollWidth - 2 : false;
-            goTo(atEnd && !isCentred() ? 0 : active + 1);
+            // left-aligned rows at their end: the highlight steps on through
+            // the cards on screen (no empty space after the last one), then
+            // the next click rewinds to the first
+            if (!isCentred() && atMax()) {
+              if (active < n - 1) setActiveIndex(active + 1);
+              else goTo(0);
+              return;
+            }
+            goTo(active + 1);
           }}
         >
           <svg width="50" height="50" viewBox="0 0 50 50" fill="none" aria-hidden="true">

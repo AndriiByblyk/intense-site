@@ -1719,14 +1719,8 @@ html { scroll-behavior: smooth; }
 .car--services .car__nav { margin-right: max(32px, (100vw - 1440px) / 2 + 32px); }
 @media (max-width: 767px) { .car--services .car__nav { margin-right: 16px; } }
 .car--services .car__slide > .services__card { width: 100%; height: 100%; }
-/* arrows step through all 7 cards: a spacer after the last one lets it reach
-   the left edge, so the row has one stop per card (7 clicks, then the next
-   click rewinds) instead of stopping when the last card first fits */
-@media (min-width: 768px) {
-  .car--services .car__rail::after {
-    content: ""; flex: 0 0 calc(100cqi - (100cqi - (var(--pv) - 1) * var(--gap)) / var(--pv) - var(--gap));
-  }
-}
+/* (the spacer after the last card is gone, 23 Nov 2026: at the end of the row
+   the arrows move the gold frame through the cards on screen instead) */
 .car--services .car__slide { transition: opacity 0.5s var(--ease-out); }
 .car--services .car__slide.is-partial { opacity: 0.5; cursor: pointer; }
 .car--services .car__slide.is-partial:hover { opacity: 0.75; }
@@ -2995,3 +2989,61 @@ html, a, button, [role="button"], label, select, summary { -webkit-tap-highlight
 .bk__submit:active, .psheet__open:active, .case-filter__chip:active, .svc-nav__item:active,
 .hmsg__btn:active, .fcontact:active, .case-btn:active, .rvm__btn:active, .car__arrow:active { transform: scale(0.96); transition: transform 0.12s var(--ease-out); }
 a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+
+/* ── Services, desktop/tablet: the active card wears a gold frame, so arrows,
+   dots and the directions bar always show which card they picked ───────── */
+@media (min-width: 768px) {
+  .car--services .car__slide .services__card { transition: box-shadow 0.45s var(--ease-out), border-color 0.45s; }
+  .car--services .car__slide.is-active .services__card { border-color: rgba(184, 164, 108, 0.85) !important; box-shadow: 0 0 0 1px rgba(184, 164, 108, 0.35), 0 24px 60px -30px rgba(184, 164, 108, 0.45); }
+}
+/* directions bar: name only, no prices (user, 23 Nov 2026) */
+.svc-nav__from { display: none !important; }
+@media (min-width: 971px) { .svc-nav__item { min-height: 48px; } .svc-nav__extra .psheet__open { min-height: 48px; } }
+/* the last service card ends at the page margin (its gold frame is not cut
+   by the screen edge) */
+@media (min-width: 768px) {
+  .car--services .car__rail::after { content: ""; flex: 0 0 calc(max(32px, (100vw - 1440px) / 2 + 32px) - var(--gap)); }
+}
+
+/* ── Hero bottom row v2 (23 Nov 2026): address above the CTA; grey line a
+   little higher on desktop ─────────────────────────────────────────────── */
+.ihero__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; flex: none; }
+.ihero__addr {
+  display: inline-flex; align-items: center; gap: 8px; padding-left: 4px;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: rgba(241, 239, 233, 0.78); text-decoration: none;
+  text-shadow: 0 1px 16px rgba(11, 10, 7, 0.6);
+  animation: fade-up 1s var(--ease-out) 1.05s both;
+  transition: opacity 0.3s, color 0.3s;
+}
+.ihero__addr svg { flex: none; color: var(--gold); }
+@media (hover: hover) { .ihero__addr:hover { color: var(--paper); } }
+.ihero__actions:has(.hmsg.is-open) .ihero__addr { animation: none; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s, visibility 0s linear 0.2s; }
+@media (min-width: 768px) {
+  .ihero__bottom .ihero__sub { margin-bottom: 30px; }
+}
+@media (max-width: 767px) {
+  .ihero__actions { align-items: stretch; gap: 12px; }
+  .ihero__addr { font-size: 13px; padding-left: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .ihero__addr { animation: none; } }
+/* the floating contact button no longer shows over the hero: the CTA group
+   aligns to the page edge (like the menu), the line uses the full width */
+@media (min-width: 768px) { .ihero__cta { padding-right: 0; } }
+@media (max-width: 767px) { .ihero__bottom .ihero__sub { padding-right: 0; } }
+
+/* ── Alignment pass (23 Nov 2026) ─────────────────────────────────────────
+   Wide screens: the big indented titles (philosophy, reviews, doctors) all
+   start on one vertical — the right-hand 1030 px column — instead of three
+   different x (378 / 394 / 444 px at 1440). */
+@media (min-width: 1241px) {
+  .team__title { margin-left: auto; }
+  .rvm__head { grid-template-columns: minmax(200px, 1fr) minmax(0, 1030px); gap: 0; }
+}
+/* one rhythm between blocks: ~140 px on desktop, ~100 px on phones */
+.about-us { padding-bottom: 112px; }
+.bk { padding-bottom: 48px; }
+@media (max-width: 767px) {
+  .about-us { margin-top: 72px; padding-bottom: 76px; }
+  .bk { padding-bottom: 24px; }
+}
+@media (min-width: 1241px) { .rvm__sub { max-width: none; } }
