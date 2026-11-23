@@ -3135,3 +3135,26 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   .svc__gtitle { margin-bottom: 0; }
 }
 @media (max-width: 420px) { .services .services__card.svc { min-height: 560px; } }
+
+/* ── Reviews: the ↗ in the Google rating card (23 Nov 2026) — every ~7 s the
+   arrow flies out to the top-right and comes back in from the bottom-left;
+   on hover it does the same at once. Transform only, off for reduced motion. */
+.rvm__score .rvm__score-go { overflow: hidden; }
+.rvm__score .rvm__score-go svg { animation: rvm-go 7s var(--ease-io) 2.5s infinite; }
+@keyframes rvm-go {
+  0%, 84% { transform: none; opacity: 1; }
+  89% { transform: translate(140%, -140%); opacity: 0; }
+  89.01% { transform: translate(-140%, 140%); opacity: 0; }
+  96%, 100% { transform: none; opacity: 1; }
+}
+@media (hover: hover) {
+  .rvm--light .rvm__score:hover .rvm__score-go { transform: none; }
+  .rvm__score:hover .rvm__score-go svg { animation: rvm-go-now 0.6s var(--ease-io) 1; }
+}
+@keyframes rvm-go-now {
+  0% { transform: none; opacity: 1; }
+  45% { transform: translate(140%, -140%); opacity: 0; }
+  45.01% { transform: translate(-140%, 140%); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .rvm__score .rvm__score-go svg { animation: none !important; } }
