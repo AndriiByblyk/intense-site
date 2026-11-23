@@ -2777,3 +2777,9 @@ body:has(.hmsg.is-open) .qcall { opacity: 0; pointer-events: none; }
 /* header stays on screen the whole page now: solid ground + hairline so text
    never shows through it */
 .ih.is-scrolled:not(.is-open) { background: rgba(11, 10, 7, 0.985); box-shadow: 0 1px 0 rgba(184, 164, 108, 0.18); }
+
+/* header: the wordmark stays INTENSE when scrolled; the tagline steps away
+   and the word sits centred in the short bar */
+.ih.is-scrolled:not(.is-open) .ilogo__tag { animation: none; opacity: 0; transform: translateY(-6px); }
+.ih.is-scrolled:not(.is-open) .ih__logo { padding-bottom: 0; }
+.ih__logo { transition: padding 0.4s var(--ease-io); }

@@ -94,7 +94,9 @@ export function Header() {
       >
         <div className="ih__bar container">
           <a className="ih__logo" href="#top" aria-label="INTENSE — на початок">
-            <IntenseLogo compact={scrolled && !open} tagline />
+            {/* always the word INTENSE (23 Nov 2026: no folding into the ≡ monogram);
+                "DENTAL CLINIC" only over the hero, the scrolled bar is short */}
+            <IntenseLogo tagline />
           </a>
 
           <nav className="ih__nav" aria-label="Головне меню">
