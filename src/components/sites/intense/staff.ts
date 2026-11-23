@@ -48,6 +48,9 @@ export const DOCTORS: readonly Doctor[] = [
     role: "Лікар-стоматолог",
     spec: "Ортодонт",
     facts: ["Ортодонт", "Досвід — понад 10 років"],
+    // 23 Nov 2026: the user confirmed the orthodontist's photos are the ones
+    // already on the site — doc-1 (curly hair, 107A0904–0925, no name tag)
+    photo: "1",
     initials: "ОК",
   },
 ];
