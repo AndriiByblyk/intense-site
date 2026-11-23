@@ -70,7 +70,7 @@ export const CATEGORIES: Category[] = [
     num: "03",
     title: "Терапевтичне лікування",
     short: "Терапія",
-    photo: "clinic-02-doctors-microscope",
+    photo: "clinic-43-therapy-microscope",
     from: "2 100 грн",
     groups: [
       {
@@ -108,7 +108,7 @@ export const CATEGORIES: Category[] = [
     num: "05",
     title: "Хірургія та імплантологія",
     short: "Хірургія та імпланти",
-    photo: "clinic-03-surgery",
+    photo: "clinic-44-surgeon",
     from: "2 200 грн",
     groups: [
       {
@@ -181,7 +181,7 @@ export const CATEGORIES: Category[] = [
     num: "06",
     title: "Ортодонтія",
     short: "Ортодонтія",
-    photo: "clinic-10-doctor-patient",
+    photo: "clinic-45-ortho-brackets",
     from: "800 €",
     groups: [
       {
