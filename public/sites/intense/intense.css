@@ -2783,3 +2783,9 @@ body:has(.hmsg.is-open) .qcall { opacity: 0; pointer-events: none; }
 .ih.is-scrolled:not(.is-open) .ilogo__tag { animation: none; opacity: 0; transform: translateY(-6px); }
 .ih.is-scrolled:not(.is-open) .ih__logo { padding-bottom: 0; }
 .ih__logo { transition: padding 0.4s var(--ease-io); }
+
+/* ≡ on every block label (23 Nov 2026): smile gallery, footer, booking */
+.section-label-smile .sl-bars { margin-top: 0; }
+.ifoot__label { display: flex; align-items: center; gap: 10px; }
+.ifoot__label .sl-bars { float: none; margin: 0; width: 16px; }
+.bk__mark i:nth-child(2) { width: 100%; }

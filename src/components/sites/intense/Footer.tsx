@@ -6,6 +6,7 @@ import { IntenseLogo } from "./IntenseLogo";
 import { MagneticButton } from "./MagneticButton";
 import { ContactButton } from "./ContactButton";
 import { NAV } from "./nav";
+import { SectionMark } from "./motion/SectionMark";
 import { CONTACTS, ContactIcon } from "./contacts";
 
 // Intense footer. Address and the facade photo link to the clinic's Google Maps
@@ -27,7 +28,10 @@ export function Footer() {
             columns: side by side on desktop, stacked on phones/tablets */}
         <div className="ifoot__hero">
           <div className="ifoot__invite">
-            <div className="ifoot__label">Приходьте знайомитися</div>
+            <div className="ifoot__label">
+              <SectionMark />
+              Приходьте знайомитися
+            </div>
             <h2 className="ifoot__title" data-reveal>
               {/* desktop names the street; phones/tablets invite to INTENSE (the address sits on the photo below) */}
               <span className="ifoot__t-desk">
@@ -73,7 +77,10 @@ export function Footer() {
 
         <div className="ifoot__grid">
           <div className="ifoot__col">
-            <div className="ifoot__label">Навігація</div>
+            <div className="ifoot__label">
+              <SectionMark />
+              Навігація
+            </div>
             <ul className="ifoot__nav">
               {NAV.map((n) => (
                 <li key={n.href}>
@@ -83,7 +90,10 @@ export function Footer() {
             </ul>
           </div>
           <div className="ifoot__col">
-            <div className="ifoot__label">Адреса</div>
+            <div className="ifoot__label">
+              <SectionMark />
+              Адреса
+            </div>
             <p>
               <a href={MAPS} target="_blank" rel="noopener noreferrer">
                 вул. Закарпатська, 22
@@ -107,7 +117,10 @@ export function Footer() {
             </dl>
           </div>
           <div className="ifoot__col">
-            <div className="ifoot__label">Контакти</div>
+            <div className="ifoot__label">
+              <SectionMark />
+              Контакти
+            </div>
             <ul className="ifoot__icons">
               {CONTACTS.map((c) => (
                 <li key={c.id}>

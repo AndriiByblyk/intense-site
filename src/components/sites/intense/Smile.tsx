@@ -1,4 +1,5 @@
 import { IS_NY } from "./edition";
+import { SectionMark } from "./motion/SectionMark";
 import { Garland } from "./season/Garland";
 import { Decor } from "./motion/Decor";
 import { rise, wordCount } from "./motion/Rise";
@@ -11,8 +12,8 @@ export function Smile() {
         <div className="smile__inner">
           {IS_NY && <Decor zone="smile" />}
           <div className="section-label section-label-smile ismile__label" data-reveal>
+            <SectionMark />
             <span>Галерея усмішок</span>
-            <img decoding="async" src="/sites/intense/theme/images/arrow-grey-bottom.svg" alt="" />
           </div>
           <h2 className="smile__title ismile__title" data-reveal>
             <span>{rise("Кожна усмішка —")}</span>{" "}
