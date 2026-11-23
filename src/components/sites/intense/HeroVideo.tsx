@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 const DIR = "/sites/intense/media/hero";
 // The hero files keep their names between versions and are cached for 30 days,
 // so every address carries this stamp: bump it whenever the files change.
-const HERO_V = "20261120e";
+const HERO_V = "20261123a";
 const hv = (file: string) => `${DIR}/${file}?v=${HERO_V}`;
 
 type Variant = "9x16-720" | "16x9-720" | "16x9";
@@ -74,7 +74,9 @@ export function HeroVideo() {
     return () => io.disconnect();
   }, [variant, still]);
 
-  const poster = hv(`hero-${variant?.startsWith("9x16") ? "9x16" : "16x9"}.webp`);
+  // Before mount there is no poster attribute (it would be the 16:9 still on
+  // every phone too): .hero shows the right still from CSS by screen width.
+  const poster = variant ? hv(`hero-${variant.startsWith("9x16") ? "9x16" : "16x9"}.webp`) : undefined;
 
   return (
     <video
@@ -89,14 +91,22 @@ export function HeroVideo() {
       poster={poster}
     >
       {variant && !still && (
-        <>
-          {/* desktop files: AV1 is the sharpest per byte; browsers that can't play it skip to VP9, then H.264 */}
-          {variant.startsWith("16x9") && (
+        variant === "9x16-720" ? (
+          <>
+            {/* phones (23 Nov 2026): AV1 700 KB (VMAF 94) first; H.264 next —
+                hardware-decoded on every iPhone, VMAF 92.7; VP9 last */}
+            <source src={hv("hero-9x16-720-av1.mp4")} type='video/mp4; codecs="av01.0.05M.08"' />
+            <source src={hv("hero-9x16-720.mp4")} type="video/mp4" />
+            <source src={hv("hero-9x16-720.webm")} type="video/webm" />
+          </>
+        ) : (
+          <>
+            {/* desktop files: AV1 is the sharpest per byte; browsers that can't play it skip to VP9, then H.264 */}
             <source src={hv(`hero-${variant}-av1.mp4`)} type='video/mp4; codecs="av01.0.08M.08"' />
-          )}
-          <source src={hv(`hero-${variant}.webm`)} type="video/webm" />
-          <source src={hv(`hero-${variant}.mp4`)} type="video/mp4" />
-        </>
+            <source src={hv(`hero-${variant}.webm`)} type="video/webm" />
+            <source src={hv(`hero-${variant}.mp4`)} type="video/mp4" />
+          </>
+        )
       )}
     </video>
   );

@@ -83,7 +83,6 @@ export default function Home() {
       />
       <link rel="stylesheet" href={v(`${THEME}/css/reset.css`)} precedence="default" />
       <link rel="stylesheet" href={v(`${THEME}/css/style.css`)} precedence="default" />
-      <link rel="stylesheet" href={v(`${THEME}/css/theme-style.css`)} precedence="default" />
       <link rel="stylesheet" href={v("/sites/intense/intense.css")} precedence="high" />
       <link rel="stylesheet" href={v("/sites/intense/motion-core.css")} precedence="high" />
       {IS_NY && (

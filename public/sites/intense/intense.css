@@ -1,3 +1,60 @@
+/* ── From theme-style.css (23 Nov 2026): the only rules of that 45 KB file
+   the page uses — hero video shade + the booking window button. The file
+   itself (old binotel widget, theme buttons that no longer exist) is no
+   longer loaded: one render-blocking request less. ───────────────────── */
+@property --form-cta-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+@keyframes form-cta-border-flow {
+
+    from {
+        --form-cta-angle: 0deg;
+    }
+
+    to {
+        --form-cta-angle: 360deg;
+    }
+}
+.hero::after { content: ""; position: absolute; inset: 0px; background: rgba(2, 3, 4, 0.4); }
+.form__btns > .group-btns { --form-cta-angle: 0deg; position: relative !important; display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; padding: 4px !important; background: rgba(18, 18, 18, 0.7) !important; border: 1px solid rgba(255, 255, 255, 0.38) !important; border-radius: 14px !important; backdrop-filter: blur(12px) !important; box-shadow: rgba(0, 0, 0, 0.16) 0px 8px 28px !important; overflow: visible !important; cursor: pointer !important; transition: background 0.3s, transform 0.3s, box-shadow 0.3s !important; }
+.form__btns > .group-btns > .group-btns__text-btn { width: 100% !important; min-height: 46px !important; padding: 0px 24px !important; display: flex !important; align-items: center !important; justify-content: center !important; background: transparent !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; color: rgb(255, 255, 255) !important; font-size: 15px !important; font-weight: 400 !important; line-height: 1.2 !important; text-align: center !important; position: relative !important; z-index: 3 !important; cursor: pointer !important; }
+.form__btns > .group-btns > .group-btns__img-btn { display: none !important; }
+.form__btns > .group-btns::before { content: "" !important; position: absolute !important; inset: -1.5px !important; padding: 1.5px !important; border-radius: 15px !important; background: conic-gradient(
+            from var(--form-cta-angle),
+
+            transparent 0deg,
+            transparent 215deg,
+
+            rgba(255,255,255,0.03) 235deg,
+            rgba(255,255,255,0.08) 250deg,
+            rgba(255,255,255,0.16) 265deg,
+            rgba(255,255,255,0.28) 280deg,
+            rgba(255,255,255,0.42) 295deg,
+            rgba(255,255,255,0.52) 310deg,
+            rgba(255,255,255,0.42) 325deg,
+            rgba(255,255,255,0.28) 338deg,
+            rgba(255,255,255,0.16) 348deg,
+            rgba(255,255,255,0.08) 355deg,
+            rgba(255,255,255,0.03) 359deg,
+
+            transparent 360deg
+        ) !important; mask: linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px) content-box exclude, linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px) !important; opacity: 0 !important; pointer-events: none !important; z-index: 2 !important; transition: opacity 0.25s !important; }
+.form__btns > .group-btns:hover { background: rgba(13, 13, 13, 0.88) !important; transform: translateY(-1px) !important; box-shadow: rgba(0, 0, 0, 0.22) 0px 12px 34px !important; }
+.form__btns > .group-btns:hover::before { opacity: 1 !important; animation: 5.5s linear 0s infinite normal none running form-cta-border-flow !important; }
+@media (max-width: 767px) {
+  .form__btns > .group-btns { padding: 3px !important; border-radius: 12px !important; }
+  .form__btns > .group-btns::before { border-radius: 13px !important; }
+  .form__btns > .group-btns > .group-btns__text-btn { min-height: 42px !important; padding: 0px 18px !important; font-size: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form__btns > .group-btns:hover::before { animation: auto ease 0s 1 normal none running none !important; }
+  .form__btns > .group-btns:hover { transform: none !important; }
+}
+.form__btns > .group-btns > .group-btns__text-btn { font-family: inherit !important; }
+.form__btns > .group-btns > .group-btns__text-btn { font-family: inherit !important; letter-spacing: 0.3px !important; }
+
 /* =====================================================================
    INTENSE — identity layer on top of the forked theme CSS
    Tokens: black ground, gold #B8A46C, Manrope, the ≡ (three bars) motif.
@@ -2836,3 +2893,7 @@ body:has(.hmsg.is-open) .qcall { animation: none; opacity: 0; visibility: hidden
 .car__dot::after { content: ""; position: absolute; inset: -12px -5px; }
 /* smallest text on the page */
 .rvm__reply span { font-size: 11px; }
+
+/* hero still before the video mounts: only the file for this screen loads */
+.hero { background: #0b0a07 url("/sites/intense/media/hero/hero-16x9.webp?v=20261123a") center / cover no-repeat; }
+@media (max-width: 767px) { .hero { background-image: url("/sites/intense/media/hero/hero-9x16.webp?v=20261123a"); } }

@@ -29,7 +29,7 @@ export function Team() {
           </div>
           {IS_NY && <Garland className="ny-garland--team" seed={19} />}
           <Carousel name="team" centreStart={1} morph clickToFront ignore=".dcard__book" label="Лікарі та команда INTENSE">
-            {DOCTORS.map((d, i) => (
+            {DOCTORS.map((d) => (
               <article
                 key={d.id}
                 className="team-card dcard"
@@ -44,7 +44,7 @@ export function Team() {
                       className="dcard__img dcard__img--main"
                       src={`/sites/intense/team/doc-${d.photo}.webp`}
                       alt={`${d.name}, ${d.role}`}
-                      loading={i < 3 ? "eager" : "lazy"}
+                      loading="lazy"
                       decoding="async"
                     />
                     <img

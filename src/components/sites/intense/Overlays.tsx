@@ -14,7 +14,7 @@ export function Overlays() {
           <div className="form">
             <div className="form__content">
               <h3 className="form__title">
-                <span>Оберіть</span>
+                <span>Скажіть</span>
                 <span>зручний час</span>
               </h3>
               <div className="row-data">

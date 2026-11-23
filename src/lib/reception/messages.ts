@@ -25,7 +25,7 @@ const TZ = "Europe/Kyiv";
 
 const SOURCES: Record<Booking["source"], string> = {
   block: "форма «Запис на прийом»",
-  modal: "вікно запису «Оберіть зручний час»",
+  modal: "вікно запису «Скажіть зручний час»",
   call: "кнопка зв’язку (передзвонити)",
 };
 

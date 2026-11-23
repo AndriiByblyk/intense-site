@@ -29,7 +29,9 @@ export function Services() {
       <div className="svc-sign" aria-hidden="true">
         <picture>
           <source media="(min-width: 971px)" srcSet="/sites/intense/clinic/bg-sign-desk.webp" />
-          <img src="/sites/intense/clinic/bg-sign-wide.webp" alt="" decoding="async" />
+          {/* phones: 1300 px is all a 3× screen shows (58 KB instead of 146 KB) */}
+          <source media="(max-width: 767px)" srcSet="/sites/intense/clinic/bg-sign-phone.webp" />
+          <img src="/sites/intense/clinic/bg-sign-wide.webp" alt="" loading="lazy" decoding="async" />
         </picture>
       </div>
       <div className="container">

@@ -83,7 +83,7 @@ export function Advice() {
               </span>
               Запис на прийом
             </div>
-            <h2 className="bk__title">{riseWords("Оберіть зручний час для візиту")}</h2>
+            <h2 className="bk__title">{riseWords("Скажіть зручний час для візиту")}</h2>
             <p className="bk__lead">
               Залиште контакти — адміністратор передзвонить, узгодить дату й підбере лікаря під ваш запит.
             </p>
