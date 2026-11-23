@@ -1,4 +1,5 @@
 import { IS_NY } from "./edition";
+import { ArrowIcon } from "./ArrowIcon";
 import { Garland } from "./season/Garland";
 import { Decor } from "./motion/Decor";
 import { SectionMark } from "./motion/SectionMark";
@@ -66,17 +67,16 @@ export function Team() {
                 </span>
                 <div className="dcard__body">
                   <p className="dcard__role">{d.role}</p>
-                  <h4 className="dcard__name">{d.name}</h4>
+                  <h4 className="dcard__name">{d.fullName}</h4>
                   <div className="dcard__more">
                     <div className="dcard__more-inner">
                       <ul className="dcard__facts">
-                        <li>{d.fullName}</li>
                         {d.facts.map((f) => (
                           <li key={f}>{f}</li>
                         ))}
                       </ul>
                       <button type="button" className="dcard__book" data-doctor={d.name}>
-                        Записатися до лікаря <span aria-hidden="true">→</span>
+                        Записатися до лікаря <ArrowIcon className="dcard__book-arrow" size={16} />
                       </button>
                     </div>
                   </div>

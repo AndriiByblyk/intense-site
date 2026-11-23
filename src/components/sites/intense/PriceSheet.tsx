@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { CATEGORIES, EUR_NOTE, hasEur } from "./prices";
+import { ArrowIcon } from "./ArrowIcon";
 
-// "Переглянути весь прайс": a pill at the end of the directions bar (SvcNav;
+// "Переглянути прайс" + arrow: a pill at the end of the directions bar (SvcNav;
 // under the cards until 23 Nov 2026) that opens the
 // whole price list in a window (native <dialog>: Esc, focus trap and the
 // backdrop come with it). Closes with ×, Esc or a click on the backdrop.
@@ -39,12 +40,8 @@ export function PriceSheet() {
     <>
       <div className="psheet__cta">
         <button type="button" className="psheet__open" onClick={open}>
-          <span className="psheet__bars" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          Переглянути весь прайс
+          Переглянути прайс
+          <ArrowIcon className="psheet__arrow" size={18} />
         </button>
       </div>
 

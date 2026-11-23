@@ -7,6 +7,7 @@ import { useState } from "react";
 import { IntenseLogo } from "./IntenseLogo";
 import { DOCTORS } from "./staff";
 import { SEND_FAILED, sendBooking } from "./booking";
+import { ArrowIcon } from "./ArrowIcon";
 
 // Booking card before the footer (23 Nov 2026: new title, lead and button;
 // the doctor list shows each doctor's specialisation). Own markup (bk-*) instead of the theme's
@@ -213,9 +214,7 @@ export function Advice() {
                 )}
                 <button type="submit" className="bk__submit" disabled={sending} aria-busy={sending}>
                   <span>{sending ? "Надсилаємо…" : "Надіслати заявку"}</span>
-                  <span className="bk__submit-arrow" aria-hidden="true">
-                    →
-                  </span>
+                  <ArrowIcon className="bk__submit-arrow" />
                 </button>
               </form>
             )}

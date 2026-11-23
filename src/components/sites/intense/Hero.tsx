@@ -2,6 +2,7 @@ import { IS_NY } from "./edition";
 import { Garland } from "./season/Garland";
 import { HeroVideo } from "./HeroVideo";
 import { MagneticButton } from "./MagneticButton";
+import { HeroMessengers } from "./HeroMessengers";
 import { GoldDust } from "./season/GoldDust";
 
 // Hero copy condensed from the clinic's Instagram "Про нас" story.
@@ -32,15 +33,18 @@ export function Hero() {
                     </span>
                   )).flatMap((el, i) => (i === 0 ? [el] : [" ", el]))}
                 </h1>
-                <p className="ihero__sub">
-                  Комплексний підхід до здоров’я кожного пацієнта. Плануємо кожен етап наперед — щоб результат був
-                  передбачуваним і природним.
-                </p>
               </div>
             </div>
-            <div className="main-bottom">
+            {/* bottom row: the grey line (left, at the very bottom) + CTA and the
+                messengers button (right) — 23 Nov 2026 */}
+            <div className="main-bottom ihero__bottom">
+              <p className="ihero__sub">
+                Комплексний підхід до здоров’я кожного пацієнта. Плануємо кожен етап наперед — щоб результат був
+                передбачуваним і природним.
+              </p>
               <div className="main__btns-container ihero__cta">
                 <MagneticButton>Запланувати консультацію</MagneticButton>
+                <HeroMessengers />
               </div>
             </div>
           </div>

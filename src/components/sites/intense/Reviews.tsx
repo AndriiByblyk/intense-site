@@ -11,6 +11,8 @@ import { GOOGLE_REVIEWS, REVIEWS } from "./reviewsData";
 // become a swipe slider with a 01/05 counter and arrows (native scroll-snap).
 // Texts are short on purpose (reviewsData.ts), so there is no "read more" and
 // every card keeps the same height in its row.
+// 23 Nov 2026: light block (paper ground, ink type) framed by the brandbook's
+// ≡ strip at the top and bottom edge — `rvm--light`; drop the class to go dark.
 function Stars({ value }: { value: number }) {
   return (
     <span className="rvm-stars" role="img" aria-label={`${value} з 5`}>
@@ -72,7 +74,9 @@ export function Reviews() {
   };
 
   return (
-    <section className="rvm" id="section-reviews">
+    <section className="rvm rvm--light" id="section-reviews">
+      {/* brandbook motif ≡ as a narrow strip between blocks (top and bottom edge) */}
+      <div className="rvm__strip" aria-hidden="true" />
       <div className="container">
         <div className="rvm__head">
           <div className="section-label" data-reveal>
@@ -81,7 +85,7 @@ export function Reviews() {
           </div>
           <div className="rvm__titles">
             <h2 className="rvm__title" data-reveal>
-              За кожною усмішкою — <em>своя історія</em>
+              За кожною усмішкою{"\u00a0"}— <em>своя історія</em>
             </h2>
             <div className="rvm__sub" data-reveal>
               <p>Комфорт. Довіра. Результат. Саме про це розповідають наші пацієнти.</p>
@@ -148,6 +152,7 @@ export function Reviews() {
           </div>
         </div>
       </div>
+      <div className="rvm__strip" aria-hidden="true" />
     </section>
   );
 }
