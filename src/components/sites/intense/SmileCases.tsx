@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CompareReveal } from "./CompareReveal";
 import { Carousel } from "./Carousel";
+import { ArrowIcon } from "./MagneticButton";
 import { CASES, CASE_DIRS, type CaseDir } from "./cases";
 
 // Smile gallery cases with a direction filter (chips with counts). Changing
@@ -52,16 +53,11 @@ export function SmileCases() {
               <strong className="case-cap__title">{c.title}</strong>
               <span className="case-cap__text">{c.caption}</span>
             </div>
-            {/* "Story" pill: gold ≡ mark, label, arrow. Opens the case story.
+            {/* "Story" pill: label + arrow, nothing else. Opens the case story.
                 Only for cases the clinic has written a story for. */}
             {c.story && <button type="button" className="smile-slide__btn case-btn" data-modal={`modal-history-${CASES.indexOf(c) + 1}`}>
-              <span className="case-btn__mark" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
               <span className="case-btn__label">Історія кейсу</span>
-              <span className="case-btn__arrow" aria-hidden="true">→</span>
+              <ArrowIcon className="case-btn__arrow" />
             </button>}
           </div>
         ))}

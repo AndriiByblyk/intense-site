@@ -4,9 +4,18 @@ import { useRef } from "react";
 import { openBooking } from "./booking";
 
 // Hero CTA. The button leans toward the pointer, a gold fill grows from the
-// exact point the pointer entered, and the ≡ in the badge turns into an arrow.
+// exact point the pointer entered; the badge holds a plain arrow that slides
+// on hover (23 Nov 2026: arrow instead of the ≡ — minimal).
 // Plain click / keyboard behave like any button; motion is off under
 // prefers-reduced-motion and on touch.
+export function ArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14m-6-6 6 6-6 6" />
+    </svg>
+  );
+}
+
 export function MagneticButton({ children }: { children: string }) {
   const ref = useRef<HTMLButtonElement>(null);
 
@@ -51,9 +60,7 @@ export function MagneticButton({ children }: { children: string }) {
       <span className="mbtn__fill" aria-hidden="true" />
       <span className="mbtn__label">{children}</span>
       <span className="mbtn__badge" aria-hidden="true">
-        <i />
-        <i />
-        <i />
+        <ArrowIcon />
       </span>
     </button>
   );

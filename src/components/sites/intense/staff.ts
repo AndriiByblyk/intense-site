@@ -11,6 +11,9 @@ export type Doctor = {
   name: string;
   fullName: string;
   role: string;
+  /** Specialisation, shown next to the name wherever a doctor is chosen
+   *  (booking block cards, booking window select). From `facts`. */
+  spec: string;
   facts: readonly string[];
   /** `team/doc-<photo>.webp` + `-alt`; no photo → initials card. */
   photo?: string;
@@ -23,6 +26,7 @@ export const DOCTORS: readonly Doctor[] = [
     name: "Еліна Колядюк",
     fullName: "Колядюк Еліна Вікторівна",
     role: "Лікар-стоматолог",
+    spec: "Пародонтолог",
     facts: ["Пародонтологія", "Досвід — понад 5 років"],
     photo: "5",
     initials: "ЕК",
@@ -32,6 +36,7 @@ export const DOCTORS: readonly Doctor[] = [
     name: "Сергій Пайонк",
     fullName: "Пайонк Сергій Сергійович",
     role: "Головний лікар",
+    spec: "Ортопед, хірург",
     facts: ["Ортопед, хірург", "Досвід — понад 10 років"],
     photo: "3",
     initials: "СП",
@@ -41,6 +46,7 @@ export const DOCTORS: readonly Doctor[] = [
     name: "Олександр Костенко",
     fullName: "Костенко Олександр Євгенійович",
     role: "Лікар-стоматолог",
+    spec: "Ортодонт",
     facts: ["Ортодонт", "Досвід — понад 10 років"],
     initials: "ОК",
   },

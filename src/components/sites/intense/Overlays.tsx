@@ -13,8 +13,8 @@ export function Overlays() {
           <div className="form">
             <div className="form__content">
               <h3 className="form__title">
-                <span>Запланувати</span>
-                <span>консультацію</span>
+                <span>Оберіть</span>
+                <span>зручний час</span>
               </h3>
               <div className="row-data">
                 <input size={40} maxLength={400} className="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="Ім’я та прізвище" defaultValue="" type="text" name="full-name" />
@@ -24,7 +24,7 @@ export function Overlays() {
               </div>
               <div className="row-data">
                 <div className="select-wrapper">
-                  <select className="wpcf7-form-control wpcf7-select" aria-invalid="false" name="doctor"><option value="">Вибір лікаря</option><option value="Будь-який лікар">Будь-який лікар — підберемо</option>{DOCTORS.map((d) => <option key={d.id} value={d.name}>{d.name}</option>)}</select>
+                  <select className="wpcf7-form-control wpcf7-select" aria-invalid="false" name="doctor"><option value="">Вибір лікаря</option><option value="Будь-який лікар">Будь-який лікар — підберемо</option>{DOCTORS.map((d) => <option key={d.id} value={d.name}>{`${d.name} — ${d.spec.toLowerCase()}`}</option>)}</select>
                 </div>
               </div>
               <div className="row-data">
@@ -35,7 +35,7 @@ export function Overlays() {
               <div className="form__btns">
                 <div className="group-btns">
                   <button className="group-btns__text-btn" type="submit">
-                    Запланувати консультацію
+                    Надіслати заявку
                   </button>
                   <button type="submit" className="group-btns__img-btn">
                     <img src="/sites/intense/theme/images/arrow-top-black.svg" alt="arrow-top" />

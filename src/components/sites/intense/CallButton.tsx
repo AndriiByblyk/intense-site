@@ -8,16 +8,15 @@ const PHONE: { href: string; label: string } | null = null;
 
 const WAIT = 30; // seconds promised in the window
 
-// Our own tooth outline (80×92): crown + two roots.
-const TOOTH =
-  "M40 10C33 10 28 6 20 8 10 10.5 6 20 7 31c1 11 8 18 11 29 3 12 4 24 12 24 6 0 6-16 10-16s4 16 10 16c8 0 9-12 12-24 3-11 10-18 11-29 1-11-3-20.5-13-23-8-2-13 2-20 2Z";
+const INSTAGRAM = "https://www.instagram.com/intense.dental.clinic";
 
-// Floating quick-call: a tooth-shaped button with a handset inside, gold light
-// running along the contour; click opens the "we'll call you in 30 seconds"
-// window; after sending, a 30-second countdown ring.
+// Floating contact button (23 Nov 2026, replaces the pulsing tooth): a calm
+// round button with a handset — no pulse, no idle motion. Fixed on every
+// screen; it steps aside once the booking block at the bottom comes into view
+// (that block is the same action, bigger). Click opens the callback window;
+// after sending, a 30-second countdown ring.
 export function CallButton() {
   const [open, setOpen] = useState(false);
-  const [hint, setHint] = useState(false);
   const [left, setLeft] = useState<number | null>(null); // countdown after submit
   const [error, setError] = useState(false);
   const [sending, setSending] = useState(false);
@@ -25,20 +24,30 @@ export function CallButton() {
   const inputRef = useRef<HTMLInputElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  // Hint bubble once per session, 12 s after load, for 6 s.
+  // Hide near the booking block (and below it: the footer has the contacts).
+  const [away, setAway] = useState(false);
   useEffect(() => {
-    if (sessionStorage.getItem("intense-call-hint")) return;
-    const show = window.setTimeout(() => {
-      setHint(true);
-      sessionStorage.setItem("intense-call-hint", "1");
-    }, 12000);
-    const hide = window.setTimeout(() => setHint(false), 18000);
+    const bk = document.getElementById("section-booking");
+    if (!bk) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const a = bk.getBoundingClientRect().top < window.innerHeight * 0.85;
+      setAway(a);
+      if (a) setOpen(false); // the window closes with the button
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      window.clearTimeout(show);
-      window.clearTimeout(hide);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
-
   useEffect(() => {
     if (!open) return;
     if (left === null) inputRef.current?.focus({ preventScroll: true });
@@ -116,48 +125,29 @@ export function CallButton() {
       <button
         ref={btnRef}
         type="button"
-        className={`qcall${open ? " is-open" : ""}`}
+        className={`qcall${open ? " is-open" : ""}${away ? " is-away" : ""}`}
         aria-expanded={open}
         aria-controls="qcall-panel"
-        aria-label={
-          open ? "Закрити форму дзвінка" : "Передзвонимо за 30 секунд"
-        }
-        onClick={() => {
-          setOpen((o) => !o);
-          setHint(false);
-        }}
+        aria-label={open ? "Закрити" : "Зв’язатися з нами"}
+        aria-hidden={away || undefined}
+        tabIndex={away ? -1 : undefined}
+        onClick={() => setOpen((o) => !o)}
       >
-        <svg className="qcall__tooth" viewBox="0 0 80 92" aria-hidden="true">
-          <path className="qcall__body" d={TOOTH} />
-          <path className="qcall__run" d={TOOTH} pathLength={100} />
-          <g transform="translate(22.7 20.5) scale(1.35)">
-            <g className="qcall__phone">
-              <path
-                d="M6.6 3.5h2.3l1.4 4.1-2 1.4a12 12 0 0 0 6.7 6.7l1.4-2 4.1 1.4v2.3c0 1.1-.9 2-2 2C10.8 19.4 4.6 13.2 4.6 5.5c0-1.1.9-2 2-2Z"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-            </g>
-          </g>
-          <g className="qcall__close">
-            <path
-              d="M32 28l16 16M48 28 32 44"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </g>
+        <svg className="qcall__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+          <path
+            d="M6.6 3.5h2.3l1.4 4.1-2 1.4a12 12 0 0 0 6.7 6.7l1.4-2 4.1 1.4v2.3c0 1.1-.9 2-2 2C10.8 19.4 4.6 13.2 4.6 5.5c0-1.1.9-2 2-2Z"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <svg className="qcall__x" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       </button>
 
-      <div
-        className={`qcall__hint${hint && !open ? " is-on" : ""}`}
-        aria-hidden="true"
-      >
-        Передзвонимо за 30 секунд?
+      <div className="qcall__hint" aria-hidden="true">
+        Зв’язатися з нами
       </div>
 
       <div
@@ -165,7 +155,7 @@ export function CallButton() {
         ref={panelRef}
         className={`qpanel${open ? " is-open" : ""}`}
         role="dialog"
-        aria-label="Передзвонимо за 30 секунд"
+        aria-label="Зв’язатися з нами"
         aria-hidden={!open}
         inert={!open}
       >
@@ -190,9 +180,9 @@ export function CallButton() {
                 <small>сек</small>
               </span>
               <div>
-                <p className="qpanel__title">Передзвонимо за 30 секунд</p>
+                <p className="qpanel__title">Зв’язатися з нами</p>
                 <p className="qpanel__desc">
-                  Залиште номер — адміністратор INTENSE зателефонує вам сам.
+                  Залиште номер — адміністратор INTENSE передзвонить за 30 секунд.
                 </p>
               </div>
             </div>
@@ -239,6 +229,9 @@ export function CallButton() {
               {PHONE && (
                 <a href={PHONE.href}>Або зателефонуйте: {PHONE.label}</a>
               )}
+              <a className="qpanel__ig" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
+                Написати в Instagram ↗
+              </a>
               <button
                 type="button"
                 className="qpanel__alt"
