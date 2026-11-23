@@ -3076,3 +3076,10 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   .ifoot__online { padding: 0 22px 0 24px; font-size: 16px; }
   .ifoot__links { gap: 12px 22px; }
 }
+
+/* footer facade: the colour photo 107A3694 (23 Nov 2026) instead of the
+   black-and-white one; a soft shade keeps the caption readable */
+.ifoot__photo img { filter: brightness(0.86) saturate(0.95) !important; object-position: 50% 40% !important; }
+.ifoot__photo:hover img { filter: brightness(0.96) saturate(1) !important; }
+.ifoot__place img { filter: brightness(0.86) !important; }
+.ifoot__place:hover img { filter: brightness(0.96) !important; }

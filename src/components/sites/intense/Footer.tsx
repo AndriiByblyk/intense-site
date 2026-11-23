@@ -65,12 +65,12 @@ export function Footer() {
           </div>
           <a className="ifoot__photo" href={MAPS} target="_blank" rel="noopener noreferrer">
             <img
-              src="/sites/intense/clinic/facade-foot-wide.webp"
+              src="/sites/intense/clinic/facade-3694-wide.webp"
               alt="Фасад клініки INTENSE на вул. Закарпатській, 22"
               loading="lazy"
               decoding="async"
-              width={1200}
-              height={900}
+              width={1400}
+              height={1050}
             />
             <span className="ifoot__photo-cap">
               <span>
@@ -150,7 +150,7 @@ export function Footer() {
           </div>
           {/* The clinic's corner: a compact photo that opens the place in Google Maps */}
           <a className="ifoot__place" href={MAPS} target="_blank" rel="noopener noreferrer">
-            <img src="/sites/intense/clinic/facade-foot.webp" alt="Фасад клініки INTENSE на вул. Закарпатській, 22" loading="lazy" decoding="async" width={560} height={700} />
+            <img src="/sites/intense/clinic/facade-3694.webp" alt="Фасад клініки INTENSE на вул. Закарпатській, 22" loading="lazy" decoding="async" width={560} height={700} />
             <span className="ifoot__place-cta">
               Прокласти маршрут <span aria-hidden="true">↗</span>
             </span>
