@@ -120,7 +120,6 @@ export function Reviews() {
           <div className="rvm__slide is-photo is-wide" data-reveal>
             <div className="rvm__card is-photo">
               <img className="rvm__img rvm__img--envelope" src="/sites/intense/reviews/envelope-3120.webp" alt="Пацієнтка тримає фірмовий конверт INTENSE" loading="lazy" decoding="async" />
-              <span className="rvm__cap">Турбота в деталях</span>
             </div>
           </div>
           {REVIEWS.map((r, i) => (
@@ -158,8 +157,7 @@ export function Reviews() {
           ))}
           <div className="rvm__slide is-photo" data-reveal>
             <div className="rvm__card is-photo">
-              <img className="rvm__img rvm__img--reception" src="/sites/intense/reviews/reception-3553.webp" alt="Тюльпани і пакет INTENSE на рецепції з золотим знаком ≡" loading="lazy" decoding="async" />
-              <span className="rvm__cap">Рецепція INTENSE</span>
+              <img className="rvm__img rvm__img--reception" src="/sites/intense/reviews/reception-3553b.webp" alt="Тюльпани і пакет INTENSE на рецепції з золотим знаком ≡" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
