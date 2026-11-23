@@ -2789,3 +2789,29 @@ body:has(.hmsg.is-open) .qcall { opacity: 0; pointer-events: none; }
 .ifoot__label { display: flex; align-items: center; gap: 10px; }
 .ifoot__label .sl-bars { float: none; margin: 0; width: 16px; }
 .bk__mark i:nth-child(2) { width: 100%; }
+
+/* footer photo: min-height + aspect-ratio forced it wider than its column at
+   ~1024 px (69 px of sideways scroll). Width follows the column; height the row. */
+@media (min-width: 1024px) { .ifoot__photo { width: 100%; aspect-ratio: auto; min-height: 420px; } }
+
+/* ── Hero layout, 23 Nov 2026 (checked on phones) ─────────────────────────
+   Desktop: the CTA row sits on the same line as the floating contact button
+   (centres level). Phones: title + line + buttons are one block at the
+   bottom (no empty gap under the title); the messengers button and the
+   floating contact button form one tidy column on the right. */
+@media (min-width: 768px) {
+  .ihero .main__inner { padding-bottom: 22px; }
+}
+@media (max-width: 767px) {
+  .ihero .main__inner { justify-content: flex-end; padding-bottom: 16px; }
+  .ihero .main-top { margin: 0 0 18px; }
+  .main-bottom.ihero__bottom { gap: 20px; }
+  .ihero__bottom .ihero__sub { padding-right: 66px; }
+  .ihero__cta { gap: 10px; }
+  .ihero__cta .mbtn { min-height: 56px; padding-top: 4px; padding-bottom: 4px; padding-right: 4px; }
+  .ihero__cta .mbtn__badge { width: 48px; height: 48px; }
+  .hmsg__btn { width: 56px; height: 56px; }
+  /* the floating contact button waits above the messengers button while the
+     hero is on screen, so it never covers the hero line */
+  .qcall { bottom: 84px; }
+}

@@ -51,6 +51,8 @@ export function Carousel({
   const [visible, setVisible] = useState<boolean[]>([]);
   const moved = useRef(false);
   const activeRef = useRef(0);
+  // where a programmatic scroll (arrow, dot, click, goto) is meant to end
+  const targetRef = useRef<{ i: number; tries: number } | null>(null);
 
   const isCentred = () =>
     rootRef.current ? getComputedStyle(rootRef.current).getPropertyValue("--c").trim() === "1" : false;
@@ -72,6 +74,7 @@ export function Carousel({
       const track = trackRef.current;
       if (!track) return;
       const k = ((i % n) + n) % n;
+      targetRef.current = { i: k, tries: 0 };
       track.scrollTo({ left: leftFor(k), behavior: smooth ? "smooth" : "instant" });
     },
     [n, leftFor],
@@ -136,22 +139,35 @@ export function Carousel({
     const onTouchEnd = (e: TouchEvent) => {
       const dx = (e.changedTouches[0]?.clientX ?? startX) - startX;
       if (startedAtEnd && atEnd() && dx < -40) {
-        track.scrollTo({ left: 0, behavior: "smooth" });
+        targetRef.current = { i: 0, tries: 0 }; // finished by onScrollEnd if it stops short
+        track.scrollTo({ left: leftFor(0), behavior: "smooth" });
       }
     };
     track.addEventListener("touchstart", onTouchStart, { passive: true });
     track.addEventListener("touchend", onTouchEnd, { passive: true });
-    // A smooth programmatic scroll (arrows, dots, click-to-front) can stop a
-    // few dozen px short of the snap point while the morph runs, and the
-    // browser does not re-snap it. When a scroll ends off-centre, finish it.
+    // A smooth programmatic scroll (arrows, dots, click-to-front, rewind) can
+    // stop short — long jumps stop at an intermediate snap point (snap-stop:
+    // always), and the morph can leave it a few dozen px off. When a scroll
+    // ends away from where it was sent, finish it (a few tries at most). A
+    // swipe in a centred gallery is finished onto the slide it settled on.
     const onScrollEnd = () => {
       measure();
-      if (!isCentred()) return;
-      const want = leftFor(activeRef.current);
       const max = track.scrollWidth - track.clientWidth;
-      const target = Math.max(0, Math.min(max, want));
-      if (Math.abs(track.scrollLeft - target) > 2) track.scrollTo({ left: target, behavior: "smooth" });
+      const t = targetRef.current;
+      const goal = t ? t.i : isCentred() ? activeRef.current : null;
+      if (goal === null) return;
+      const target = Math.max(0, Math.min(max, leftFor(goal)));
+      if (Math.abs(track.scrollLeft - target) <= 2 || (t && t.tries >= 3)) {
+        targetRef.current = null;
+        return;
+      }
+      if (t) t.tries++;
+      track.scrollTo({ left: target, behavior: "smooth" });
     };
+    // a finger or wheel takes over: forget the programmatic target
+    const dropTarget = () => (targetRef.current = null);
+    track.addEventListener("touchstart", dropTarget, { passive: true });
+    track.addEventListener("wheel", dropTarget, { passive: true });
     track.addEventListener("scroll", onScroll, { passive: true });
     track.addEventListener("scrollend", onScrollEnd);
     // keep the node this effect subscribed to, so cleanup unsubscribes the same one
@@ -176,6 +192,8 @@ export function Carousel({
       track.removeEventListener("wheel", onUser);
       track.removeEventListener("touchstart", onTouchStart);
       track.removeEventListener("touchend", onTouchEnd);
+      track.removeEventListener("touchstart", dropTarget);
+      track.removeEventListener("wheel", dropTarget);
       ro.disconnect();
       cancelAnimationFrame(raf);
     };
