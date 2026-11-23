@@ -1,7 +1,10 @@
 // "Мета візиту" — one list for the booking block and the booking window
 // (the window had its own copy, with a typo: «парадонтологічне»).
+export const ONLINE_PURPOSE = "Онлайн-консультація (фото та знімки)";
+
 export const PURPOSES = [
   "Консультація",
+  "Онлайн-консультація (фото та знімки)",
   "Профілактика та пародонтологічне лікування",
   "Ортопедичне лікування",
   "Терапевтичне лікування",

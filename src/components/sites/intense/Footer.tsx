@@ -5,6 +5,7 @@ import { rise } from "./motion/Rise";
 import { IntenseLogo } from "./IntenseLogo";
 import { MagneticButton } from "./MagneticButton";
 import { ContactButton } from "./ContactButton";
+import { OnlineConsultButton } from "./OnlineConsultButton";
 import { NAV } from "./nav";
 import { SectionMark } from "./motion/SectionMark";
 import { CONTACTS, ContactIcon } from "./contacts";
@@ -45,15 +46,21 @@ export function Footer() {
               Запишіться заздалегідь — і лікар матиме час саме для вас: огляд, сканування та зрозумілий план лікування
               за один візит.
             </p>
+            {/* two main actions side by side, then the quiet ways to reach us */}
             <div className="ifoot__actions">
-              <MagneticButton>Запланувати візит</MagneticButton>
-              <ContactButton />
-              <a className="ifoot__social" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
-                <span className="ifoot__social-ico" aria-hidden="true">
-                  <ContactIcon id="instagram" />
-                </span>
-                @intense.dental.clinic <span aria-hidden="true">↗</span>
-              </a>
+              <div className="ifoot__main">
+                <MagneticButton>Запланувати візит</MagneticButton>
+                <OnlineConsultButton />
+              </div>
+              <div className="ifoot__links">
+                <ContactButton />
+                <a className="ifoot__social" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
+                  <span className="ifoot__social-ico" aria-hidden="true">
+                    <ContactIcon id="instagram" />
+                  </span>
+                  @intense.dental.clinic <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
           <a className="ifoot__photo" href={MAPS} target="_blank" rel="noopener noreferrer">

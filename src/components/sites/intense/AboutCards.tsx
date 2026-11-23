@@ -18,14 +18,15 @@ const CARDS: Card[] = [
     size: "narrow",
   },
   {
-    title: "Онлайн-консультація",
-    text: "Живете в іншому місті чи хочете спершу порадитися? Надішліть фото усмішки й знімки — лікар перегляне їх і розповість про варіанти лікування ще до візиту — в будь-якому зручному для вас месенджері.",
+    title: "Результат, що залишається надовго",
+    text: "Лікування не закінчується останнім візитом: ми запрошуємо на контрольні огляди та професійну гігієну кожні пів року — щоб естетика й здоров’я усмішки зберігалися роками.",
     size: "full",
   },
 ];
 
-// Typographic bento: a wide and a narrow card, then the online consultation
-// across the full width on desktop; one column on phones. Everything is always
+// Typographic bento: a wide and a narrow card, then the third principle
+// (the result lasts — check-ups and hygiene) across the full width on desktop
+// (23 Nov 2026: was the online consultation, now a button in the footer); one column on phones. Everything is always
 // readable (no hidden content).
 //  - cards rise in one after another when the grid enters the viewport
 //  - desktop: a gold light follows the pointer inside the hovered card,

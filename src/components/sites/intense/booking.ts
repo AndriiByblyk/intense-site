@@ -2,6 +2,17 @@
 // (public/sites/intense/theme/js/site.js exposes window.intenseOpenModal).
 type IntenseWindow = Window & { intenseOpenModal?: () => void };
 
+/** Opens the booking window with a purpose already chosen (the footer's
+ *  "Онлайн-консультація"). */
+export function openBookingFor(purpose: string) {
+  openBooking();
+  const sel = document.querySelector<HTMLSelectElement>('#modal select[name="purpose"]');
+  if (sel) {
+    sel.value = purpose;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+}
+
 export function openBooking() {
   const w = window as IntenseWindow;
   if (typeof w.intenseOpenModal === "function") {

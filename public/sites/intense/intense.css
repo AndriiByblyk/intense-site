@@ -3047,3 +3047,32 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   .bk { padding-bottom: 24px; }
 }
 @media (min-width: 1241px) { .rvm__sub { max-width: none; } }
+
+/* ── Footer invite actions (23 Nov 2026): two main actions side by side, the
+   contact button + Instagram below them as quiet links ─────────────────── */
+.ifoot__actions { display: grid !important; gap: 22px; justify-items: start; }
+.ifoot__main { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ifoot__links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.ifoot__main .mbtn { min-height: 64px; }
+.ifoot__online {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 26px 0 28px;
+  border: 1px solid rgba(184, 164, 108, 0.55); border-radius: 999px; background: transparent; cursor: pointer;
+  font: 600 17px/1 var(--font-manrope), sans-serif; letter-spacing: 0.01em; color: var(--paper);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.2s var(--ease-out);
+}
+.ifoot__online svg { color: var(--gold); transition: color 0.3s, transform 0.35s var(--ease-out); }
+@media (hover: hover) { .ifoot__online:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); } .ifoot__online:hover svg { color: var(--ink); transform: translate(2px, -2px); } }
+.ifoot__online:active { transform: scale(0.97); }
+.ifoot__online:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* the quiet links share one size */
+.ifoot__links .fcontact { font-size: 15px; gap: 10px; }
+.ifoot__links .fcontact__ico { width: 36px; height: 36px; }
+.ifoot__links .fcontact__ico svg { width: 18px; height: 18px; }
+.ifoot__links .ifoot__social { font-size: 15px; border-bottom: 0; padding: 0; }
+@media (max-width: 767px) {
+  .ifoot__actions { justify-items: stretch; }
+  .ifoot__main { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .ifoot__main .mbtn, .ifoot__online { width: 100%; min-height: 58px; justify-content: space-between; }
+  .ifoot__online { padding: 0 22px 0 24px; font-size: 16px; }
+  .ifoot__links { gap: 12px 22px; }
+}
