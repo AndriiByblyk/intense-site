@@ -64,14 +64,14 @@ export function Services() {
                     decoding="async"
                     loading="lazy"
                     className="services__card-bg svc__bw"
-                    src={`/sites/intense/clinic/${c.photo}-dim.webp?v=1123`}
+                    src={`/sites/intense/clinic/${c.photo}-dim.webp?v=1123c`}
                     alt=""
                   />
                   <img
                     decoding="async"
                     loading="lazy"
                     className="services__card-bg svc__color"
-                    src={`/sites/intense/clinic/${c.photo}-bw.webp?v=1123`}
+                    src={`/sites/intense/clinic/${c.photo}-bw.webp?v=1123c`}
                     alt=""
                   />
                   <div className="svc__head">

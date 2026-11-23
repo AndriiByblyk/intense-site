@@ -3158,3 +3158,18 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   100% { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .rvm__score .rvm__score-go svg { animation: none !important; } }
+
+/* service cards at rest: a lighter shade — the photo shows through more; the
+   gradient still deepens behind the title and the text. Opened (prices): the
+   darker shade as before, for reading the list. */
+.services .services__card.svc::before {
+  background: linear-gradient(180deg, rgba(11, 10, 7, 0.42) 0%, rgba(11, 10, 7, 0) 28%, rgba(11, 10, 7, 0.06) 48%, rgba(11, 10, 7, 0.86) 80%);
+  transition: opacity 0.6s;
+}
+.services .services__card.svc::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.6s;
+  background: linear-gradient(180deg, rgba(11, 10, 7, 0.6) 0%, rgba(11, 10, 7, 0.15) 32%, rgba(11, 10, 7, 0.95) 78%);
+  border-radius: inherit;
+}
+.services .svc.is-open::after, .services .svc:focus-visible::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .services .svc:hover::after { opacity: 1; } }
