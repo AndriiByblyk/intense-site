@@ -20,22 +20,23 @@ const U = 0.72 / CAP;
 const em = (n: number) => `${+(n * U).toFixed(4)}em`;
 const pct = (n: number, of: number) => `${+((n / of) * 100).toFixed(3)}%`;
 
+// width and the space before each glyph, worked out once
+const LAYOUT = ORDER.map((o, i) => {
+  const g = "l" in o ? LETTERS[o.l] : ES[o.e];
+  const prev = i === 0 ? null : ORDER[i - 1];
+  const pg = prev ? ("l" in prev ? LETTERS[prev.l] : ES[prev.e]) : null;
+  return { o, width: em(g.w), gap: pg ? em(g.x - (pg.x + pg.w)) : "0" };
+});
+
 export function IntenseLogo({ compact = false, intro = true, tagline = false, className = "" }: Props) {
-  let prevEnd = 0;
   return (
     <span
       className={`ilogo${compact ? " is-compact" : ""}${intro ? " is-intro" : ""}${tagline ? " has-tag" : ""} ${className}`}
       aria-label={tagline ? "INTENSE Dental Clinic" : "INTENSE"}
       role="img"
     >
-      {ORDER.map((o, i) => {
-        const g = "l" in o ? LETTERS[o.l] : ES[o.e];
-        const style = {
-          "--i": i,
-          width: em(g.w),
-          marginLeft: i === 0 ? 0 : em(g.x - prevEnd),
-        } as React.CSSProperties;
-        prevEnd = g.x + g.w;
+      {LAYOUT.map(({ o, width, gap }, i) => {
+        const style = { "--i": i, width, marginLeft: gap } as React.CSSProperties;
         if ("e" in o) {
           const e = ES[o.e];
           return (
