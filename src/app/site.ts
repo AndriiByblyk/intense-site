@@ -6,7 +6,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://intense-si
 // Only the production deployment of the clinic's site may be indexed; previews,
 // local builds and the New Year edition (a copy of the same content on its own
 // project) stay out of search. Its canonical links still point to SITE_URL.
-export const INDEXABLE = process.env.VERCEL_ENV === "production" && process.env.NEXT_PUBLIC_EDITION !== "ny";
+// NOINDEX=1 (build env) keeps copies such as the redesign project out of search
+export const INDEXABLE = process.env.VERCEL_ENV === "production" && process.env.NEXT_PUBLIC_EDITION !== "ny" && process.env.NOINDEX !== "1";
 
 export const SITE = {
   name: "INTENSE Dental Clinic",

@@ -13,7 +13,7 @@ import { Footer } from "@/components/sites/intense/Footer";
 import { Overlays } from "@/components/sites/intense/Overlays";
 import { CallButton } from "@/components/sites/intense/CallButton";
 import { SiteScripts } from "@/components/sites/intense/SiteScripts";
-import { MotionObserver } from "@/components/sites/intense/motion/MotionObserver";
+import { Reveal } from "@/components/sites/intense/motion/Reveal";
 import { SeasonDefs } from "@/components/sites/intense/season/SeasonDefs";
 import { IS_NY } from "@/components/sites/intense/edition";
 
@@ -92,6 +92,8 @@ export default function Home() {
           <link rel="stylesheet" href={v("/sites/intense/season-ny.css")} precedence="high" />
         </>
       )}
+      {/* redesign layer: palette, type, surfaces, scroll reveal — loaded last */}
+      <link rel="stylesheet" href={v("/sites/intense/redesign.css")} precedence="redesign" />
       {IS_NY && <SeasonDefs />}
       <Header />
       <main>
@@ -107,7 +109,7 @@ export default function Home() {
       <Overlays />
       <CallButton />
       <SiteScripts version={ASSET_V} />
-      <MotionObserver />
+      <Reveal />
     </>
   );
 }
