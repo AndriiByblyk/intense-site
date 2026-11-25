@@ -3161,3 +3161,9 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .ilogo.is-compact .ilogo__l, .ilogo.is-compact .ilogo__e:not(.ilogo__e--mark) { margin-left: 0 !important; width: 0 !important; }
 .ilogo.is-compact .ilogo__e--mark { width: 0.84em !important; margin-left: 0 !important; }
 .ilogo.is-compact .ilogo__e--mark i { height: 0.12em; }
+/* glyphs keep their drawn widths (never squeezed by flex) */
+.ilogo > .ilogo__l, .ilogo > .ilogo__e { flex: none; }
+/* full-width wordmarks (footer, brandbook covers): sized to the width of
+   their box — the word is 8.68em wide — instead of being spread apart */
+.ifoot__mark, .bb__cover-logo, .bbm-foot { container-type: inline-size; }
+.ifoot__mark .ilogo, .bb__cover-logo .ilogo, .bbm-foot .ilogo { font-size: calc(100cqi / 8.68) !important; width: auto !important; justify-content: flex-start !important; }
