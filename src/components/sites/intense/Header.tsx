@@ -169,8 +169,10 @@ export function Header() {
                 openBooking();
               }}
             >
-              Запланувати візит
-              <ArrowIcon size={18} />
+              <span className="mmenu__cta-label">Запланувати візит</span>
+              <span className="mmenu__cta-go" aria-hidden="true">
+                <ArrowIcon size={20} />
+              </span>
             </button>
             <IntenseLogo intro={false} className="mmenu__mark" />
           </div>
