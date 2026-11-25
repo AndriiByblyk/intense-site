@@ -316,3 +316,27 @@ html.mo-ready [data-reveal]:not(.is-in) .rw > span { transform: none; }
 }
 /* buttons press in on touch too */
 .mbtn:active, .rvm__btn:active, .car__arrow:active, .case-filter button:active, .svc-nav button:active { transform: scale(0.97); transition-duration: 0.12s; }
+
+/* ---- 25 Nov: user notes ---------------------------------------------- */
+/* Gallery head: one title block on the left, the lead on the right at the
+   title's last line (was: second line pushed to the right edge, the lead
+   floating under it — a big empty gap in the middle) */
+@media (min-width: 1024px) {
+  .smile__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 6vw, 112px); }
+  .smile__inner > * { grid-column: 1 / -1; }
+  .smile__inner > .ismile__title { grid-column: 1; }
+  .smile__inner > .ismile__lead { grid-column: 2; align-self: end; margin: 0 !important; max-width: 46ch; }
+  .smile__inner > .ismile__lead p { font-size: var(--t-lead) !important; }
+  .ismile__title > span:last-child { text-align: start !important; }
+  .smile__inner > .ismile__lead + * { margin-top: clamp(48px, 5vw, 72px); }
+}
+@media (max-width: 1023px) { .ismile__title > span:last-child { text-align: start !important; } }
+
+/* Services directions: two even rows of four on desktop (7 directions + the
+   price button), kept to the left so they don't run over the sign photo */
+@media (min-width: 971px) {
+  .svc-nav__list { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px !important; max-width: 880px; }
+  .svc-nav__list > li { display: flex; }
+  .svc-nav__item, .svc-nav__extra .psheet__open { width: 100%; justify-content: center; align-items: center; text-align: center; min-height: 48px !important; }
+  .svc-nav__extra .psheet__cta { width: 100%; }
+}
