@@ -340,3 +340,10 @@ html.mo-ready [data-reveal]:not(.is-in) .rw > span { transform: none; }
   .svc-nav__item, .svc-nav__extra .psheet__open { width: 100%; justify-content: center; align-items: center; text-align: center; min-height: 48px !important; }
   .svc-nav__extra .psheet__cta { width: 100%; }
 }
+
+/* narrow phones: the gallery has 16 dots — keep both arrows inside the screen */
+@media (max-width: 400px) {
+  .car .car__nav { gap: 8px; }
+  .car--smile .car__dots { gap: 4px; }
+  .car--smile .car__dot:not(.is-active) { width: 6px; height: 6px; }
+}

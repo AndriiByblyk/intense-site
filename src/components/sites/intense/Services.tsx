@@ -50,7 +50,7 @@ export function Services() {
           </div>
           <SvcNav extra={<PriceSheet />} />
           <PriceScroll />
-          <Carousel name="services" className="services__cards" nudge clickPeek morph label="Послуги та ціни">
+          <Carousel name="services" className="services__cards" clickPeek morph label="Послуги та ціни">
             {CATEGORIES.map((c) => {
               const n = allItems(c).length;
               return (

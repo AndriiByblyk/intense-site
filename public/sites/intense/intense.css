@@ -1506,30 +1506,6 @@ html { scroll-behavior: smooth; }
 @media (max-width: 1023px) { .iadvice .advice__inner { padding: 32px 24px; border-radius: 22px; } }
 @media (max-width: 767px) { .iadvice .advice__inner { padding: 28px 18px; } }
 
-/* Services on phones: one-time "swipe" hint on the first card only */
-.svc-swipe {
-  position: absolute;
-  top: 50%;
-  right: 6px;
-  z-index: 5;
-  display: grid;
-  grid-auto-flow: column;
-  place-items: center;
-  width: 44px;
-  height: 64px;
-  margin-top: -32px;
-  border-radius: 999px;
-  background: rgba(241, 239, 233, 0.12);
-  border: 1px solid rgba(241, 239, 233, 0.22);
-  color: rgba(241, 239, 233, 0.75);
-  cursor: pointer;
-  transition: opacity 0.4s, transform 0.4s;
-  animation: svc-swipe-nudge 1.6s var(--ease-io) 1.2s 2 both;
-}
-.svc-swipe svg { width: 22px; height: 22px; }
-.svc-swipe.is-gone { opacity: 0; transform: translateX(10px); pointer-events: none; }
-@keyframes svc-swipe-nudge { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(-8px); } 70% { transform: translateX(0); } }
-@media (min-width: 768px) { .svc-swipe { display: none; } }
 @media (prefers-reduced-motion: reduce) { .svc-swipe { animation: none; } }
 
 /* ---------------------------------------------------------------------
@@ -1708,9 +1684,6 @@ html { scroll-behavior: smooth; }
 }
 .car__dot.is-active { width: 22px; background: var(--gold); }
 @media (max-width: 767px) { .car__arrow { display: none; } .car__nav { margin-top: 20px; } }
-/* nudge: the row leans left and back ("wants to swipe") */
-.car__rail.is-nudge { animation: car-nudge 1.4s var(--ease-io); }
-@keyframes car-nudge { 0%, 100% { translate: 0; } 32% { translate: -72px; } 58% { translate: 0; } 74% { translate: -20px; } }
 
 /* ---- services: left-aligned, next card peeks in, bleeds to the screen edge */
 .car--services { --pv: 1.12; --gap: 12px; }
@@ -1766,7 +1739,6 @@ html { scroll-behavior: smooth; }
    only the handle captures the drag */
 .cmp { touch-action: pan-x pan-y; }
 .cmp__handle { touch-action: none; }
-@media (prefers-reduced-motion: reduce) { .car__rail.is-nudge { animation: none; } }
 .car__track { position: relative; }
 .services { overflow-x: clip; }
 .car--services { margin-right: calc(-1 * max(32px, (100vw - 1440px) / 2 + 32px)); }
@@ -3105,11 +3077,11 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   .car--smile .car__slide.is-active { opacity: 1; }
   .car--smile .car__slide:not(.is-active):hover { opacity: 1; }
 }
-/* phones: arrows on the gallery too (with the dots between them) */
+/* phones: arrows on every carousel (dots between them), as on the gallery */
 @media (max-width: 767px) {
-  .car--smile .car__arrow { display: grid; place-items: center; width: 44px; height: 44px; }
-  .car--smile .car__arrow svg { width: 44px; height: 44px; }
-  .car--smile .car__nav { gap: 12px; }
+  .car .car__arrow { display: grid; place-items: center; width: 44px; height: 44px; }
+  .car .car__arrow svg { width: 44px; height: 44px; }
+  .car .car__nav { gap: 12px; }
 }
 @media (max-width: 767px) { .car--smile .car__rail { align-items: flex-start; } .car--smile .car__nav { margin-top: 12px; } }
 /* phones: "Історія кейсу" sits on the photo's top-right corner (as on desktop),

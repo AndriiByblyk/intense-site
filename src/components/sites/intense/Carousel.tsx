@@ -7,8 +7,6 @@ type Props = {
   name: string;
   /** Slide to show first when the layout is centred (desktop galleries). */
   centreStart?: number;
-  /** "Wants to swipe" nudge, twice, until the visitor moves the row. */
-  nudge?: boolean;
   /** Clicking a side slide brings it to the front. */
   clickToFront?: boolean;
   /** Clicking the slide peeking in on the right moves one step. */
@@ -33,7 +31,6 @@ type Props = {
 export function Carousel({
   name,
   centreStart = 0,
-  nudge = false,
   clickToFront = false,
   clickPeek = false,
   ignore,
@@ -127,8 +124,6 @@ export function Carousel({
     let raf = 0;
     const measure = () => {
       raf = 0;
-      // the nudge shifts the row visually; measure once it has finished
-      if (railRef.current?.classList.contains("is-nudge")) return;
       const els = slideEls();
       const tr = track.getBoundingClientRect();
       const centred = isCentred();
@@ -278,42 +273,6 @@ export function Carousel({
       cancelAnimationFrame(raf);
     };
   }, [morph]);
-
-  // The peeking card "wants to swipe": twice, then never again.
-  useEffect(() => {
-    if (!nudge) return;
-    const root = rootRef.current;
-    const rail = railRef.current;
-    if (!root || !rail || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let count = 0;
-    const timers: number[] = [];
-    const play = () => {
-      if (moved.current || count >= 2) return;
-      count++;
-      rail.classList.remove("is-nudge");
-      void rail.offsetWidth;
-      rail.classList.add("is-nudge");
-      timers.push(
-        window.setTimeout(() => {
-          rail.classList.remove("is-nudge");
-          rail.dispatchEvent(new Event("animationend"));
-        }, 1500),
-      );
-    };
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        timers.push(window.setTimeout(play, 700), window.setTimeout(play, 5200));
-        io.disconnect();
-      },
-      { threshold: 0.55 },
-    );
-    io.observe(root);
-    return () => {
-      io.disconnect();
-      timers.forEach((t) => window.clearTimeout(t));
-    };
-  }, [nudge]);
 
   const onSlideClickCapture = (i: number) => (e: React.MouseEvent) => {
     if (i === activeRef.current) return;
