@@ -51,10 +51,13 @@ export function Carousel({
   // where a programmatic scroll (arrow, dot, click, goto) is meant to end
   const targetRef = useRef<{ i: number; tries: number } | null>(null);
 
-  const isCentred = () =>
-    rootRef.current ? getComputedStyle(rootRef.current).getPropertyValue("--c").trim() === "1" : false;
+  const isCentred = useCallback(
+    () =>
+      rootRef.current ? getComputedStyle(rootRef.current).getPropertyValue("--c").trim() === "1" : false,
+    [],
+  );
 
-  const slideEls = () => Array.from(railRef.current?.children ?? []) as HTMLElement[];
+  const slideEls = useCallback(() => Array.from(railRef.current?.children ?? []) as HTMLElement[], []);
 
   const leftFor = useCallback((i: number) => {
     const track = trackRef.current;
@@ -64,7 +67,7 @@ export function Carousel({
     return isCentred()
       ? el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2
       : el.offsetLeft - pad;
-  }, []);
+  }, [isCentred, slideEls]);
 
   const setActiveIndex = useCallback((i: number) => {
     if (i === activeRef.current) return;
@@ -98,7 +101,7 @@ export function Carousel({
       targetRef.current = { i: k, tries: 0 };
       track.scrollTo({ left: leftFor(k), behavior: smooth ? "smooth" : "instant" });
     },
-    [n, leftFor],
+    [n, leftFor, isCentred],
   );
 
   // Outside controls (the services directions bar) jump with a
@@ -229,7 +232,7 @@ export function Carousel({
       ro.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [centreStart, leftFor]);
+  }, [centreStart, leftFor, isCentred, slideEls]);
 
   // Morph: every frame the row moves, each slide gets --p, its signed distance
   // in slides from the snap point (centre, or the left edge), clamped to the
@@ -272,7 +275,7 @@ export function Carousel({
       ro.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [morph]);
+  }, [morph, isCentred, slideEls]);
 
   const onSlideClickCapture = (i: number) => (e: React.MouseEvent) => {
     if (i === activeRef.current) return;
