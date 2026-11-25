@@ -352,3 +352,16 @@ html.mo-ready [data-reveal]:not(.is-in) .rw > span { transform: none; }
   .car--smile .car__dots { gap: 4px; }
   .car--smile .car__dot:not(.is-active) { width: 6px; height: 6px; }
 }
+
+/* mobile menu: the clinic's round avatar mark (black disc, the wordmark)
+   centred in the free space between the links and the button */
+.mmenu__badge {
+  align-self: center; display: grid; place-items: center; flex: none;
+  width: clamp(116px, 38vw, 176px); aspect-ratio: 1; border-radius: 50%;
+  background: #000; color: #fff;
+  box-shadow: 0 0 0 1px rgba(184, 164, 108, 0.28), 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 0 80px -10px rgba(184, 164, 108, 0.14);
+  opacity: 0; transform: scale(0.86); transition: opacity 0.3s, transform 0.3s;
+}
+.mmenu__badge .ilogo { font-size: clamp(10.2px, 3.33vw, 15.4px); } /* wordmark = 76 % of the disc, as on the avatar */
+.mmenu.is-open .mmenu__badge { opacity: 1; transform: none; transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: calc(0.28s + 0.07s * var(--i)); }
+@media (max-height: 600px) { .mmenu__badge { display: none; } }

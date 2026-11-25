@@ -3145,3 +3145,19 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 }
 .services .svc.is-open::after, .services .svc:focus-visible::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) { .services .svc:hover::after { opacity: 1; } }
+
+/* ---------------------------------------------------------------------
+   Logo v3 (25 Nov 2026): drawn to the clinic's own logo — letters are
+   outlines (IntenseLogo.tsx + logoGeometry.ts), widths and spacing come
+   inline in em, so the flex gap is off; the E's bars have their own
+   lengths (first E short·full·short, last E full·short·full).
+   --------------------------------------------------------------------- */
+.ilogo { gap: 0; }
+.ilogo__l { max-width: none; height: 0.72em; }
+.ilogo__l > span { display: block; height: 100%; }
+.ilogo__l svg { display: block; width: 100%; height: 100%; fill: currentColor; overflow: visible; }
+.ilogo__e { --h: 0.72em; height: 0.72em; max-width: none; }
+.ilogo__e i { height: 0.12em; min-height: 2px; }
+.ilogo.is-compact .ilogo__l, .ilogo.is-compact .ilogo__e:not(.ilogo__e--mark) { margin-left: 0 !important; width: 0 !important; }
+.ilogo.is-compact .ilogo__e--mark { width: 0.84em !important; margin-left: 0 !important; }
+.ilogo.is-compact .ilogo__e--mark i { height: 0.12em; }

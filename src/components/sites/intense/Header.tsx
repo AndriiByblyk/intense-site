@@ -160,7 +160,11 @@ export function Header() {
               ))}
             </ol>
           </nav>
-          <div className="mmenu__foot" style={{ "--i": NAV.length } as React.CSSProperties}>
+          {/* the clinic's round avatar mark (as on Instagram) in the free space */}
+          <span className="mmenu__badge" style={{ "--i": NAV.length } as React.CSSProperties} aria-hidden="true">
+            <IntenseLogo intro={false} />
+          </span>
+          <div className="mmenu__foot" style={{ "--i": NAV.length + 1 } as React.CSSProperties}>
             <button
               type="button"
               className="mmenu__cta"
@@ -172,7 +176,6 @@ export function Header() {
               Запланувати візит
               <ArrowIcon size={18} />
             </button>
-            <IntenseLogo intro={false} className="mmenu__mark" />
           </div>
         </div>
       </div>
