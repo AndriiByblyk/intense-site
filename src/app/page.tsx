@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { INDEXABLE, SITE, SITE_URL } from "./site";
 import { CATEGORIES } from "@/components/sites/intense/prices";
+import { DOCTORS } from "@/components/sites/intense/staff";
 import { Header } from "@/components/sites/intense/Header";
 import { Hero } from "@/components/sites/intense/Hero";
 import { About } from "@/components/sites/intense/About";
@@ -61,7 +62,11 @@ const JSON_LD = {
     postalCode: SITE.address.postalCode,
     addressCountry: SITE.address.country,
   },
+  geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
   hasMap: SITE.maps,
+  areaServed: { "@type": "City", name: SITE.address.city },
+  priceRange: SITE.priceRange,
+  knowsLanguage: "uk",
   sameAs: [SITE.instagram],
   openingHoursSpecification: SITE.hours.map((h) => ({
     "@type": "OpeningHoursSpecification",
@@ -71,7 +76,8 @@ const JSON_LD = {
   })),
   medicalSpecialty: "Dentistry",
   availableService: CATEGORIES.map((c) => ({ "@type": "MedicalProcedure", name: c.title })),
-  currenciesAccepted: "UAH",
+  currenciesAccepted: "UAH, EUR",
+  employee: DOCTORS.map((d) => ({ "@type": "Person", name: d.fullName, jobTitle: d.role })),
 };
 
 export default function Home() {
