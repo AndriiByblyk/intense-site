@@ -69,5 +69,5 @@ export const STAFF: readonly StaffMember[] = [
   { name: "Олеся Медяник", role: "Адміністратор", photo: "staff-olesia.webp", initials: "ОМ" },
   { name: "Володимир Деяк", role: "Старший асистент", photo: "staff-volodymyr.webp", initials: "ВД" },
   { name: "Таїсія Лучка", role: "Асистент стоматолога", photo: "staff-taisiia.webp", initials: "ТЛ" },
-  { name: "Стас Бондарчук", role: "Асистент стоматолога", initials: "СБ" },
+  { name: "Бондарчук Стас", role: "Асистент стоматолога", initials: "СБ" },
 ];
