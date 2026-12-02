@@ -207,7 +207,7 @@ export const CATEGORIES: Category[] = [
     num: "07",
     title: "Лікування м’язових та суглобових патологій",
     short: "Суглоби та м’язи",
-    photo: "clinic-26-doctor-assistant",
+    photo: "clinic-46-splint-model",
     from: "1 500 грн",
     groups: [
       {
