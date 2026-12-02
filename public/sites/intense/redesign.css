@@ -395,3 +395,10 @@ html.mo-ready [data-reveal]:not(.is-in) .rw > span { transform: none; }
   .mmenu.is-open .mmenu__cta::after, .mmenu__cta:active .mmenu__cta-go svg { animation: none; }
   .mmenu__cta-go svg, .mmenu:not(.is-open) .mmenu__cta-go svg { transform: none; transition: none; }
 }
+
+/* desktop statements (philosophy, doctors): back to the wide 1030 px column
+   they had before the redesign pass — the 24ch cap pushed them into a narrow
+   block hugging the right edge (user, 2 Dec 2026) */
+@media (min-width: 1024px) {
+  .sw.about-us__title, .sw.team__title { max-width: 1030px; width: 100%; }
+}
