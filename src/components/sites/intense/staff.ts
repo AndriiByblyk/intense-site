@@ -23,7 +23,7 @@ export type Doctor = {
 export const DOCTORS: readonly Doctor[] = [
   {
     id: "kolyadyuk",
-    name: "Еліна Колядюк",
+    name: "Колядюк Еліна",
     fullName: "Колядюк Еліна Вікторівна",
     // 2 Dec 2026 (user): title is «Лікар-стоматолог»; periodontology only
     // inside the card, in the facts
@@ -35,7 +35,7 @@ export const DOCTORS: readonly Doctor[] = [
   },
   {
     id: "payonk",
-    name: "Сергій Пайонк",
+    name: "Пайонк Сергій",
     fullName: "Пайонк Сергій Сергійович",
     role: "Головний лікар",
     spec: "Ортопед, хірург",
@@ -45,7 +45,7 @@ export const DOCTORS: readonly Doctor[] = [
   },
   {
     id: "kostenko",
-    name: "Олександр Костенко",
+    name: "Костенко Олександр",
     fullName: "Костенко Олександр Євгенійович",
     role: "Лікар-ортодонт",
     spec: "Ортодонт",
@@ -66,8 +66,8 @@ export type StaffMember = {
 };
 
 export const STAFF: readonly StaffMember[] = [
-  { name: "Олеся Медяник", role: "Адміністратор", photo: "staff-olesia.webp", initials: "ОМ" },
-  { name: "Володимир Деяк", role: "Старший асистент", photo: "staff-volodymyr.webp", initials: "ВД" },
-  { name: "Таїсія Лучка", role: "Асистент стоматолога", photo: "staff-taisiia.webp", initials: "ТЛ" },
+  { name: "Медяник Олеся", role: "Адміністратор", photo: "staff-olesia.webp", initials: "ОМ" },
+  { name: "Деяк Володимир", role: "Старший асистент", photo: "staff-volodymyr.webp", initials: "ВД" },
+  { name: "Лучка Таїсія", role: "Асистент стоматолога", photo: "staff-taisiia.webp", initials: "ТЛ" },
   { name: "Бондарчук Стас", role: "Асистент стоматолога", initials: "СБ" },
 ];

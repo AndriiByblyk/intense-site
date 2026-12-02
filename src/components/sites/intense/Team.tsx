@@ -14,12 +14,12 @@ import { DOCTORS, STAFF, type Doctor, type StaffMember } from "./staff";
 // Order (23 Nov 2026, user): administrator on the left, the head doctor in
 // the centre (the start card), then the other doctors and the team.
 const ORDER: readonly ({ doc: string } | { staff: string })[] = [
-  { staff: "Олеся Медяник" },
+  { staff: "Медяник Олеся" },
   { doc: "payonk" },
   { doc: "kostenko" },
   { doc: "kolyadyuk" },
-  { staff: "Володимир Деяк" },
-  { staff: "Таїсія Лучка" },
+  { staff: "Деяк Володимир" },
+  { staff: "Лучка Таїсія" },
   { staff: "Бондарчук Стас" },
 ];
 
