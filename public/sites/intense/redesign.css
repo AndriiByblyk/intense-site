@@ -302,14 +302,16 @@ html.mo-ready [data-reveal]:not(.is-in) .rw > span { transform: none; }
 @media (min-width: 768px) {
   .car--smile .smile-card { aspect-ratio: auto !important; overflow: visible; }
   .car--smile .smile-card .cmp { position: relative; inset: auto; aspect-ratio: 2 / 1; }
-  .smile-card .case-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; min-height: 36px; padding-right: 170px; }
+  .smile-card .case-head { display: flex; align-items: center; gap: 12px; height: 36px; margin-bottom: 14px; overflow: hidden; white-space: nowrap; }
+  .smile-card .case-head > :last-child { overflow: hidden; text-overflow: ellipsis; }
   .smile-card .case-cap { position: static !important; display: block; padding: 14px 0 0 !important; background: none !important; }
   .smile-card .case-cap > .case-cap__num, .smile-card .case-cap > .case-cap__title { display: none; }
   .smile-card .case-cap .case-cap__text { display: block; max-width: 62ch; }
   .car--smile .car__slide .case-cap { opacity: 1; }
-  /* the story pill sits on the title row, right */
+  /* the story pill sits compact on the photo, top right (user, 2 Dec):
+     head row is a fixed 36px + 14px gap, so the photo starts 50px down */
   .smile-card .smile-slide__btn.case-btn,
-  .smile .swiper-slide.swiper-slide-active .smile-slide__btn.case-btn { top: 0 !important; right: 0 !important; }
+  .smile .swiper-slide.swiper-slide-active .smile-slide__btn.case-btn { top: 64px !important; right: 14px !important; }
 }
 .case-cap { z-index: 3; }
 .case-cap__title { font-weight: 500 !important; letter-spacing: -0.015em !important; }
@@ -431,4 +433,37 @@ html.mo-ready [data-reveal]:not(.is-in) .rw > span { transform: none; }
   .history-modal__facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .history-modal__facts dd { font-size: 14px; }
   .history-modal__block--result { padding: 14px 16px; }
+}
+
+/* 2 Dec 2026: long reviews — "read more" link on the card, full text + photo
+   in a native <dialog> */
+.rvm__more { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--rv-accent, var(--gold)); cursor: pointer; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.rvm__more svg { transition: transform 0.3s var(--ease-out, ease); }
+@media (hover: hover) { .rvm__more:hover svg { transform: translateX(3px); } }
+.rvm__more:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.rvm__avatar--photo { padding: 0; object-fit: cover; border-width: 1px; }
+html.rvd-open { overflow: hidden; }
+.rvd { width: min(1040px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 28px; background: #fbfaf6; color: #0b0a07; overflow: hidden; box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.6); }
+.rvd::backdrop { background: rgba(11, 10, 7, 0.62); backdrop-filter: blur(6px); }
+.rvd[open] { animation: rvd-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes rvd-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+.rvd__inner { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); max-height: calc(100dvh - 32px); }
+.rvd__photo { position: relative; min-height: 0; background: #e6e2d8; }
+.rvd__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+.rvd__body { position: relative; display: grid; align-content: start; gap: 18px; padding: 44px 44px 40px; overflow-y: auto; overscroll-behavior: contain; }
+.rvd__close { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(11, 10, 7, 0.16); background: #fff; color: #0b0a07; cursor: pointer; }
+.rvd__close svg { width: 18px; height: 18px; }
+.rvd .rvm-stars svg { fill: #b39a5a; }
+.rvd__who { display: grid; gap: 2px; padding-bottom: 18px; border-bottom: 1px solid rgba(11, 10, 7, 0.1); }
+.rvd__name { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.rvd__meta { font-size: 13px; color: rgba(11, 10, 7, 0.55); }
+.rvd__text { display: grid; gap: 14px; }
+.rvd__text p { font-size: 16px; line-height: 1.6; color: rgba(11, 10, 7, 0.82); text-wrap: pretty; }
+@media (max-width: 767px) {
+  .rvd { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
+  .rvd__inner { display: block; height: 100%; max-height: none; overflow-y: auto; overscroll-behavior: contain; }
+  .rvd__photo { height: 52vh; }
+  .rvd__body { padding: 28px 20px 40px; overflow: visible; }
+  .rvd__close { position: fixed; top: 14px; right: 14px; box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.4); }
+  .rvd__text p { font-size: 15px; }
 }

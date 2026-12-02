@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SectionMark } from "./motion/SectionMark";
-import { GOOGLE_REVIEWS, REVIEWS } from "./reviewsData";
+import { GOOGLE_REVIEWS, REVIEWS, type Review } from "./reviewsData";
 import { ArrowIcon } from "./ArrowIcon";
 
 // Patient reviews (between the smile gallery and the doctors). Layout taken
@@ -46,11 +46,61 @@ function GoogleMark() {
   );
 }
 
+// 2 Dec 2026: a review with `full` gets a "Читати повністю" link that opens
+// this dialog (native <dialog>: Esc, focus trap and backdrop for free).
+function FullReview({ r, onClose }: { r: Review; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    d.showModal();
+    document.documentElement.classList.add("rvd-open");
+    return () => document.documentElement.classList.remove("rvd-open");
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className="rvd"
+      aria-label={`Відгук: ${r.name}`}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) ref.current?.close();
+      }}
+    >
+      <div className="rvd__inner">
+        {r.photo && (
+          <div className="rvd__photo">
+            <img src={r.photo.src} alt={r.photo.alt} decoding="async" />
+          </div>
+        )}
+        <div className="rvd__body">
+          <button type="button" className="rvd__close" aria-label="Закрити" onClick={() => ref.current?.close()}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <Stars value={r.stars} />
+          <div className="rvd__who">
+            <span className="rvd__name">{r.name}</span>
+            <span className="rvd__meta">{r.doctor ? `Лікар: ${r.doctor}` : "Пацієнт INTENSE"}</span>
+          </div>
+          <div className="rvd__text">
+            {(r.full ?? [r.text]).map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Reviews() {
   const listRef = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
+  const [open, setOpen] = useState<Review | null>(null);
   const total = REVIEWS.length;
 
   const slides = () => [...(listRef.current?.querySelectorAll<HTMLElement>(".rvm__slide.is-review") ?? [])];
@@ -135,6 +185,12 @@ export function Reviews() {
                   <blockquote className="rvm__text">
                     <p>{r.text}</p>
                   </blockquote>
+                  {r.full && (
+                    <button type="button" className="rvm__more" onClick={() => setOpen(r)}>
+                      Читати повністю
+                      <ArrowIcon size={14} />
+                    </button>
+                  )}
                   {r.reply && (
                     <div className="rvm__reply">
                       <span>Відповідь клініки</span>
@@ -143,9 +199,13 @@ export function Reviews() {
                   )}
                 </div>
                 <figcaption className="rvm__who">
-                  <span className="rvm__avatar" aria-hidden="true">
-                    {r.name.charAt(0)}
-                  </span>
+                  {r.photo ? (
+                    <img className="rvm__avatar rvm__avatar--photo" src={r.photo.thumb} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    <span className="rvm__avatar" aria-hidden="true">
+                      {r.name.charAt(0)}
+                    </span>
+                  )}
                   <span className="rvm__name">{r.name}</span>
                   <span className="rvm__meta">{r.doctor ? `Лікар: ${r.doctor}` : "Пацієнт INTENSE"}</span>
                   <span className="rvm__src" title="Відгук у Google">
@@ -176,6 +236,7 @@ export function Reviews() {
           </div>
         </div>
       </div>
+      {open && <FullReview r={open} onClose={() => setOpen(null)} />}
     </section>
   );
 }
