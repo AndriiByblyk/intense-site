@@ -19,8 +19,8 @@ const ORDER: readonly ({ doc: string } | { staff: string })[] = [
   { doc: "kostenko" },
   { doc: "kolyadyuk" },
   { staff: "Володимир Деяк" },
-  { staff: "Таїсія" },
-  { staff: "Стас" },
+  { staff: "Таїсія Лучка" },
+  { staff: "Стас Бондарчук" },
 ];
 
 function DoctorCard({ d }: { d: Doctor }) {
