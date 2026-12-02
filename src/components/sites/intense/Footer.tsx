@@ -34,13 +34,8 @@ export function Footer() {
               Приходьте знайомитися
             </div>
             <h2 className="ifoot__title" data-reveal>
-              {/* desktop names the street; phones/tablets invite to INTENSE (the address sits on the photo below) */}
-              <span className="ifoot__t-desk">
-                {rise("Чекаємо вас на")} <span className="ifoot__nb">{rise("Закарпатській, 22", 3)}</span>
-              </span>
-              <span className="ifoot__t-dev">
-                {rise("Чекаємо вас")} <span className="ifoot__nb">{rise("в INTENSE", 2)}</span>
-              </span>
+              {/* 2 Dec 2026 (user): one heading on all devices */}
+              {rise("Чекаємо вас у")} <span className="ifoot__nb">{rise("нашому просторі", 3)}</span>
             </h2>
             <p className="ifoot__lead">
               Запишіться заздалегідь — і лікар матиме час саме для вас: огляд, сканування та зрозумілий план лікування
