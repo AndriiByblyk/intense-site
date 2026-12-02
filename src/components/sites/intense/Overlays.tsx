@@ -46,25 +46,45 @@ export function Overlays() {
         <div className="modal-close modal-history-close" />
         <div className="history-modal__content">
           <h3 className="history-modal__title">{c.title}</h3>
+          {c.story.facts && (
+            <dl className="history-modal__facts">
+              {c.story.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           <div className="history-modal__scroll-wrapper">
             <div className="history-modal__text">
-              <div className="history-modal__block">
-                <div className="history-modal__block-label">
-                  <span>історія кейсу</span>
-                </div>
-                <p>{c.story.lead}</p>
-              </div>
-              {c.story.steps && (
+              {(c.story.complaint ?? c.story.lead) && (
                 <div className="history-modal__block">
                   <div className="history-modal__block-label">
-                    <span>етапи</span>
+                    <span>{c.story.complaint ? "скарга" : "історія кейсу"}</span>
+                  </div>
+                  <p>{c.story.complaint ?? c.story.lead}</p>
+                </div>
+              )}
+              {c.story.findings && (
+                <div className="history-modal__block">
+                  <div className="history-modal__block-label">
+                    <span>що виявили</span>
+                  </div>
+                  <p>{c.story.findings}</p>
+                </div>
+              )}
+              {(c.story.treatment ?? c.story.steps) && (
+                <div className="history-modal__block">
+                  <div className="history-modal__block-label">
+                    <span>{c.story.treatment ? "лікування" : "етапи"}</span>
                   </div>
                   <ol className="history-modal__steps">
-                    {c.story.steps.map((s) => <li key={s}>{s}</li>)}
+                    {(c.story.treatment ?? c.story.steps)!.map((s) => <li key={s}>{s}</li>)}
                   </ol>
                 </div>
               )}
-              <div className="history-modal__block">
+              <div className="history-modal__block history-modal__block--result">
                 <div className="history-modal__block-label">
                   <span>результат</span>
                 </div>
