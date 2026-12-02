@@ -4,7 +4,7 @@
 // photos show; the procedure names still need the clinic's confirmation.
 //
 // `story` is the text of the "Історія кейсу" window. Only cases with a story
-// show the button (02–05 have no text from the clinic yet).
+// show the button (03–05 have no text from the clinic yet).
 export type CaseStory = {
   lead: string;
   steps?: readonly string[];
@@ -49,6 +49,15 @@ export const CASES: readonly SmileCase[] = [
     dir: "aesthetic",
     title: "Гармонія форми",
     caption: "Вирівняли контури й пропорції передніх зубів — природний блиск без «штучної» білизни.",
+    // the clinic's story (user, 2 Dec 2026), typos fixed
+    story: {
+      lead: "Пацієнтка, яка пройшла ортодонтичне лікування, скаржилася на нерівномірну форму зубів, а також на їх нахили.",
+      steps: [
+        "Було прийнято рішення виготовити шість керамічних вінірів із польовошпатної кераміки для гармонізації усмішки та симетрії форми зубів.",
+        "Колір реставрації — A1.",
+      ],
+      result: "Гармонійна усмішка й симетрична форма передніх зубів.",
+    },
   },
   {
     id: "03",
