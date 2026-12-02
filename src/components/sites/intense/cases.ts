@@ -134,7 +134,7 @@ export const CASES: readonly SmileCase[] = [
   // Added 22 Nov (second batch). Titles/captions are my wording from what the
   // photos show, except «Реставрація зуба» (the clinic's label on the card).
   // 08 = IMG_4229 / IMG_4240, 09 = IMG_3391 (upper arch, stacked),
-  // 10 = після-2.png (stacked), 11 = IMG_2736 (rubber dam), 12 = Кейс 1.jpg
+  // 10 = DSC_5197 (before) / DSC_4484 (after) since 2 Dec, levelled, below the nose, before toned to after; 11 = IMG_2736 (rubber dam), 12 = Кейс 1.jpg
   // (first and last of its three stages).
   {
     id: "08",
@@ -154,7 +154,7 @@ export const CASES: readonly SmileCase[] = [
         { label: "Кількість", value: "14 вінірів" },
         { label: "Колір", value: "Bleach 4" },
       ],
-      complaint: "Пацієнт звернувся зі скаргою на сколи ріжучих країв передніх зубів на верхній щелепі, а також на незадовільну форму.",
+      complaint: "Пацієнтка звернулася зі скаргою на сколи ріжучих країв передніх зубів на верхній щелепі, а також на незадовільну форму.",
       treatment: ["Виготовили чотирнадцять керамічних вінірів із польовошпатної кераміки."],
       result: "Нам вдалося повернути естетичну лінію усмішки, зміцнити зуби від подальших сколів, а також надати їм натурального білого кольору.",
     },
