@@ -25,8 +25,10 @@ export const DOCTORS: readonly Doctor[] = [
     id: "kolyadyuk",
     name: "Еліна Колядюк",
     fullName: "Колядюк Еліна Вікторівна",
-    role: "Лікар-пародонтолог",
-    spec: "Пародонтолог",
+    // 2 Dec 2026 (user): title is «Лікар-стоматолог»; periodontology only
+    // inside the card, in the facts
+    role: "Лікар-стоматолог",
+    spec: "Стоматолог",
     facts: ["Пародонтологія", "Досвід — понад 5 років"],
     photo: "5",
     initials: "ЕК",
