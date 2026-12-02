@@ -4,7 +4,7 @@
 // photos show; the procedure names still need the clinic's confirmation.
 //
 // `story` is the text of the "Історія кейсу" window. Only cases with a story
-// show the button.
+// show the button. Cases 05, 08 and 09 removed from the gallery (user, 2 Dec 2026).
 export type CaseStory = {
   /** what the patient came with (clinic stories) */
   complaint?: string;
@@ -107,16 +107,8 @@ export const CASES: readonly SmileCase[] = [
       result: "Усмішка отримала природні та гармонійні форми всіх зубів.",
     },
   },
-  // Added 20 Nov from IMG_1430 (before) / IMG_1432 (after); before is aligned
-  // onto the after photo so the slider lines up. Removed and restored 2 Dec.
-  {
-    id: "05",
-    dir: "aesthetic",
-    title: "Рівний ряд і світлий тон",
-    caption: "Вирівняли довжину й контури передніх зубів і висвітлили тон — лінія усмішки повторює лінію губ.",
-  },
   // Added 22 Nov from the clinic's material. 06 = IMG_3879 (stacked
-  // before/after, from Сергій Пайонк), halves aligned on the lips. 07 = the
+  // before/after, from Сергій Пайонк), each half used whole and centred (2 Dec). 07 = the
   // frontal «CASE · Профілактична гігієна» card. Stories = the clinic's texts.
   // `id` names the image files; the number on the card is the position in
   // this list, so cases can be grouped (smiles → restorations → hygiene)
@@ -144,18 +136,6 @@ export const CASES: readonly SmileCase[] = [
   // 08 = IMG_4229 / IMG_4240, 09 = IMG_3391 (upper arch, stacked),
   // 10 = DSC_5197 (before) / DSC_4484 (after) since 2 Dec, levelled, below the nose, before toned to after; 11 = IMG_2736 (rubber dam), 12 = Кейс 1.jpg
   // (first and last of its three stages).
-  {
-    id: "08",
-    dir: "aesthetic",
-    title: "Нова форма і колір",
-    caption: "Рівні краї замість сколів і світлий тон — усмішка стала ширшою та яскравішою.",
-  },
-  {
-    id: "09",
-    dir: "aesthetic",
-    title: "Відновлення передніх зубів",
-    caption: "Повернули різцям довжину й контури, прибрали плями — однорідний колір і природний блиск.",
-  },
   {
     id: "10",
     dir: "aesthetic",
