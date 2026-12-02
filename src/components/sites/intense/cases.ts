@@ -4,7 +4,7 @@
 // photos show; the procedure names still need the clinic's confirmation.
 //
 // `story` is the text of the "Історія кейсу" window. Only cases with a story
-// show the button (03–05 have no text from the clinic yet).
+// show the button (04–05 have no text from the clinic yet).
 export type CaseStory = {
   lead: string;
   steps?: readonly string[];
@@ -64,6 +64,15 @@ export const CASES: readonly SmileCase[] = [
     dir: "aesthetic",
     title: "Оновлення реставрацій",
     caption: "Замість старих реставрацій — рівна лінія різців і тон, що пасує до обличчя.",
+    // the clinic's story (user, 2 Dec 2026), typos fixed
+    story: {
+      lead: "Пацієнтка звернулася до нас зі скаргою на незадовільний колір зубів, естетично нерівну лінію усмішки та втрачені задні зуби.",
+      steps: [
+        "Встановили дентальні імпланти.",
+        "Провели тотальну реабілітацію керамічними вінірами. Колір реставрації — Bleach 4.",
+      ],
+      result: "Вдалося змінити гармонію усмішки та колір зубів.",
+    },
   },
   {
     id: "04",
