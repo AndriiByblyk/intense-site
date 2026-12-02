@@ -467,3 +467,6 @@ html.rvd-open { overflow: hidden; }
   .rvd__close { position: fixed; top: 14px; right: 14px; box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.4); }
   .rvd__text p { font-size: 15px; }
 }
+
+/* 2 Dec 2026 (user): «м. Ужгород» on the facade photo as large as the street */
+.ifoot__photo-cap small { font-size: 1em !important; font-weight: 500 !important; margin-top: 2px !important; color: rgba(241, 239, 233, 0.85) !important; }

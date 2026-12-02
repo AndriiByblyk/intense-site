@@ -70,7 +70,7 @@ export function Footer() {
             <span className="ifoot__photo-cap">
               <span>
                 вул. Закарпатська, 22
-                <small>Ужгород</small>
+                <small>м. Ужгород</small>
               </span>
               <span className="ifoot__photo-cta">
                 <span className="ifoot__t-desk">Прокласти маршрут</span>
