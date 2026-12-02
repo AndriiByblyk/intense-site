@@ -155,12 +155,23 @@ export const CASES: readonly SmileCase[] = [
   },
   // Added 2 Dec: DSC_2637 (before) / DSC_0385 (after); both levelled so the
   // mouth corners sit on one line, cropped below the nose and above the chin.
-  // Title = the user's words; caption is my wording from the photos.
+  // Title = the user's words; caption is my wording from the clinic's story.
   {
     id: "17",
     dir: "aesthetic",
     title: "Реабілітація керамічними вінірами",
-    caption: "Замість щілини між різцями та потемнілих зубів — рівний світлий ряд на керамічних вінірах.",
+    caption: "Після ортодонтії: закрили щілину між центральними різцями та вирівняли змикання — тотальна реабілітація керамічними вінірами.",
+    // the clinic's story (user, 2 Dec 2026), typos fixed
+    story: {
+      facts: [
+        { label: "Лікування", value: "Тотальна реабілітація" },
+        { label: "Матеріал", value: "Керамічні вініри" },
+        { label: "Колір", value: "Bleach 4" },
+      ],
+      complaint: "Пацієнтка після ортодонтичного та суглобового лікування скаржилася на щілину між двома передніми зубами, а також на нерівномірне змикання зубів.",
+      treatment: ["Тотальна реабілітація керамічними вінірами: покращення змикання зубів і закриття щілини між передніми зубами."],
+      result: "Відновили та покращили естетику усмішки пацієнтки.",
+    },
   },
   {
     id: "11",
