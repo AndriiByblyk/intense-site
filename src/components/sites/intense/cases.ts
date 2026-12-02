@@ -153,6 +153,15 @@ export const CASES: readonly SmileCase[] = [
       result: "Нам вдалося повернути естетичну лінію усмішки, зміцнити зуби від подальших сколів, а також надати їм натурального білого кольору.",
     },
   },
+  // Added 2 Dec: DSC_2637 (before) / DSC_0385 (after); both levelled so the
+  // mouth corners sit on one line, cropped below the nose and above the chin.
+  // Title = the user's words; caption is my wording from the photos.
+  {
+    id: "17",
+    dir: "aesthetic",
+    title: "Реабілітація керамічними вінірами",
+    caption: "Замість щілини між різцями та потемнілих зубів — рівний світлий ряд на керамічних вінірах.",
+  },
   {
     id: "11",
     dir: "restoration",
