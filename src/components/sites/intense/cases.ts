@@ -4,7 +4,7 @@
 // photos show; the procedure names still need the clinic's confirmation.
 //
 // `story` is the text of the "Історія кейсу" window. Only cases with a story
-// show the button (04–05 have no text from the clinic yet).
+// show the button (05 has no text from the clinic yet).
 export type CaseStory = {
   lead: string;
   steps?: readonly string[];
@@ -79,6 +79,15 @@ export const CASES: readonly SmileCase[] = [
     dir: "aesthetic",
     title: "Світла природна усмішка",
     caption: "Колір і форма в гармонії: рівний ряд і світлий відтінок, що виглядає по-справжньому.",
+    // the clinic's story (user, 2 Dec 2026), typos fixed
+    story: {
+      lead: "Пацієнтка звернулася до нас зі скаргою на вроджену адентію латеральних різців на верхній щелепі.",
+      steps: [
+        "За допомогою керамічних вінірів ми трансформували ікла у двійки.",
+        "Колір реставрації — Bleach 3.",
+      ],
+      result: "Усмішка отримала природні та гармонійні форми всіх зубів.",
+    },
   },
   // Added 20 Nov from IMG_1430 (before) / IMG_1432 (after); before is aligned
   // onto the after photo so the slider lines up.
