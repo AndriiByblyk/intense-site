@@ -4,7 +4,7 @@
 // photos show; the procedure names still need the clinic's confirmation.
 //
 // `story` is the text of the "Історія кейсу" window. Only cases with a story
-// show the button (01–05 have no text from the clinic yet).
+// show the button (02–05 have no text from the clinic yet).
 export type CaseStory = {
   lead: string;
   steps?: readonly string[];
@@ -34,6 +34,15 @@ export const CASES: readonly SmileCase[] = [
     dir: "aesthetic",
     title: "Повна реабілітація усмішки",
     caption: "Нова форма, колір і висота прикусу на обох щелепах — усмішка знову повна та рівна.",
+    // the clinic's story (user, 2 Dec 2026), typos fixed
+    story: {
+      lead: "Пацієнт звернувся зі скаргами на незадовільну естетику зубів, а саме колір та форму.",
+      steps: [
+        "Після консультації виявили значну кількість старих реставрацій із вторинним карієсом, непропорційність зубів, а також проблеми з жуванням.",
+        "Провели тотальну реабілітацію керамічними вінірами. Колір вінірів — Bleach.",
+      ],
+      result: "Вдалося повернути зубам яскравий білий колір, вирівняти естетику усмішки, а також підняти висоту прикусу та покращити жувальну функцію.",
+    },
   },
   {
     id: "02",
