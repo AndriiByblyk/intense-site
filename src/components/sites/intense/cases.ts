@@ -25,7 +25,7 @@ export type CaseStory = {
 export const CASE_DIRS = [
   { id: "aesthetic", label: "Естетика усмішки" },
   { id: "restoration", label: "Терапія та реставрації" },
-  { id: "hygiene", label: "Гігієна" },
+  { id: "hygiene", label: "Гігієна та пародонтологія" },
 ] as const;
 export type CaseDir = (typeof CASE_DIRS)[number]["id"];
 
@@ -273,5 +273,14 @@ export const CASES: readonly SmileCase[] = [
       lead: "Професійну гігієну варто робити кожні 6 місяців, щоб попередити карієс і запалення ясен.",
       result: "Свіже дихання та приємне відчуття «нових зубів» після процедури.",
     },
+  },
+  // Added 2 Dec: DSC_1887 (before) / DSC_2510 (after). Blood at the gum margins
+  // of the after photo retouched away (user); before aligned onto after by the
+  // teeth. Title = the user's words; caption is my wording from the photos.
+  {
+    id: "19",
+    dir: "hygiene",
+    title: "Пародонтологічне лікування",
+    caption: "Прибрали зубні відкладення й зняли запалення — ясна стали щільними та блідо-рожевими.",
   },
 ];
