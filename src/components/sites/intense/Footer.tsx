@@ -8,7 +8,7 @@ import { ContactButton } from "./ContactButton";
 import { OnlineConsultButton } from "./OnlineConsultButton";
 import { NAV } from "./nav";
 import { SectionMark } from "./motion/SectionMark";
-import { CONTACTS, ContactIcon, PHONE_E164, PHONE_LABEL } from "./contacts";
+import { CONTACTS, ContactIcon, EMAIL, PHONE_E164, PHONE_LABEL } from "./contacts";
 
 // Intense footer. Address and the facade photo link to the clinic's Google Maps
 // place; hours are from that place. TODO: email, legal links — the user will
@@ -128,6 +128,9 @@ export function Footer() {
             </div>
             <p className="ifoot__phone">
               <a href={`tel:${PHONE_E164}`}>{PHONE_LABEL}</a>
+            </p>
+            <p className="ifoot__mail">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </p>
             <ul className="ifoot__icons">
               {CONTACTS.map((c) => (

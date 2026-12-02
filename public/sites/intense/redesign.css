@@ -470,3 +470,8 @@ html.rvd-open { overflow: hidden; }
 
 /* 2 Dec 2026 (user): «м. Ужгород» on the facade photo as large as the street */
 .ifoot__photo-cap small { font-size: 1em !important; font-weight: 500 !important; margin-top: 2px !important; color: rgba(241, 239, 233, 0.85) !important; }
+
+/* 2 Dec 2026: clinic email under the phone */
+.ifoot__mail { margin: -6px 0 14px; font-size: 15px; }
+.ifoot__mail a { color: rgba(241, 239, 233, 0.75); text-decoration: none; overflow-wrap: anywhere; transition: color 0.3s; }
+.ifoot__mail a:hover { color: var(--gold-hi); }
