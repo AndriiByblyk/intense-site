@@ -264,15 +264,27 @@ export const CASES: readonly SmileCase[] = [
       result: "Реставрація точно повторює форму та контури вашого зуба і непомітна серед інших зубів.",
     },
   },
+  // Added 2 Dec (old generic hygiene case 07 removed, user): IMG_2244/2246,
+  // IMG_4737/4738, DSC_8765/9478, each before aligned onto its after by the teeth
+  // (the third by hand-read landmarks: the occlusal views differ in angle).
+  // Titles and captions are my wording from the user's labels and the photos.
   {
-    id: "07",
+    id: "20",
     dir: "hygiene",
     title: "Професійна гігієна",
-    caption: "Прибрали наліт і зубний камінь — чисті зуби, здорові ясна й відчуття «нових зубів».",
-    story: {
-      lead: "Професійну гігієну варто робити кожні 6 місяців, щоб попередити карієс і запалення ясен.",
-      result: "Свіже дихання та приємне відчуття «нових зубів» після процедури.",
-    },
+    caption: "Прибрали наліт і пігментацію з обох щелеп — зуби чисті та на тон світліші.",
+  },
+  {
+    id: "21",
+    dir: "hygiene",
+    title: "Гігієна під час ортодонтичного лікування",
+    caption: "Брекети затримують наліт, тому під час лікування чистимо зуби навколо кожного замка.",
+  },
+  {
+    id: "22",
+    dir: "hygiene",
+    title: "Видалення зубного каменю",
+    caption: "Зняли щільний камінь з внутрішньої поверхні нижніх зубів — ясна більше не подразнюються.",
   },
   // Added 2 Dec: DSC_1887 (before) / DSC_2510 (after). Blood at the gum margins
   // of the after photo retouched away (user); before aligned onto after by the
