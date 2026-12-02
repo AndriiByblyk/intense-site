@@ -295,12 +295,21 @@ html.mo-ready [data-reveal]:not(.is-in) .rw > span { transform: none; }
 .team__top { margin-bottom: clamp(32px, 4vw, 64px) !important; }
 @media (max-width: 767px) { .team__top { margin-bottom: 28px !important; } }
 
-/* gallery cases: rounded frames and a shade under the caption, so the white
-   caption reads on light lips and teeth too */
+/* gallery cases: rounded frames. Since 2 Dec the caption no longer sits on the
+   photo on desktop (its dark shade covered ~70% of the picture, user): number
+   and title above the photo, description below — the phone layout everywhere */
 .smile-card .cmp { border-radius: var(--r-lg) !important; overflow: hidden; isolation: isolate; box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.8); }
 @media (min-width: 768px) {
-  .smile-card .case-cap { border-radius: var(--r-lg) var(--r-lg) 0 0; padding-bottom: 64px !important; background: linear-gradient(180deg, rgba(10, 9, 7, 0.78) 0%, rgba(10, 9, 7, 0.45) 55%, transparent 100%) !important; }
-  .case-cap__title, .case-cap__text { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); }
+  .car--smile .smile-card { aspect-ratio: auto !important; overflow: visible; }
+  .car--smile .smile-card .cmp { position: relative; inset: auto; aspect-ratio: 2 / 1; }
+  .smile-card .case-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; min-height: 36px; padding-right: 170px; }
+  .smile-card .case-cap { position: static !important; display: block; padding: 14px 0 0 !important; background: none !important; }
+  .smile-card .case-cap > .case-cap__num, .smile-card .case-cap > .case-cap__title { display: none; }
+  .smile-card .case-cap .case-cap__text { display: block; max-width: 62ch; }
+  .car--smile .car__slide .case-cap { opacity: 1; }
+  /* the story pill sits on the title row, right */
+  .smile-card .smile-slide__btn.case-btn,
+  .smile .swiper-slide.swiper-slide-active .smile-slide__btn.case-btn { top: 0 !important; right: 0 !important; }
 }
 .case-cap { z-index: 3; }
 .case-cap__title { font-weight: 500 !important; letter-spacing: -0.015em !important; }
