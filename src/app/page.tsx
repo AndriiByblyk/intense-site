@@ -64,6 +64,7 @@ const JSON_LD = {
   },
   geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
   hasMap: SITE.maps,
+  telephone: "+380961680000",
   areaServed: { "@type": "City", name: SITE.address.city },
   priceRange: SITE.priceRange,
   knowsLanguage: "uk",

@@ -1,16 +1,17 @@
 const INSTAGRAM = "https://www.instagram.com/intense.dental.clinic";
+// Clinic number (user, 2 Dec 2026): the same for calls, Viber, WhatsApp, Telegram.
+export const PHONE_E164 = "+380961680000";
+export const PHONE_LABEL = "+380 96 168 00 00";
 
 // Shared by the footer icon row and the hero messengers button.
-// Contact icons. Only Instagram is known; the rest get their href when the
-// clinic sends the number / email (tel:, mailto:, viber://chat?number=,
-// https://t.me/…, https://wa.me/…).
+// Contact icons. Email still has no address: it shows muted, not a link.
 export type ContactId = "instagram" | "phone" | "email" | "viber" | "telegram" | "whatsapp";
 export const CONTACTS: { id: ContactId; label: string; href?: string }[] = [
-  { id: "phone", label: "Телефон" },
+  { id: "phone", label: "Телефон", href: `tel:${PHONE_E164}` },
   { id: "instagram", label: "Instagram", href: INSTAGRAM },
-  { id: "telegram", label: "Telegram" },
-  { id: "viber", label: "Viber" },
-  { id: "whatsapp", label: "WhatsApp" },
+  { id: "telegram", label: "Telegram", href: `https://t.me/${PHONE_E164}` },
+  { id: "viber", label: "Viber", href: `viber://chat?number=${encodeURIComponent(PHONE_E164)}` },
+  { id: "whatsapp", label: "WhatsApp", href: `https://wa.me/${PHONE_E164.slice(1)}` },
   { id: "email", label: "Email" },
 ];
 

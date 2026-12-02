@@ -8,10 +8,10 @@ import { ContactButton } from "./ContactButton";
 import { OnlineConsultButton } from "./OnlineConsultButton";
 import { NAV } from "./nav";
 import { SectionMark } from "./motion/SectionMark";
-import { CONTACTS, ContactIcon } from "./contacts";
+import { CONTACTS, ContactIcon, PHONE_E164, PHONE_LABEL } from "./contacts";
 
 // Intense footer. Address and the facade photo link to the clinic's Google Maps
-// place; hours are from that place. TODO: phone, email, Telegram, legal links — the user will
+// place; hours are from that place. TODO: email, legal links — the user will
 // supply them.
 const MAPS = "https://maps.app.goo.gl/ChBApg1Pt53UEsAU9";
 const INSTAGRAM = "https://www.instagram.com/intense.dental.clinic";
@@ -131,6 +131,9 @@ export function Footer() {
               <SectionMark />
               Контакти
             </div>
+            <p className="ifoot__phone">
+              <a href={`tel:${PHONE_E164}`}>{PHONE_LABEL}</a>
+            </p>
             <ul className="ifoot__icons">
               {CONTACTS.map((c) => (
                 <li key={c.id}>

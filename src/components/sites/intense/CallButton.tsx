@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { openBooking, SEND_FAILED, sendBooking } from "./booking";
 import { ArrowIcon } from "./ArrowIcon";
+import { PHONE_E164, PHONE_LABEL } from "./contacts";
 
-// TODO: clinic phone number — when set, a direct "call" link appears in the panel.
-const PHONE: { href: string; label: string } | null = null;
+// Clinic number: a direct "call" link in the panel.
+const PHONE: { href: string; label: string } | null = { href: `tel:${PHONE_E164}`, label: PHONE_LABEL };
 
 const WAIT = 30; // seconds promised in the window
 
