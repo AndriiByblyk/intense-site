@@ -4,7 +4,7 @@
 // photos show; the procedure names still need the clinic's confirmation.
 //
 // `story` is the text of the "Історія кейсу" window. Only cases with a story
-// show the button. Case 05 was removed from the gallery (user, 2 Dec 2026).
+// show the button.
 export type CaseStory = {
   /** what the patient came with (clinic stories) */
   complaint?: string;
@@ -106,6 +106,14 @@ export const CASES: readonly SmileCase[] = [
       treatment: ["За допомогою керамічних вінірів ми трансформували ікла у двійки."],
       result: "Усмішка отримала природні та гармонійні форми всіх зубів.",
     },
+  },
+  // Added 20 Nov from IMG_1430 (before) / IMG_1432 (after); before is aligned
+  // onto the after photo so the slider lines up. Removed and restored 2 Dec.
+  {
+    id: "05",
+    dir: "aesthetic",
+    title: "Рівний ряд і світлий тон",
+    caption: "Вирівняли довжину й контури передніх зубів і висвітлили тон — лінія усмішки повторює лінію губ.",
   },
   // Added 22 Nov from the clinic's material. 06 = IMG_3879 (stacked
   // before/after, from Сергій Пайонк), halves aligned on the lips. 07 = the
