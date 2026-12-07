@@ -2,6 +2,7 @@ const INSTAGRAM = "https://www.instagram.com/intense.dental.clinic";
 // Clinic number (user, 2 Dec 2026): the same for calls, Viber, WhatsApp, Telegram.
 export const PHONE_E164 = "+380961680000";
 export const PHONE_LABEL = "+380 96 168 00 00";
+export const ADDRESS_LINE = "м. Ужгород, вул. Закарпатська, 22";
 // Clinic email (user, 2 Dec 2026).
 export const EMAIL = "intensedentalclinic@gmail.com";
 
