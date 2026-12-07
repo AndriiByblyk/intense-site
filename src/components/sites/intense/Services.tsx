@@ -45,7 +45,10 @@ export function Services() {
           <div className="svc-intro">
             <h2 className="svc-intro__title" data-reveal>{rise("Сім напрямів — одна команда")}</h2>
             <p className="svc-intro__lead">
-              Від першої консультації до повної реабілітації. Наведіть на картку, щоб побачити ціни.
+              Від першої консультації до повної реабілітації.{" "}
+              {/* touch screens have no hover: the card opens on a tap (site.js) */}
+              <span className="hint-hover">Наведіть на картку, щоб побачити ціни.</span>
+              <span className="hint-touch">Торкніться картки, щоб побачити ціни.</span>
             </p>
           </div>
           <SvcNav extra={<PriceSheet />} />

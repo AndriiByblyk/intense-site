@@ -483,3 +483,35 @@ html.rvd-open { overflow: hidden; }
   .rvm--light .rvm__score { border-color: rgba(179, 154, 90, 0.7) !important; background: #fffdf6 !important; box-shadow: 0 0 0 4px rgba(184, 164, 108, 0.14), 0 18px 40px -22px rgba(138, 116, 68, 0.55); }
   .rvm--light .rvm__score-num { color: var(--rv-accent); }
 }
+
+/* ── 7 Dec 2026 site audit fixes ─────────────────────────────────────────── */
+/* carousels with many slides (gallery: 25): counter + progress line */
+.car__count { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.car__count-num { font-size: 13px; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: rgba(241, 239, 233, 0.5); white-space: nowrap; }
+.car__count-num b { font-weight: 600; color: var(--paper); }
+.car__progress { position: relative; width: clamp(64px, 14vw, 160px); height: 2px; border-radius: 1px; background: rgba(241, 239, 233, 0.16); overflow: hidden; }
+.car__progress i { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transition: transform 0.5s var(--ease-out); }
+.rvm--light .car__count-num { color: rgba(10, 10, 9, 0.5); }
+.rvm--light .car__count-num b { color: var(--ink); }
+/* footer, tablets: columns sized to their content so the email stays on one
+   line and the six contact icons fit one row */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ifoot__grid { grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: 40px; }
+  .ifoot__mail a { overflow-wrap: normal; white-space: nowrap; }
+  .ifoot__icons { gap: 6px; }
+  .ifoot__icon { width: 42px; height: 42px; }
+}
+/* footer, small phones: the six icons in one row */
+@media (max-width: 400px) {
+  .ifoot__icons { gap: 8px; }
+  .ifoot__icon { width: 44px; height: 44px; }
+}
+/* services lead: hover wording for mice, tap wording for touch */
+.hint-touch { display: none; }
+@media (hover: none) { .hint-hover { display: none; } .hint-touch { display: inline; } }
+.nowrap { white-space: nowrap; }
+/* quick-call panel: the same close control as the windows (win.css) */
+.qpanel__close { width: 40px; height: 40px; border: 1px solid rgba(241, 239, 233, 0.18); background: rgba(241, 239, 233, 0.04); transition: border-color 0.3s, background-color 0.3s; }
+.qpanel__close i { left: 11px; top: 18.5px; }
+@media (hover: hover) { .qpanel__close:hover { border-color: var(--gold); background: rgba(184, 164, 108, 0.1); } }
+.qpanel__close:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

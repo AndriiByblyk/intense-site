@@ -254,7 +254,7 @@ export function CallButton() {
             )}
             <div className="qpanel__more">
               {PHONE && (
-                <a href={PHONE.href}>Або зателефонуйте: {PHONE.label}</a>
+                <a href={PHONE.href}>Або зателефонуйте: <span className="nowrap">{PHONE.label}</span></a>
               )}
               <a className="qpanel__ig" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
                 Написати в Instagram ↗

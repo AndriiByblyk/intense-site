@@ -28,6 +28,8 @@ type Props = {
 //   --c    1 = active slide centred (galleries on desktop), 0 = aligned left
 // Arrows rewind at the ends; dots jump; the active slide gets `.is-active`;
 // a `carousel:change` event bubbles from the root on every change.
+const DOTS_MAX = 10;
+
 export function Carousel({
   name,
   centreStart = 0,
@@ -335,6 +337,18 @@ export function Carousel({
             <path d="M29 25H21m0 0 4-4m-4 4 4 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
+        {/* more than DOTS_MAX slides (the gallery has 25): a counter with a
+            progress line instead of a row of dots too small to aim at */}
+        {n > DOTS_MAX ? (
+          <div className="car__count" aria-live="polite">
+            <span className="car__count-num">
+              <b>{String(active + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}
+            </span>
+            <span className="car__progress" aria-hidden="true">
+              <i style={{ transform: `scaleX(${(active + 1) / n})` }} />
+            </span>
+          </div>
+        ) : (
         <div className="car__dots">
           {slides.map((_, i) => (
             <button
@@ -350,6 +364,7 @@ export function Carousel({
             />
           ))}
         </div>
+        )}
         <button
           type="button"
           className="car__arrow"
