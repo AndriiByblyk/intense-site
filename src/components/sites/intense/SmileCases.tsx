@@ -34,7 +34,7 @@ export function SmileCases() {
           </button>
         ))}
       </div>
-      <Carousel key={dir} name="smile" centreStart={0} clickToFront ignore=".cmp__handle, .smile-slide__btn" label="Галерея усмішок">
+      <Carousel key={dir} name="smile" centreStart={0} counter clickToFront ignore=".cmp__handle, .smile-slide__btn" label="Галерея усмішок">
         {list.map((c, i) => (
           <div className="smile-card" key={c.id}>
             {/* phones: number + service name above the photo (the caption

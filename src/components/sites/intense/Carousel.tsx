@@ -15,6 +15,8 @@ type Props = {
   ignore?: string;
   /** One card per swipe, and cards morph (scale, turn, dim) by their distance from the snap point. */
   morph?: boolean;
+  /** always show the 01 / NN counter instead of dots (gallery: same switcher for every filter) */
+  counter?: boolean;
   className?: string;
   label: string;
   children: React.ReactNode;
@@ -37,6 +39,7 @@ export function Carousel({
   clickPeek = false,
   ignore,
   morph = false,
+  counter = false,
   className = "",
   label,
   children,
@@ -339,7 +342,7 @@ export function Carousel({
         </button>
         {/* more than DOTS_MAX slides (the gallery has 25): a counter with a
             progress line instead of a row of dots too small to aim at */}
-        {n > DOTS_MAX ? (
+        {counter || n > DOTS_MAX ? (
           <div className="car__count" aria-live="polite">
             <span className="car__count-num">
               <b>{String(active + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}
