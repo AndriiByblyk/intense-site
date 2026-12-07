@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { BookingForm } from "../BookingForm";
 import { CASES } from "../cases";
 import { IntenseLogo } from "../IntenseLogo";
@@ -9,7 +9,7 @@ import { CATEGORIES, EUR_NOTE, hasEur } from "../prices";
 import { REVIEWS } from "../reviewsData";
 import { Stars } from "../Reviews";
 import { ArrowIcon } from "../ArrowIcon";
-import { Chevron, Pages, type PagesApi } from "./Pages";
+import { Chevron, Pages } from "./Pages";
 import { closeWin, openWin, useWin, type WinState } from "./store";
 
 // Every window on the site (7 Dec 2026, user: one set of rules):
@@ -18,7 +18,8 @@ import { closeWin, openWin, useWin, type WinState } from "./store";
 //  · the same frame: top bar (wordmark · context · «Закрити»), INTENSE
 //    watermark, the same arrival and leave motion
 //  · fixed type sizes per breakpoint; nothing scrolls — longer content goes on
-//    to the next page sideways (Pages)
+//    to the next page sideways (Pages). Exception: the price list, an ordinary
+//    list that scrolls down (user, 7 Dec 2026)
 const LEAVE_MS = 260;
 
 const STORY_CASES = CASES.filter((c) => c.story);
@@ -262,72 +263,64 @@ function ReviewBody({ index }: { index: number }) {
 }
 
 /* ── price list ──────────────────────────────────────────────────────── */
+// 7 Dec 2026 (user): the price list is an ordinary list that scrolls down —
+// the one window whose content scrolls (the bar and the chips stay put).
 function PricesBody() {
-  const api = useRef<PagesApi>(null);
-  const [active, setActive] = useState(CATEGORIES[0]?.id);
-  const pin = useRef<string | null>(null);
-  // the chip of the category the reader is in at the top of this page: the
-  // last one that began on an earlier page or at the very top of this one
-  const onPage = useCallback((page: number, flow: HTMLElement) => {
-    const fr = flow.getBoundingClientRect();
-    const step = (flow.parentElement?.clientWidth ?? 0) + 40;
-    let id: string | undefined;
-    let firstHere: string | undefined;
-    let pinHere = false;
-    for (const c of CATEGORIES) {
-      const el = document.getElementById(`wpr-${c.id}`);
-      if (!el) continue;
-      const r = el.getBoundingClientRect();
-      const x = r.left - fr.left + 1;
-      const at = Math.floor(x / step);
-      // "top of the page" = top of its first column
-      const top = r.top - fr.top < 30 && x - at * step < 30;
-      if (at < page || (at === page && top)) id = c.id;
-      if (at === page && !firstHere) firstHere = c.id;
-      if (at === page && c.id === pin.current) pinHere = true;
-    }
-    // a chip the reader just tapped stays lit while its page is shown
-    if (pinHere) return setActive(pin.current!);
-    pin.current = null;
-    setActive(id ?? firstHere ?? CATEGORIES[0]?.id);
-  }, []);
-  // keep the active chip in view in the phone strip
+  const list = useRef<HTMLDivElement>(null);
   const chips = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(CATEGORIES[0]?.id);
+  const lock = useRef(0);
+
+  // the lit chip = the category whose title last passed the top of the list
   useEffect(() => {
-    const el = chips.current?.querySelector<HTMLElement>(".wpr__chip.is-on");
+    const box = list.current;
+    if (!box) return;
+    const onScroll = () => {
+      if (performance.now() < lock.current) return;
+      const top = box.getBoundingClientRect().top + 24;
+      let id = CATEGORIES[0]?.id;
+      for (const c of CATEGORIES) {
+        const el = document.getElementById(`wpr-${c.id}`);
+        if (el && el.getBoundingClientRect().top <= top) id = c.id;
+      }
+      // at the very end the last category is lit even if its title is low
+      if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2) id = CATEGORIES[CATEGORIES.length - 1]?.id;
+      setActive(id);
+    };
+    box.addEventListener("scroll", onScroll, { passive: true });
+    return () => box.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // keep the lit chip in view in the phone strip
+  useEffect(() => {
     const box = chips.current;
+    const el = box?.querySelector<HTMLElement>(".wpr__chip.is-on");
     if (el && box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: el.offsetLeft - 20, behavior: "smooth" });
   }, [active]);
+
+  const jump = (id: string, at: number) => {
+    const box = list.current;
+    const el = document.getElementById(`wpr-${id}`);
+    if (!box || !el) return;
+    setActive(id);
+    lock.current = at + 900; // the smooth scroll must not relight another chip (at = event time, performance clock)
+    box.scrollTo({ top: el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 4, behavior: "smooth" });
+  };
+
   return (
     <div className="wpr">
       <div className="wpr__head">
         <h2 className="win__title wpr__title">Послуги та ціни</h2>
-        <div className="wpr__chips" role="tablist" aria-label="Напрями" ref={chips}>
+        <div className="wpr__chips" aria-label="Напрями" ref={chips}>
           {CATEGORIES.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              role="tab"
-              aria-selected={active === c.id}
-              className={`wpr__chip${active === c.id ? " is-on" : ""}`}
-              onClick={() => {
-                pin.current = c.id;
-                setActive(c.id);
-                api.current?.show(document.getElementById(`wpr-${c.id}`));
-              }}
-            >
+            <button key={c.id} type="button" aria-current={active === c.id || undefined} className={`wpr__chip${active === c.id ? " is-on" : ""}`} onClick={(e) => jump(c.id, e.timeStamp)}>
               <span>{c.num}</span>
               {c.title}
             </button>
           ))}
         </div>
       </div>
-      <Pages
-        className="wpr__pages"
-        label="Прайс"
-        api={api}
-        onPage={onPage}
-      >
+      <div className="wpr__list" ref={list} tabIndex={0} aria-label="Прайс-лист">
         {CATEGORIES.map((c) => (
           <section className="wpr__cat" key={c.id}>
             <h3 className="wpr__cat-title" id={`wpr-${c.id}`}>
@@ -354,7 +347,7 @@ function PricesBody() {
             {hasEur(c) && <p className="wpr__note">* {EUR_NOTE}</p>}
           </section>
         ))}
-      </Pages>
+      </div>
     </div>
   );
 }
