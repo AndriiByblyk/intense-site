@@ -43,8 +43,8 @@ export function SmileCases() {
               <strong className="case-cap__title">{c.title}</strong>
             </div>
             <CompareReveal
-              before={`/sites/intense/cases/case-${c.id}-before.webp?v=1202d`}
-              after={`/sites/intense/cases/case-${c.id}-after.webp?v=1202d`}
+              before={`/sites/intense/cases/case-${c.id}-before.webp?v=1207a`}
+              after={`/sites/intense/cases/case-${c.id}-after.webp?v=1207a`}
               alt={c.title}
             />
             {/* Case caption: over the photo's top-left on desktop, under it on phones */}

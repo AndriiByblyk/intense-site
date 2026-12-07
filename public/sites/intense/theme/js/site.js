@@ -154,7 +154,8 @@ window.addEventListener("DOMContentLoaded", () => {
         const scrollContainer = historyModal.querySelector('.history-modal__scroll-wrapper')
         const scrollContent = historyModal.querySelector('.history-modal__text')
         const modalElem = historyModal.querySelector('.modal')
-        if (scrollContainer.clientHeight < scrollContent.clientHeight) {
+        // full-screen story windows (7 Dec 2026) have no inner scroll box
+        if (scrollContainer && scrollContent && scrollContainer.clientHeight < scrollContent.clientHeight) {
             modalElem.classList.add('modal--scroll')
             scrollContainer.addEventListener('scroll', scrolledHistoryModalContent)
         }
@@ -165,6 +166,7 @@ window.addEventListener("DOMContentLoaded", () => {
         body.style.overflow = ''
         historyModal.classList.remove('active')
         const scrollContainer = historyModal.querySelector('.history-modal__scroll-wrapper')
+        if (!scrollContainer) return
         scrollContainer.removeEventListener('scroll', scrolledHistoryModalContent)
         scrollContainer.removeEventListener('scroll', closeHistoryByBg)
     }
@@ -180,6 +182,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (!historyModal) return
         const scrollContainer = historyModal.querySelector('.history-modal__scroll-wrapper')
         const modalElem = historyModal.querySelector('.modal')
+        if (!scrollContainer) return
         if (scrollContainer.scrollHeight - scrollContainer.scrollTop <= scrollContainer.clientHeight + 1) {
             modalElem.classList.remove('modal--scroll')
         } else {

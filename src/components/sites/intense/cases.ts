@@ -26,6 +26,7 @@ export const CASE_DIRS = [
   { id: "aesthetic", label: "Естетика усмішки" },
   { id: "restoration", label: "Терапія та реставрації" },
   { id: "hygiene", label: "Гігієна та пародонтологія" },
+  { id: "ortho", label: "Ортодонтія" },
 ] as const;
 export type CaseDir = (typeof CASE_DIRS)[number]["id"];
 
@@ -294,5 +295,55 @@ export const CASES: readonly SmileCase[] = [
     dir: "hygiene",
     title: "Пародонтологічне лікування",
     caption: "Прибрали зубні відкладення й зняли запалення — ясна стали щільними та блідо-рожевими.",
+  },
+  // Image files for 23–25 were committed on 2 Dec (02db6ed) but the entries
+  // were missing, so the gallery never showed them; added 7 Dec. 23 = IMG_3279/3280,
+  // 24 = 14.jpg (periodontal), 25 = IMG_7406/7411 (Еліна). Captions are my wording.
+  {
+    id: "23",
+    dir: "hygiene",
+    title: "Професійна гігієна",
+    caption: "Зняли наліт і пігментацію біля ясен — зуби чисті, ясна спокійні.",
+  },
+  {
+    id: "25",
+    dir: "hygiene",
+    title: "Гігієна нижніх зубів",
+    caption: "Прибрали камінь і темний наліт з нижніх різців — зуби світліші, ясна не кровлять.",
+  },
+  {
+    id: "24",
+    dir: "hygiene",
+    title: "Пародонтологічна терапія",
+    caption: "Очистили пародонтальні кишені та зняли запалення — ясна стали щільнішими.",
+  },
+  // Added 7 Dec from the clinic's chat (Анна, «Гігієна», 5 Dec):
+  // photo_2026-12-07 10.07.08 = before, 10.07.05 = after, framed on the upper teeth.
+  {
+    id: "29",
+    dir: "hygiene",
+    title: "Гігієна при скупченні зубів",
+    caption: "Між зубами, що стоять тісно, наліт накопичується найшвидше — очистили кожен проміжок.",
+  },
+  // Orthodontics, added 7 Dec (Сергій Пайонк via Анна, 4 Dec): 26 = IMG_5493 → 5497,
+  // 27 = IMG_5499 → 5501, 28 = IMG_7174 → 7175. Mouth levelled, cropped below the
+  // nose and above the chin, framed on the upper centrals. Captions are my wording.
+  {
+    id: "26",
+    dir: "ortho",
+    title: "Вирівнювання зубного ряду",
+    caption: "Ікла, що росли поза дугою, стали на своє місце — рівний ряд і правильне змикання.",
+  },
+  {
+    id: "27",
+    dir: "ortho",
+    title: "Скупченість і прикус",
+    caption: "Розставили скупчені зуби обох щелеп і вирівняли прикус — усмішка стала ширшою.",
+  },
+  {
+    id: "28",
+    dir: "ortho",
+    title: "Ортодонтичне лікування",
+    caption: "Повернули зуби, що виступали з ряду, і закрили проміжки — дуга рівна й симетрична.",
   },
 ];

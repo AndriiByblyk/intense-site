@@ -102,6 +102,8 @@ export default function Home() {
       )}
       {/* redesign layer: palette, type, surfaces, scroll reveal — loaded last */}
       <link rel="stylesheet" href={v("/sites/intense/redesign.css")} precedence="redesign" />
+      {/* full-screen booking and case-story windows (7 Dec 2026) */}
+      <link rel="stylesheet" href={v("/sites/intense/windows.css")} precedence="windows" />
       {IS_NY && <SeasonDefs />}
       <Header />
       <main>
