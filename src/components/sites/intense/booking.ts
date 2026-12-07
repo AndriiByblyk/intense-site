@@ -1,26 +1,14 @@
-// Bridge to the booking modal, which is still driven by the theme script
-// (public/sites/intense/theme/js/site.js exposes window.intenseOpenModal).
-type IntenseWindow = Window & { intenseOpenModal?: () => void };
+// The booking window lives in the shared window host (win/WindowHost.tsx).
+import { openWin } from "./win/store";
 
 /** Opens the booking window with a purpose already chosen (the footer's
  *  "Онлайн-консультація"). */
 export function openBookingFor(purpose: string) {
-  openBooking();
-  const sel = document.querySelector<HTMLSelectElement>('#modal select[name="purpose"]');
-  if (sel) {
-    sel.value = purpose;
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-  }
+  openWin({ kind: "booking", defaults: { purpose } });
 }
 
 export function openBooking() {
-  const w = window as IntenseWindow;
-  if (typeof w.intenseOpenModal === "function") {
-    w.intenseOpenModal();
-    return;
-  }
-  // Script not ready yet: fall back to the inline booking form.
-  document.getElementById("section-booking")?.scrollIntoView({ behavior: "smooth" });
+  openWin({ kind: "booking" });
 }
 
 export type BookingRequest = {

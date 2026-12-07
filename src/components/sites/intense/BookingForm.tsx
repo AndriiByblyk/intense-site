@@ -17,7 +17,9 @@ type Errors = Partial<Record<"name" | "phone" | "purpose", string>>;
 
 const PHONE_RE = /^\+?[\d\s()-]{9,18}$/;
 
-export function BookingForm({ id, source }: { id: string; source: "block" | "modal" }) {
+export type BookingDefaults = { doctor?: string; purpose?: string };
+
+export function BookingForm({ id, source, defaults }: { id: string; source: "block" | "modal"; defaults?: BookingDefaults }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -123,7 +125,7 @@ export function BookingForm({ id, source }: { id: string; source: "block" | "mod
       </div>
       <div className="bk__field bk__field--select">
         <label htmlFor={f("doctor")}>Лікар</label>
-        <select id={f("doctor")} name="doctor" defaultValue="">
+        <select id={f("doctor")} name="doctor" defaultValue={defaults?.doctor ?? ""}>
           <option value="" disabled hidden>
             Оберіть лікаря
           </option>
@@ -141,7 +143,7 @@ export function BookingForm({ id, source }: { id: string; source: "block" | "mod
           id={f("purpose")}
           name="purpose"
           required
-          defaultValue=""
+          defaultValue={defaults?.purpose ?? ""}
           aria-invalid={errors.purpose ? "true" : "false"}
           aria-describedby={errors.purpose ? f("purpose-err") : undefined}
           onChange={() => clear("purpose")}

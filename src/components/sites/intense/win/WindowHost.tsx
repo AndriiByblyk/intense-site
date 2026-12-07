@@ -1,0 +1,360 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { BookingForm } from "../BookingForm";
+import { CASES } from "../cases";
+import { IntenseLogo } from "../IntenseLogo";
+import { ADDRESS_LINE, PHONE_E164, PHONE_LABEL } from "../contacts";
+import { CATEGORIES, EUR_NOTE, hasEur } from "../prices";
+import { REVIEWS } from "../reviewsData";
+import { Stars } from "../Reviews";
+import { ArrowIcon } from "../ArrowIcon";
+import { Chevron, Pages, type PagesApi } from "./Pages";
+import { closeWin, openWin, useWin, type WinState } from "./store";
+
+// Every window on the site (7 Dec 2026, user: one set of rules):
+//  · one native <dialog>, full screen: focus stays inside, Esc closes, the page
+//    under it is inert and does not scroll; focus returns to the opener
+//  · the same frame: top bar (wordmark · context · «Закрити»), INTENSE
+//    watermark, the same arrival and leave motion
+//  · fixed type sizes per breakpoint; nothing scrolls — longer content goes on
+//    to the next page sideways (Pages)
+const LEAVE_MS = 260;
+
+const STORY_CASES = CASES.filter((c) => c.story);
+const num = (id: string) => String(CASES.findIndex((c) => c.id === id) + 1).padStart(2, "0");
+
+export function WindowHost() {
+  const st = useWin();
+  const ref = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const [leaving, setLeaving] = useState(0);
+  const isLeaving = !!st && leaving === st.n;
+
+  // keep the dialog open state in step with the store
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    const html = document.documentElement;
+    if (st && !d.open) {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      // one history entry per open window: the phone's Back button closes it
+      // instead of leaving the site
+      if (!history.state?.intenseWin) history.pushState({ ...history.state, intenseWin: true }, "");
+      d.showModal();
+      d.focus();
+      html.classList.add("win-open");
+    } else if (!st && d.open) {
+      d.close();
+      html.classList.remove("win-open");
+      opener.current?.focus({ preventScroll: true });
+      opener.current = null;
+    }
+  }, [st]);
+
+  // Back button / swipe-back: close without touching history again
+  useEffect(() => {
+    const onPop = () => {
+      if (ref.current?.open) closeWin();
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  // closing from the window drops its history entry (→ popstate → closeWin)
+  const finish = () => {
+    if (history.state?.intenseWin) history.back();
+    else closeWin();
+  };
+
+  const close = () => {
+    if (!st || isLeaving) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+    setLeaving(st.n);
+    window.setTimeout(finish, LEAVE_MS);
+  };
+
+  return (
+    <dialog
+      ref={ref}
+      className={`win${st ? ` win--${st.kind}` : ""}${isLeaving ? " is-leaving" : ""}`}
+      aria-label={st ? LABEL[st.kind] : undefined}
+      tabIndex={-1}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+    >
+      {st && <Frame st={st} onClose={close} />}
+    </dialog>
+  );
+}
+
+const LABEL = { booking: "Запис на прийом", case: "Історія кейсу", review: "Відгук пацієнта", prices: "Прайс-лист" } as const;
+
+function Frame({ st, onClose }: { st: NonNullable<WinState>; onClose: () => void }) {
+  let context: ReactNode = <span className="win__kicker">{LABEL[st.kind]}</span>;
+  let body: ReactNode = null;
+  if (st.kind === "booking") body = <BookingBody key={st.n} st={st} />;
+  if (st.kind === "case") {
+    const at = STORY_CASES.findIndex((c) => c.id === st.id);
+    const prev = STORY_CASES[(at - 1 + STORY_CASES.length) % STORY_CASES.length];
+    const next = STORY_CASES[(at + 1) % STORY_CASES.length];
+    context = (
+      <span className="win__nav">
+        <button type="button" className="win__navbtn" onClick={() => openWin({ kind: "case", id: prev.id })} aria-label={`Попередній кейс: ${prev.title}`}>
+          <Chevron back />
+        </button>
+        <span className="win__kicker">
+          Історія кейсу <b>{at + 1} / {STORY_CASES.length}</b>
+        </span>
+        <button type="button" className="win__navbtn" onClick={() => openWin({ kind: "case", id: next.id })} aria-label={`Наступний кейс: ${next.title}`}>
+          <Chevron />
+        </button>
+      </span>
+    );
+    body = <CaseBody key={st.id} id={st.id} />;
+  }
+  if (st.kind === "review") body = <ReviewBody key={st.index} index={st.index} />;
+  if (st.kind === "prices") body = <PricesBody />;
+
+  return (
+    <>
+      <div className="win__ghost" aria-hidden="true">
+        <IntenseLogo intro={false} />
+      </div>
+      <header className="win__bar">
+        <span className="win__brand" aria-hidden="true">
+          <IntenseLogo intro={false} />
+        </span>
+        <div className="win__context">{context}</div>
+        <button type="button" className="win__close" onClick={onClose}>
+          <span className="win__close-label">Закрити</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </header>
+      <div className="win__body">{body}</div>
+    </>
+  );
+}
+
+/* ── booking ─────────────────────────────────────────────────────────── */
+function BookingBody({ st }: { st: Extract<WinState, { kind: "booking" }> }) {
+  return (
+    <div className="wbk">
+      <div className="wbk__intro">
+        <h2 className="win__title wbk__title">Скажіть зручний час для&nbsp;візиту</h2>
+        <p className="win__lead wbk__lead">Залиште контакти — адміністратор передзвонить, узгодить дату й підбере лікаря під ваш запит.</p>
+        <dl className="wbk__facts">
+          <div>
+            <dt>Телефон</dt>
+            <dd>
+              <a href={`tel:${PHONE_E164}`}>{PHONE_LABEL}</a>
+            </dd>
+          </div>
+          <div className="wbk__addr">
+            <dt>Адреса</dt>
+            <dd>{ADDRESS_LINE}</dd>
+          </div>
+        </dl>
+      </div>
+      <div className="wbk__panel">
+        <BookingForm id="bm" source="modal" defaults={st.defaults} />
+      </div>
+    </div>
+  );
+}
+
+/* ── case story ──────────────────────────────────────────────────────── */
+function CaseBody({ id }: { id: string }) {
+  const c = CASES.find((x) => x.id === id);
+  if (!c?.story) return null;
+  const s = c.story;
+  const v = "?v=1207a";
+  return (
+    <div className="wcs">
+      <figure className="wcs__media">
+        <img src={`/sites/intense/cases/case-${c.id}-before.webp${v}`} alt={`${c.title}: до лікування`} decoding="async" />
+        <img src={`/sites/intense/cases/case-${c.id}-after.webp${v}`} alt={`${c.title}: після лікування`} decoding="async" />
+      </figure>
+      <div className="wcs__text">
+        <div className="wcs__head">
+          <span className="win__label">Кейс {num(c.id)}</span>
+          <h2 className="win__title wcs__title">{c.title}</h2>
+        </div>
+        <Pages className="wcs__pages" label="Історія кейсу">
+          {s.facts && (
+            <dl className="wcs__facts" style={{ "--n": s.facts.length } as CSSProperties}>
+              {s.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {(s.complaint ?? s.lead) && (
+            <section className="wcs__block">
+              <h3 className="win__label">{s.complaint ? "Скарга" : "Історія кейсу"}</h3>
+              <p>{s.complaint ?? s.lead}</p>
+            </section>
+          )}
+          {s.findings && (
+            <section className="wcs__block">
+              <h3 className="win__label">Що виявили</h3>
+              <p>{s.findings}</p>
+            </section>
+          )}
+          {(s.treatment ?? s.steps) && (
+            <section className="wcs__block">
+              <h3 className="win__label">{s.treatment ? "Лікування" : "Етапи"}</h3>
+              <ol className="wcs__steps">
+                {(s.treatment ?? s.steps)!.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+          <section className="wcs__result">
+            <h3 className="win__label">Результат</h3>
+            <p>{s.result}</p>
+          </section>
+        </Pages>
+        <button type="button" className="win__cta" onClick={() => openWin({ kind: "booking" })}>
+          <span>Хочу такий результат</span>
+          <ArrowIcon className="win__cta-arrow" size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ── full review ─────────────────────────────────────────────────────── */
+function ReviewBody({ index }: { index: number }) {
+  const r = REVIEWS[index];
+  if (!r) return null;
+  return (
+    <div className={`wrv${r.photo ? "" : " wrv--nophoto"}`}>
+      {r.photo && (
+        <figure className="wrv__photo">
+          <img src={r.photo.src} alt={r.photo.alt} decoding="async" />
+        </figure>
+      )}
+      <div className="wrv__text">
+        <div className="wrv__who">
+          {r.photo && <img className="wrv__thumb" src={r.photo.thumb} alt="" aria-hidden="true" />}
+          <div>
+            <h2 className="wrv__name">{r.name}</h2>
+            <span className="wrv__meta">{r.doctor ? `Лікар: ${r.doctor}` : "Пацієнт INTENSE"}</span>
+          </div>
+          <Stars value={r.stars} />
+        </div>
+        <Pages className="wrv__pages" label="Відгук">
+          {(r.full ?? [r.text]).map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </Pages>
+      </div>
+    </div>
+  );
+}
+
+/* ── price list ──────────────────────────────────────────────────────── */
+function PricesBody() {
+  const api = useRef<PagesApi>(null);
+  const [active, setActive] = useState(CATEGORIES[0]?.id);
+  const pin = useRef<string | null>(null);
+  // the chip of the category the reader is in at the top of this page: the
+  // last one that began on an earlier page or at the very top of this one
+  const onPage = useCallback((page: number, flow: HTMLElement) => {
+    const fr = flow.getBoundingClientRect();
+    const step = (flow.parentElement?.clientWidth ?? 0) + 40;
+    let id: string | undefined;
+    let firstHere: string | undefined;
+    let pinHere = false;
+    for (const c of CATEGORIES) {
+      const el = document.getElementById(`wpr-${c.id}`);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      const x = r.left - fr.left + 1;
+      const at = Math.floor(x / step);
+      // "top of the page" = top of its first column
+      const top = r.top - fr.top < 30 && x - at * step < 30;
+      if (at < page || (at === page && top)) id = c.id;
+      if (at === page && !firstHere) firstHere = c.id;
+      if (at === page && c.id === pin.current) pinHere = true;
+    }
+    // a chip the reader just tapped stays lit while its page is shown
+    if (pinHere) return setActive(pin.current!);
+    pin.current = null;
+    setActive(id ?? firstHere ?? CATEGORIES[0]?.id);
+  }, []);
+  // keep the active chip in view in the phone strip
+  const chips = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = chips.current?.querySelector<HTMLElement>(".wpr__chip.is-on");
+    const box = chips.current;
+    if (el && box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: el.offsetLeft - 20, behavior: "smooth" });
+  }, [active]);
+  return (
+    <div className="wpr">
+      <div className="wpr__head">
+        <h2 className="win__title wpr__title">Послуги та ціни</h2>
+        <div className="wpr__chips" role="tablist" aria-label="Напрями" ref={chips}>
+          {CATEGORIES.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              role="tab"
+              aria-selected={active === c.id}
+              className={`wpr__chip${active === c.id ? " is-on" : ""}`}
+              onClick={() => {
+                pin.current = c.id;
+                setActive(c.id);
+                api.current?.show(document.getElementById(`wpr-${c.id}`));
+              }}
+            >
+              <span>{c.num}</span>
+              {c.title}
+            </button>
+          ))}
+        </div>
+      </div>
+      <Pages
+        className="wpr__pages"
+        label="Прайс"
+        api={api}
+        onPage={onPage}
+      >
+        {CATEGORIES.map((c) => (
+          <section className="wpr__cat" key={c.id}>
+            <h3 className="wpr__cat-title" id={`wpr-${c.id}`}>
+              <span>{c.num}</span>
+              {c.title}
+            </h3>
+            {c.groups.map((g, gi) => (
+              <div className="wpr__group" key={gi}>
+                {g.title && <p className="win__label wpr__gtitle">{g.title}</p>}
+                <ul>
+                  {g.items.map((it, i) => (
+                    <li key={i}>
+                      <span className="wpr__name">
+                        {it.name}
+                        {it.note && <small>{it.note}</small>}
+                      </span>
+                      <b>{it.price}</b>
+                    </li>
+                  ))}
+                </ul>
+                {g.note && <p className="wpr__note">* {g.note}</p>}
+              </div>
+            ))}
+            {hasEur(c) && <p className="wpr__note">* {EUR_NOTE}</p>}
+          </section>
+        ))}
+      </Pages>
+    </div>
+  );
+}

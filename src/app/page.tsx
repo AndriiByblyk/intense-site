@@ -11,7 +11,7 @@ import { Team } from "@/components/sites/intense/Team";
 import { Reviews } from "@/components/sites/intense/Reviews";
 import { Advice } from "@/components/sites/intense/Advice";
 import { Footer } from "@/components/sites/intense/Footer";
-import { Overlays } from "@/components/sites/intense/Overlays";
+import { WindowHost } from "@/components/sites/intense/win/WindowHost";
 import { CallButton } from "@/components/sites/intense/CallButton";
 import { SiteScripts } from "@/components/sites/intense/SiteScripts";
 import { Reveal } from "@/components/sites/intense/motion/Reveal";
@@ -102,8 +102,8 @@ export default function Home() {
       )}
       {/* redesign layer: palette, type, surfaces, scroll reveal — loaded last */}
       <link rel="stylesheet" href={v("/sites/intense/redesign.css")} precedence="redesign" />
-      {/* full-screen booking and case-story windows (7 Dec 2026) */}
-      <link rel="stylesheet" href={v("/sites/intense/windows.css")} precedence="windows" />
+      {/* every window: one frame and set of rules (7 Dec 2026) */}
+      <link rel="stylesheet" href={v("/sites/intense/win.css")} precedence="windows" />
       {IS_NY && <SeasonDefs />}
       <Header />
       <main>
@@ -116,7 +116,7 @@ export default function Home() {
         <Advice />
       </main>
       <Footer />
-      <Overlays />
+      <WindowHost />
       <CallButton />
       <SiteScripts version={ASSET_V} />
       <Reveal />
