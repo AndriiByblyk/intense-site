@@ -1,8 +1,8 @@
 // Clinic staff, as given by the clinic on 22 Nov 2026.
 // Photos: Сергій = 107A3406 (doc-3), Еліна = 107A9418/9953 (doc-5, her name
 // tag reads «Еліна Вікторівна, лікар стоматолог»), Володимир = 107A3273,
-// Олеся = 107A3390, Таїсія = 107A3285. No confirmed photo yet for Олександр
-// and Стас: their cards show initials. (doc-1 = an unnamed man with curly
+// Олеся = 107A3390, Таїсія = 107A3285, Стас = 107A3584 (clinic, 7 Dec 2026).
+// No confirmed photo yet for Олександр: his card shows initials. (doc-1 = an unnamed man with curly
 // hair, doc-4 = «Іван, асистент» by his tag: both not on the clinic's list.)
 
 export type Doctor = {
@@ -67,7 +67,7 @@ export type StaffMember = {
 
 export const STAFF: readonly StaffMember[] = [
   { name: "Медяник Олеся", role: "Адміністратор", photo: "staff-olesia.webp", initials: "ОМ" },
-  { name: "Деяк Володимир", role: "Старший асистент", photo: "staff-volodymyr.webp", initials: "ВД" },
+  { name: "Деяк Володимир", role: "Асистент стоматолога", photo: "staff-volodymyr.webp", initials: "ВД" },
   { name: "Лучка Таїсія", role: "Асистент стоматолога", photo: "staff-taisiia.webp", initials: "ТЛ" },
-  { name: "Бондарчук Стас", role: "Асистент стоматолога", initials: "СБ" },
+  { name: "Бондарчук Стас", role: "Асистент стоматолога", photo: "staff-stas.webp", initials: "СБ" },
 ];
