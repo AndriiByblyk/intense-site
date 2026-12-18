@@ -7,6 +7,7 @@ import { SvcMorph } from "./SvcMorph";
 import { PriceSheet } from "./PriceSheet";
 import { SvcNav } from "./SvcNav";
 import { PriceScroll } from "./PriceScroll";
+import { PriceCard } from "./PriceCard";
 import { CATEGORIES, EUR_NOTE, allItems, hasEur } from "./prices";
 
 // Services, as on the reference card:
@@ -43,7 +44,9 @@ export function Services() {
           </div>
           {/* desktop intro: fills the left side, the photo sits on the right */}
           <div className="svc-intro">
-            <h2 className="svc-intro__title" data-reveal>{rise("Сім напрямів — одна команда")}</h2>
+            <h2 className="svc-intro__title" data-reveal>
+              {rise("Сім напрямів\u00a0—")} <span className="ttl-accent">{rise("одна команда", 2)}</span>
+            </h2>
             <p className="svc-intro__lead">
               Від першої консультації до повної реабілітації.{" "}
               {/* touch screens have no hover: the card opens on a tap (site.js) */}
@@ -144,6 +147,7 @@ export function Services() {
                 </div>
               );
             })}
+            <PriceCard />
           </Carousel>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { BookingForm } from "../BookingForm";
 import { CASES } from "../cases";
 import { IntenseLogo } from "../IntenseLogo";
 import { ADDRESS_LINE, PHONE_E164, PHONE_LABEL } from "../contacts";
-import { CATEGORIES, EUR_NOTE, hasEur } from "../prices";
+import { CATEGORIES, EUR_NOTE, TOTAL_ITEMS, hasEur, plural } from "../prices";
 import { REVIEWS } from "../reviewsData";
 import { Stars } from "../Reviews";
 import { ArrowIcon } from "../ArrowIcon";
@@ -312,12 +312,21 @@ function PricesBody() {
   return (
     <div className="wpr">
       <div className="wpr__head">
-        <h2 className="win__title wpr__title">Послуги та ціни</h2>
+        <div className="wpr__intro">
+          <h2 className="win__title wpr__title">
+            Послуги <em>та ціни</em>
+          </h2>
+          <p className="wpr__meta">
+            {TOTAL_ITEMS} {plural(TOTAL_ITEMS, "позиція", "позиції", "позицій")} · {CATEGORIES.length}{" "}
+            {plural(CATEGORIES.length, "напрям", "напрями", "напрямів")}
+          </p>
+        </div>
         <div className="wpr__chips" aria-label="Напрями" ref={chips}>
           {CATEGORIES.map((c) => (
             <button key={c.id} type="button" aria-current={active === c.id || undefined} className={`wpr__chip${active === c.id ? " is-on" : ""}`} onClick={(e) => jump(c.id, e.timeStamp)}>
-              <span>{c.num}</span>
-              {c.title}
+              <span className="wpr__chip-num">{c.num}</span>
+              <span className="wpr__chip-name">{c.title}</span>
+              <span className="wpr__chip-from">від {c.from}</span>
             </button>
           ))}
         </div>
@@ -326,8 +335,9 @@ function PricesBody() {
         {CATEGORIES.map((c) => (
           <section className="wpr__cat" key={c.id}>
             <h3 className="wpr__cat-title" id={`wpr-${c.id}`}>
-              <span>{c.num}</span>
-              {c.title}
+              <span className="wpr__cat-num">{c.num}</span>
+              <span className="wpr__cat-name">{c.title}</span>
+              <span className="wpr__cat-from">від {c.from}</span>
             </h3>
             {c.groups.map((g, gi) => (
               <div className="wpr__group" key={gi}>
@@ -349,6 +359,13 @@ function PricesBody() {
             {hasEur(c) && <p className="wpr__note">* {EUR_NOTE}</p>}
           </section>
         ))}
+        <div className="wpr__end">
+          <p className="wpr__end-text">Не знаєте, що саме потрібно? Почніть із консультації — лікар складе план і назве вартість.</p>
+          <button type="button" className="wpr__book" onClick={() => openWin({ kind: "booking", defaults: { purpose: "Консультація" } })}>
+            Записатися на консультацію
+            <ArrowIcon size={18} />
+          </button>
+        </div>
       </div>
     </div>
   );

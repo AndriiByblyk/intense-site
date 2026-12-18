@@ -1,0 +1,255 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Polish layer (18 Dec 2026) — loaded last.
+     1. Services: the 8th card "Повний прайс"
+     2. Price-list window: light ground, clear hierarchy, readable notes
+   Same palette as booking-light.css (ivory paper, ink, deep gold, serif
+   accents), so the light surfaces of the site read as one family.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── 1 · 8th services card: brand cover "Переглянути прайс" ──────────
+   Gradient ground (champagne → brand gold → bronze → ink), the ≡ motif
+   blind-embossed across the middle, the ring sticker turning in the corner,
+   the title in serif with "прайс" in gold-gradient italic on the dark foot. */
+.svc-price {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  width: 100%; height: 100%; min-height: 520px; padding: 26px;
+  border: 1px solid rgba(220, 203, 152, 0.55); border-radius: var(--r-lg, 24px);
+  background:
+    radial-gradient(90% 55% at 88% 4%, rgba(250, 243, 222, 0.95) 0%, rgba(250, 243, 222, 0) 60%),
+    radial-gradient(70% 45% at 0% 58%, rgba(255, 236, 190, 0.22) 0%, rgba(255, 236, 190, 0) 70%),
+    linear-gradient(174deg, #ecdfb3 0%, #cdb67c 22%, #a08750 40%, #5e4d2b 56%, #241d12 72%, #120f0a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.6), 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+  color: var(--bk-ink, #17140e); text-align: left; cursor: pointer;
+  font: inherit; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+/* fine paper grain over the gradient */
+.svc-price::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ≡ motif, blind-embossed: three bars pressed into the gold, cropped at the right */
+.svc-price__bars {
+  position: absolute; z-index: -1; left: 26px; right: -18%; top: 30%;
+  display: grid; gap: clamp(22px, 2.4vw, 30px); pointer-events: none;
+}
+.svc-price__bars i {
+  display: block; height: clamp(22px, 2.3vw, 30px); border-radius: 1px;
+  background: linear-gradient(180deg, rgba(60, 45, 18, 0.16), rgba(255, 244, 214, 0.1));
+  box-shadow: inset 0 2px 2px rgba(50, 36, 12, 0.32), inset 0 -1px 0 rgba(255, 246, 220, 0.45), 0 1px 0 rgba(255, 246, 220, 0.25);
+  transform-origin: left center;
+  transition: transform 0.9s var(--ease-out);
+}
+/* as in the logo letter: the middle bar is the long one */
+.svc-price__bars i:nth-child(odd) { margin-left: 10%; }
+
+.svc-price__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.svc-price__num { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #3a2f1a; font-variant-numeric: tabular-nums; }
+
+/* ring sticker */
+.svc-price__ring { width: 108px; height: 108px; margin: -6px -6px 0 0; overflow: visible; filter: drop-shadow(0 8px 14px rgba(60, 44, 16, 0.25)); }
+.svc-price__ring-disc { fill: #17140e; stroke: rgba(220, 203, 152, 0.5); stroke-width: 0.6; }
+.svc-price__ring-turn { transform-origin: 50px 50px; animation: svc-ring 26s linear infinite; }
+.svc-price__ring text {
+  fill: #e3d3a1; font-family: var(--font-manrope), "Manrope", sans-serif; font-size: 8.4px; font-weight: 700; letter-spacing: 0.05em;
+}
+.svc-price__ring-mark rect { fill: #cdb67c; }
+@keyframes svc-ring { to { transform: rotate(360deg); } }
+
+/* foot: meta, title, arrow — on the dark end of the gradient */
+.svc-price__bottom { display: grid; gap: 14px; color: var(--bk-paper, #f7f3eb); }
+.svc-price__meta { font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247, 243, 235, 0.72); }
+.svc-price__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+/* both words: one typeface, one size, one colour */
+.svc-price__title { display: grid; font-family: var(--bk-serif); font-size: clamp(40px, 3.5vw, 52px); font-weight: 500; line-height: 0.98; letter-spacing: -0.01em; color: var(--bk-paper, #f7f3eb); }
+.svc-price__title > span { display: block; }
+.svc-price__go {
+  flex: none; display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 10px; border-radius: 50%;
+  border: 1px solid rgba(220, 203, 152, 0.6); color: #e3d3a1;
+  transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .svc-price:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.6), 0 44px 80px -30px rgba(0, 0, 0, 0.95); }
+  .svc-price:hover .svc-price__go { background: #e3d3a1; color: #17140e; transform: rotate(45deg); }
+  .svc-price:hover .svc-price__bars i:nth-child(1) { transform: translateX(-10px); }
+  .svc-price:hover .svc-price__bars i:nth-child(3) { transform: translateX(10px); }
+  .svc-price:hover .svc-price__ring-turn { animation-duration: 9s; }
+}
+.svc-price:active { transform: scale(0.985); transition-duration: 0.12s; }
+.svc-price:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .svc-price__ring-turn { animation: none; } .svc-price, .svc-price__bars i, .svc-price__go { transition: none; } }
+@media (max-width: 767px) {
+  .svc-price { min-height: 470px; padding: 22px; }
+  .svc-price__ring { width: 92px; height: 92px; }
+}
+@media (max-width: 420px) { .svc-price { min-height: 560px; } }
+
+/* ── 2 · price-list window ──────────────────────────────────────────── */
+/* chrome: the same light paper as the booking window */
+.win.win--prices {
+  --line: rgba(23, 20, 14, 0.1);
+  --muted: rgba(23, 20, 14, 0.58);
+  color: var(--bk-ink);
+  background:
+    radial-gradient(55% 45% at 88% 0%, rgba(216, 197, 142, 0.4), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgba(216, 197, 142, 0.2), transparent 70%),
+    linear-gradient(180deg, var(--bk-paper), var(--bk-paper-2));
+}
+.win.win--prices::backdrop { background: var(--bk-paper-2); }
+.win.win--prices::before {
+  background-image: linear-gradient(rgba(23, 20, 14, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 20, 14, 0.045) 1px, transparent 1px);
+}
+.win--prices .ilogo { color: var(--bk-ink); }
+.win--prices .ilogo__e i { background: var(--bk-gold); }
+.win--prices .win__ghost { opacity: 0.045; }
+.win--prices .win__kicker { color: var(--bk-gold); }
+.win--prices .win__close { border-color: rgba(23, 20, 14, 0.18); background: rgba(255, 255, 255, 0.55); color: var(--bk-ink); }
+@media (hover: hover) { .win--prices .win__close:hover { border-color: var(--bk-gold); background: #fff; } }
+.win--prices .win__close:focus-visible { outline: 2px solid var(--bk-gold); outline-offset: 3px; }
+
+/* layout: phones — title, chip strip, list; desktop — a fixed index on the
+   left (title + directions with their lowest price), the list scrolls right */
+.win--prices .wpr { max-width: 1180px; gap: 16px; }
+.wpr__intro { display: grid; gap: 6px; }
+.win--prices .wpr__title {
+  font-family: var(--bk-serif); font-weight: 500; font-size: clamp(40px, 11vw, 52px);
+  line-height: 0.95; letter-spacing: -0.015em; color: var(--bk-ink);
+}
+.wpr__title em { font-style: italic; font-weight: 400; color: var(--bk-gold); }
+.wpr__meta { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bk-muted); }
+
+.win--prices .wpr__chip {
+  height: 40px; padding: 0 16px; gap: 8px;
+  border: 1px solid rgba(23, 20, 14, 0.14); background: rgba(255, 255, 255, 0.7); color: var(--bk-ink);
+  font: 500 13.5px/1 var(--font-manrope), sans-serif;
+}
+.win--prices .wpr__chip .wpr__chip-num { color: var(--bk-gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+.win--prices .wpr__chip .wpr__chip-name { color: inherit; }
+.win--prices .wpr__chip .wpr__chip-from { display: none; }
+.win--prices .wpr__chip.is-on { border-color: var(--bk-ink); background: var(--bk-ink); color: var(--bk-paper); }
+.win--prices .wpr__chip.is-on .wpr__chip-num { color: #d8c58e; }
+@media (hover: hover) { .win--prices .wpr__chip:not(.is-on):hover { border-color: var(--bk-gold); background: #fff; } }
+.win--prices .wpr__chip:focus-visible { outline: 2px solid var(--bk-gold); outline-offset: 2px; }
+
+.win--prices .wpr__list { scrollbar-color: rgba(138, 114, 64, 0.5) transparent; padding-bottom: 32px; }
+.win--prices .wpr__list:focus-visible { outline: none; }
+
+/* category: number · serif name · lowest price, on a firm ink rule */
+.win--prices .wpr__cat { padding-top: 26px; margin-bottom: 10px; }
+.win--prices .wpr__cat:first-child { padding-top: 6px; }
+.win--prices .wpr__cat-title {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 12px;
+  margin: 0 0 4px; padding-bottom: 12px; border-bottom: 1.5px solid var(--bk-ink);
+  scroll-margin-top: 6px;
+}
+.win--prices .wpr__cat-title .wpr__cat-num { font-size: 13px; font-weight: 600; color: var(--bk-gold); font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
+.win--prices .wpr__cat-title .wpr__cat-name { font-family: var(--bk-serif); font-size: clamp(26px, 7vw, 30px); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; color: var(--bk-ink); }
+.win--prices .wpr__cat-title .wpr__cat-from { font-size: 13px; font-weight: 600; color: var(--bk-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* sub-groups (Хірургія, Імплантація…) */
+.win--prices .wpr__group { margin-bottom: 4px; }
+.win--prices .wpr__gtitle {
+  margin: 22px 0 2px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bk-gold);
+}
+
+/* rows: name strong, note readable, price firm and aligned */
+.win--prices .wpr__group li { gap: 20px; padding: 15px 0; border-bottom: 1px solid rgba(23, 20, 14, 0.1); }
+.win--prices .wpr__name { font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--bk-ink); }
+.win--prices .wpr__name small { margin-top: 4px; font-size: 13.5px; font-weight: 400; line-height: 1.5; color: rgba(23, 20, 14, 0.6); }
+.win--prices .wpr__group b { font-size: 16px; font-weight: 600; color: var(--bk-ink); }
+.win--prices .wpr__note { margin: 12px 0 4px; font-size: 13px; line-height: 1.55; color: rgba(23, 20, 14, 0.6); }
+
+/* end of the list: consultation CTA */
+.wpr__end {
+  display: grid; gap: 16px; margin-top: 34px; padding: 24px;
+  border: 1px solid rgba(184, 164, 108, 0.45); border-radius: 20px; background: rgba(255, 255, 255, 0.6);
+}
+.wpr__end-text { max-width: 44ch; font-size: 16px; line-height: 1.55; color: var(--bk-text); }
+.wpr__book {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; justify-self: start;
+  min-height: 54px; padding: 0 26px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--bk-ink); color: var(--bk-paper); font: 600 15px/1 var(--font-manrope), sans-serif;
+  transition: background-color 0.3s;
+}
+.wpr__book svg { color: #d8c58e; transition: transform 0.35s var(--ease-out); }
+@media (hover: hover) { .wpr__book:hover { background: #2b261c; } .wpr__book:hover svg { transform: translate(2px, -2px); } }
+.wpr__book:focus-visible { outline: 2px solid var(--bk-gold); outline-offset: 3px; }
+@media (max-width: 767px) { .wpr__end { padding: 20px; } .wpr__book { justify-self: stretch; } }
+
+@media (min-width: 1024px) {
+  .win--prices .wpr { grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: clamp(40px, 5vw, 88px); padding-top: 8px; }
+  .win--prices .wpr__head { align-content: start; gap: 28px; }
+  .win--prices .wpr__title { font-size: clamp(52px, 4.6vw, 72px); }
+  .win--prices .wpr__chips { display: grid; gap: 0; margin: 0; padding: 0; overflow: visible; border-top: 1px solid rgba(23, 20, 14, 0.12); }
+  .win--prices .wpr__chip {
+    display: grid; grid-template-columns: 26px minmax(0, 1fr); grid-template-rows: auto auto; gap: 3px 6px; align-items: baseline;
+    height: auto; padding: 12px 12px 12px 10px; border: 0; border-bottom: 1px solid rgba(23, 20, 14, 0.12); border-radius: 0;
+    background: none; white-space: normal; text-align: left; line-height: 1.3;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .win--prices .wpr__chip .wpr__chip-num { grid-row: 1 / 3; font-size: 12px; }
+  .win--prices .wpr__chip .wpr__chip-name { font-size: 14.5px; font-weight: 500; }
+  .win--prices .wpr__chip .wpr__chip-from { display: block; grid-column: 2; font-size: 12.5px; font-weight: 500; color: var(--bk-muted); font-variant-numeric: tabular-nums; }
+  .win--prices .wpr__chip.is-on { background: #fff; border-color: rgba(23, 20, 14, 0.12); color: var(--bk-ink); box-shadow: inset 3px 0 0 var(--bk-gold); }
+  .win--prices .wpr__chip.is-on .wpr__chip-num { color: var(--bk-gold); }
+  .win--prices .wpr__chip:not(.is-on):hover { background: rgba(255, 255, 255, 0.6); }
+  .win--prices .wpr__list { margin-right: 0; padding-right: 20px; }
+  .win--prices .wpr__cat-title .wpr__cat-name { font-size: 36px; }
+  .win--prices .wpr__cat-title .wpr__cat-from { font-size: 14px; }
+  .win--prices .wpr__name, .win--prices .wpr__group b { font-size: 17px; }
+  .win--prices .wpr__group li { padding: 16px 0; }
+}
+
+/* ── 3 · Site-wide type, hierarchy and contrast ────────────────────────
+   Measured before (1440px): titles 71px/400, leads 17px at 64 % white,
+   card titles 30px, labels 12px — a big jump from title to text, leads
+   that read as grey, and every title in one flat voice.
+   Now: one serif-italic accent phrase per section title (the booking and
+   price-list language), leads a step larger and brighter, small meta text
+   lifted to AA contrast. Philosophy (About) is left for its new concept. */
+:root {
+  --muted: rgba(243, 239, 230, 0.76);   /* was .64 — leads, hours, notes */
+  --faint: rgba(243, 239, 230, 0.56);   /* was .42 */
+  --t-lead: clamp(17px, 1.3vw, 19px);   /* was 16–18 */
+  --accent-dark: #cdb67c;               /* serif accent on dark ground */
+}
+
+/* serif accent inside section titles */
+.ttl-accent {
+  font-family: var(--bk-serif); font-style: italic; font-weight: 400;
+  font-size: 1.1em; letter-spacing: -0.005em; color: var(--accent-dark);
+}
+.rvm__title .ttl-accent, .rvm--light .rvm__title em.ttl-accent { color: var(--bk-gold); }
+/* italics lean out of the word masks of the rise() animation */
+.ttl-accent .rw, .bk__title em .rw { padding-right: 0.12em; margin-right: -0.12em; }
+
+/* hero: the "і" between the two adjectives in the same serif italic */
+.ihero__w--and > span { font-family: var(--bk-serif); font-style: italic; font-weight: 400; font-size: 1.08em; letter-spacing: 0; color: var(--accent-dark); }
+
+/* leads: a step brighter and larger (token above), keep a readable measure */
+.svc-intro__lead, .ismile__lead p, .ifoot__lead { max-width: 46ch; }
+.ihero__sub { color: rgba(243, 239, 230, 0.82) !important; }
+.rvm--light .rvm__sub p { color: rgba(26, 22, 14, 0.74) !important; }
+
+/* small meta lifted to AA (was 50 % ink at 12px ≈ 3.9:1) */
+.rvm__meta { color: rgba(11, 10, 7, 0.64) !important; font-size: 12.5px !important; }
+
+/* services card: title one step heavier than the story under it */
+.svc__title { letter-spacing: -0.02em; }
+.svc__desc { color: rgba(243, 239, 230, 0.9) !important; }
+
+/* smile gallery captions */
+.case-cap__text { color: rgba(243, 239, 230, 0.78) !important; }
+
+/* team: name and role read as one unit */
+.dcard__role { letter-spacing: 0.16em !important; }
+
+/* ── 4 · Scroll text reveal (ScrollWords.tsx, Framer helper port) ──────
+   Words never break inside; characters are plain inline spans whose
+   opacity the component sets from scroll. Without JS everything is lit. */
+.sw__word { white-space: nowrap; }
+.sw__c { display: inline; }
+@media (prefers-reduced-motion: reduce) { .sw__c { opacity: 1 !important; } }

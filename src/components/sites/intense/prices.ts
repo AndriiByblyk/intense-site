@@ -227,3 +227,11 @@ export const CATEGORIES: Category[] = [
 
 export const allItems = (c: Category) => c.groups.flatMap((g) => g.items);
 export const hasEur = (c: Category) => allItems(c).some((i) => i.price.includes("€"));
+
+/** Ukrainian plural: 1 послуга, 2–4 послуги, 5+ послуг (11–14 → послуг). */
+export const plural = (n: number, one: string, few: string, many: string) => {
+  const d = n % 10,
+    h = n % 100;
+  return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+};
+export const TOTAL_ITEMS = CATEGORIES.reduce((n, c) => n + allItems(c).length, 0);

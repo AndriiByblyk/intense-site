@@ -17,7 +17,7 @@ export function Smile() {
           </div>
           <h2 className="smile__title ismile__title" data-reveal>
             <span>{rise("Кожна усмішка —")}</span>{" "}
-            <span>{rise("окремий проєкт.", wordCount("Кожна усмішка —"))}</span>
+            <span className="ttl-accent">{rise("окремий проєкт.", wordCount("Кожна усмішка —"))}</span>
           </h2>
           <div className="ismile__lead">
             <p>

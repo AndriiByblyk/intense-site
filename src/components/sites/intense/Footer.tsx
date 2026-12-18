@@ -35,7 +35,7 @@ export function Footer() {
             </div>
             <h2 className="ifoot__title" data-reveal>
               {/* 2 Dec 2026 (user): one heading on all devices */}
-              {rise("Чекаємо вас у")} <span className="ifoot__nb">{rise("нашому просторі", 3)}</span>
+              {rise("Чекаємо вас у")} <span className="ifoot__nb ttl-accent">{rise("нашому просторі", 3)}</span>
             </h2>
             <p className="ifoot__lead">
               Запишіться заздалегідь — і лікар матиме час саме для вас: огляд, сканування та зрозумілий план лікування
