@@ -41,19 +41,17 @@ export function HeroMessengers() {
               <a
                 className="hmsg__item"
                 href={c.href}
+                aria-label={c.label}
+                title={c.label}
                 {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                <span className="hmsg__label">{c.label}</span>
-                <span className="hmsg__ico">
+                <span className="hmsg__ico" data-brand={c.id}>
                   <ContactIcon id={c.id} />
                 </span>
               </a>
             ) : (
-              <span className="hmsg__item is-todo" title={`${c.label} — незабаром`}>
-                <span className="hmsg__label">
-                  {c.label} <small>незабаром</small>
-                </span>
-                <span className="hmsg__ico">
+              <span className="hmsg__item is-todo" aria-label={`${c.label} — незабаром`} title={`${c.label} — незабаром`}>
+                <span className="hmsg__ico" data-brand={c.id}>
                   <ContactIcon id={c.id} />
                 </span>
               </span>

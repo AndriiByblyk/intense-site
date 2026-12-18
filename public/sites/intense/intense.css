@@ -3167,3 +3167,20 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
    their box — the word is 8.68em wide — instead of being spread apart */
 .ifoot__mark, .bb__cover-logo, .bbm-foot { container-type: inline-size; }
 .ifoot__mark .ilogo, .bb__cover-logo .ilogo, .bbm-foot .ilogo { font-size: calc(100cqi / 8.68) !important; width: auto !important; justify-content: flex-start !important; }
+
+/* Hero messengers: brand-coloured round buttons with white logos, like Hereta Dental. */
+.hmsg__ico[data-brand="telegram"] { background: #29a9eb; border-color: #29a9eb; color: #fff; }
+.hmsg__ico[data-brand="viber"] { background: #7360f2; border-color: #7360f2; color: #fff; }
+.hmsg__ico[data-brand="whatsapp"] { background: #25d366; border-color: #25d366; color: #fff; }
+.hmsg__ico svg { width: 24px; height: 24px; }
+@media (hover: hover) {
+  a.hmsg__item:hover .hmsg__ico[data-brand="telegram"] { background: #1e93d0; border-color: #1e93d0; color: #fff; }
+  a.hmsg__item:hover .hmsg__ico[data-brand="viber"] { background: #5b49d6; border-color: #5b49d6; color: #fff; }
+  a.hmsg__item:hover .hmsg__ico[data-brand="whatsapp"] { background: #1ebe5b; border-color: #1ebe5b; color: #fff; }
+}
+
+/* Instagram: brand gradient. */
+.hmsg__ico[data-brand="instagram"] { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); border-color: transparent; color: #fff; }
+@media (hover: hover) { a.hmsg__item:hover .hmsg__ico[data-brand="instagram"] { filter: brightness(1.1); background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); border-color: transparent; color: #fff; } }
+.hmsg__ico[data-brand="phone"] { background: #34c759; border-color: #34c759; color: #fff; }
+@media (hover: hover) { a.hmsg__item:hover .hmsg__ico[data-brand="phone"] { background: #2bb04e; border-color: #2bb04e; color: #fff; } }
