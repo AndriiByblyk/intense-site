@@ -99,7 +99,7 @@ export function Reviews() {
           </div>
           <div className="rvm__titles">
             <h2 className="rvm__title" data-reveal>
-              За кожною усмішкою{"\u00a0"}— <em className="ttl-accent">своя історія</em>
+              За кожною усмішкою{"\u00a0"}— <em>своя історія</em>
             </h2>
             <div className="rvm__sub" data-reveal>
               <p>Комфорт. Довіра. Результат. Саме про це розповідають наші пацієнти.</p>

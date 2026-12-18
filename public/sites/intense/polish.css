@@ -222,7 +222,8 @@
   font-family: var(--bk-serif); font-style: italic; font-weight: 400;
   font-size: 1.1em; letter-spacing: -0.005em; color: var(--accent-dark);
 }
-.rvm__title .ttl-accent, .rvm--light .rvm__title em.ttl-accent { color: var(--bk-gold); }
+/* reviews title: "своя історія" stays in the title font (user, 18 Dec), bronze colour only */
+.rvm--light .rvm__title em { color: var(--bk-gold); }
 /* italics lean out of the word masks of the rise() animation */
 .ttl-accent .rw, .bk__title em .rw { padding-right: 0.12em; margin-right: -0.12em; }
 
