@@ -115,15 +115,6 @@ html[data-season="ny"] .bk .bk__card {
   box-shadow: 0 0 0 4px rgba(184, 164, 108, 0.24);
 }
 
-/* select chevron, centred on the 58px box */
-.bk__form .bk__field--select::after,
-.wbk__panel .bk__field--select::after {
-  top: auto !important; bottom: 26px !important; right: 22px;
-  border-color: var(--bk-gold);
-}
-.bk__form .bk__field--select.is-error::after,
-.wbk__panel .bk__field--select.is-error::after { bottom: 59px !important; }
-
 /* errors */
 .bk__form .bk__field.is-error :is(input, select) { border-color: var(--bk-err); box-shadow: 0 0 0 4px rgba(168, 68, 47, 0.12); }
 .bk__form .bk__field.is-error label { color: var(--bk-err); opacity: 1; }
@@ -193,31 +184,57 @@ html[data-season="ny"] .bk .bk__card {
   .win--booking .wbk__panel { padding: 24px 30px 26px; }
   .wbk__panel .bk__form { gap: 12px !important; }
   .wbk__panel .bk__form .bk__field :is(input, select) { height: 52px; }
-  .wbk__panel .bk__field--select::after { bottom: 23px !important; }
 }
 
-/* ── phones ─────────────────────────────────────────────────────────── */
+/* ── phones ─────────────────────────────────────────────────────────────
+   Fluid by screen HEIGHT (dvh = the visible area, browser bars excluded), so
+   the booking window fits one screen on every phone from iPhone SE with the
+   Safari bar up to Pro Max: title, phone, 4 fields and the button. Extras
+   drop out when the screen is short (lead < 760px, phone < 620px). If
+   errors make it taller, the body scrolls instead of cutting the title. */
 @media (max-width: 899px) {
-  .win .wbk__title { font-size: clamp(44px, 12vw, 56px) !important; line-height: 0.95 !important; }
-  .win--booking .wbk__tel dd { font-size: 26px; }
+  .win.win--booking { --fh: clamp(44px, 6.4dvh, 56px); }
+  .win--booking .win__bar { min-height: clamp(56px, 8dvh, 72px); padding-top: 10px; padding-bottom: 10px; }
+  .win--booking .win__body { overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .win--booking .wbk {
+    display: flex; flex-direction: column; justify-content: space-between;
+    gap: clamp(14px, 2.6dvh, 28px); min-height: 100%; padding-top: clamp(4px, 1.5dvh, 16px);
+  }
+  .win .wbk__title { font-size: clamp(34px, 6.2dvh, 54px) !important; line-height: 0.95 !important; }
+  .win .wbk__lead { margin-top: clamp(8px, 1.6dvh, 16px); font-size: 15px !important; line-height: 1.5 !important; }
+  .win--booking .wbk__facts { grid-template-columns: 1fr; gap: 0; margin-top: clamp(12px, 2.2dvh, 22px); }
+  .win--booking .wbk__addr { display: none; }
+  .win--booking .wbk__facts > div { padding-top: clamp(8px, 1.4dvh, 12px); }
+  .win--booking .wbk__tel dd { margin-top: 4px; font-size: clamp(22px, 3.3dvh, 30px); white-space: nowrap; }
+
+  .wbk__panel .bk__form { gap: clamp(8px, 1.5dvh, 14px) !important; }
+  .wbk__panel .bk__form .bk__field { gap: clamp(4px, 0.8dvh, 8px) !important; }
+  .wbk__panel .bk__form .bk__field label { font-size: 13px !important; }
+  .wbk__panel .bk__form .bk__field :is(input, select) { height: var(--fh); font-size: 16px !important; }
+  .wbk__panel .bk__form .bk__submit { margin-top: clamp(4px, 1dvh, 10px) !important; min-height: clamp(48px, 6.8dvh, 60px) !important; }
 }
+/* these two win over the older steps in win.css (lead < 780px, phone < 680px) */
+@media (max-width: 899px) and (min-height: 760px) { .win .wbk__lead { display: block; } }
+@media (max-width: 899px) and (min-height: 620px) { .win--booking .wbk__facts { display: grid; } }
+@media (max-width: 899px) and (max-height: 759px) { .win .wbk__lead { display: none; } }
+@media (max-width: 899px) and (max-height: 619px) { .win--booking .wbk__facts { display: none; } }
+
+/* the card before the footer on phones */
 @media (max-width: 767px) {
-  .bk__title { font-size: clamp(46px, 13vw, 58px) !important; }
+  .bk__title { font-size: clamp(44px, 12.5vw, 56px) !important; }
   .bk__lead { font-size: 16px !important; }
-  .bk__call { margin-top: 24px; min-width: 0; width: 100%; }
-  .bk__call-num { font-size: 28px; }
-  .bk__form, .wbk__panel .bk__form { gap: 14px !important; }
-  .bk__form .bk__field :is(input, select) { height: 54px; font-size: 16px !important; }
-  .bk__form .bk__field--select::after, .wbk__panel .bk__field--select::after { bottom: 24px !important; }
-  .bk__form .bk__field--select.is-error::after, .wbk__panel .bk__field--select.is-error::after { bottom: 57px !important; }
-  .bk__form .bk__submit { min-height: 58px !important; }
+  .bk__call { margin-top: 22px; min-width: 0; width: 100%; }
+  .bk__call-num { font-size: 28px; white-space: nowrap; }
+  .bk__card .bk__form { gap: 12px !important; }
+  .bk__card .bk__form .bk__field { gap: 6px !important; }
+  .bk__card .bk__form .bk__field :is(input, select) { height: 52px; font-size: 16px !important; }
+  .bk__card .bk__form .bk__submit { min-height: 56px !important; }
 }
-/* short phones: the window keeps title + form on one screen */
-@media (max-width: 899px) and (max-height: 780px) {
-  .win .wbk__title { font-size: 42px !important; }
-  .wbk__panel .bk__form { gap: 10px !important; }
-  .wbk__panel .bk__form .bk__field { gap: 5px !important; }
-  .wbk__panel .bk__form .bk__field :is(input, select) { height: 48px; }
-  .wbk__panel .bk__field--select::after { bottom: 21px !important; }
-  .wbk__panel .bk__form .bk__submit { min-height: 54px !important; }
+
+/* select arrow drawn in the field itself: always centred, whatever the
+   field height or an error line below it */
+.bk__form .bk__field--select::after, .wbk__panel .bk__field--select::after { display: none !important; }
+.bk__form .bk__field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 5.25 7 9.25l4-4' stroke='%238a7240' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 18px center; background-size: 14px;
 }
