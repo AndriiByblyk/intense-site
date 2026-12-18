@@ -222,8 +222,9 @@
   font-family: var(--bk-serif); font-style: italic; font-weight: 400;
   font-size: 1.1em; letter-spacing: -0.005em; color: var(--accent-dark);
 }
-/* reviews title: "своя історія" stays in the title font (user, 18 Dec), bronze colour only */
-.rvm--light .rvm__title em { color: var(--bk-gold); }
+/* reviews title on the light ground: the serif accent in bronze-gold */
+.rvm__title .ttl-accent, .rvm--light .rvm__title em.ttl-accent { color: var(--bk-gold); }
+.rvm__title em.ttl-accent { font-style: italic; } /* an older `.rvm__title em { font-style: normal }` outranked the class */
 /* italics lean out of the word masks of the rise() animation */
 .ttl-accent .rw, .bk__title em .rw { padding-right: 0.12em; margin-right: -0.12em; }
 
@@ -254,3 +255,39 @@
 .sw__word { white-space: nowrap; }
 .sw__c { display: inline; }
 @media (prefers-reduced-motion: reduce) { .sw__c { opacity: 1 !important; } }
+
+/* ── 5 · Smile gallery filter on phones (18 Dec 2026, user) ────────────
+   One even row that scrolls sideways instead of three ragged rows; no
+   counts (desktop keeps them); the edges fade so the next chip peeks in. */
+@media (max-width: 767px) {
+  .case-filter {
+    flex-wrap: nowrap; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-left: -16px; margin-right: -16px; padding: 4px 16px;
+    scroll-snap-type: x proximity; scroll-padding: 0 16px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+  }
+  .case-filter::-webkit-scrollbar { display: none; }
+  .case-filter__chip {
+    flex: none; scroll-snap-align: start;
+    min-height: 42px !important; padding: 0 18px !important; gap: 0;
+    font-size: 14px !important; font-weight: 500; white-space: nowrap;
+  }
+  .case-filter__chip.is-active { font-weight: 600; }
+  .case-filter__count { display: none !important; }
+}
+
+/* ── 6 · Service card titles in the serif (18 Dec 2026, user) ──────────
+   Same typeface as "окремий проєкт" / the price card, upright, in paper
+   white over the photos; a size up (Cormorant has a smaller x-height, so
+   42px reads like ~33px sans). Card stories one step larger too. */
+.services .svc .svc__title {
+  font-family: var(--bk-serif) !important; font-weight: 500 !important;
+  font-size: clamp(36px, 2.9vw, 42px) !important; line-height: 1 !important; letter-spacing: -0.01em !important;
+  text-wrap: balance; max-width: none !important; /* 14ch of the sans was too narrow for the serif */
+}
+.services .svc .svc__desc { font-size: 18px !important; line-height: 1.5 !important; }
+@media (max-width: 767px) {
+  .services .svc .svc__title { font-size: 34px !important; }
+  .services .svc .svc__desc { font-size: 17px !important; }
+}
