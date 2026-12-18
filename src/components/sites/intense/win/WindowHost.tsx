@@ -146,10 +146,12 @@ function BookingBody({ st }: { st: Extract<WinState, { kind: "booking" }> }) {
   return (
     <div className="wbk">
       <div className="wbk__intro">
-        <h2 className="win__title wbk__title">Скажіть зручний час для&nbsp;візиту</h2>
-        <p className="win__lead wbk__lead">Залиште контакти — адміністратор передзвонить, узгодить дату й підбере лікаря під ваш запит.</p>
+        <h2 className="win__title wbk__title">
+          Запишіться <em>у&nbsp;зручний час</em>
+        </h2>
+        <p className="win__lead wbk__lead">Залиште ім’я та номер телефону — адміністратор передзвонить, узгодить дату й підбере лікаря під ваш запит.</p>
         <dl className="wbk__facts">
-          <div>
+          <div className="wbk__tel">
             <dt>Телефон</dt>
             <dd>
               <a href={`tel:${PHONE_E164}`}>{PHONE_LABEL}</a>

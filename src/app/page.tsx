@@ -104,6 +104,8 @@ export default function Home() {
       <link rel="stylesheet" href={v("/sites/intense/redesign.css")} precedence="redesign" />
       {/* every window: one frame and set of rules (7 Dec 2026) */}
       <link rel="stylesheet" href={v("/sites/intense/win.css")} precedence="windows" />
+      {/* booking block + booking window on a light ground (18 Dec 2026) */}
+      <link rel="stylesheet" href={v("/sites/intense/booking-light.css")} precedence="booking" />
       {IS_NY && <SeasonDefs />}
       <Header />
       <main>

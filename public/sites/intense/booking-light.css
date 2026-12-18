@@ -1,0 +1,223 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Booking on a light ground (18 Dec 2026)
+   The booking card before the footer and the booking window share one look:
+   warm ivory paper, a serif display title (Cormorant Garamond) with an
+   italic gold accent, dark readable labels, white boxed fields, an ink
+   submit button and the clinic phone set large. Loaded after win.css so it
+   wins over the dark rules in intense.css / redesign.css / win.css.
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --bk-paper: #f7f3eb;
+  --bk-paper-2: #eee7da;
+  --bk-ink: #17140e;
+  --bk-text: rgba(23, 20, 14, 0.74);
+  --bk-muted: rgba(23, 20, 14, 0.52);
+  --bk-line: rgba(23, 20, 14, 0.14);
+  --bk-gold: #8a7240;          /* gold that holds contrast on ivory */
+  --bk-err: #a8442f;
+  --bk-serif: var(--font-serif), "Cormorant Garamond", "Cormorant", Georgia, serif;
+}
+
+/* ── the card before the footer ─────────────────────────────────────── */
+.bk .bk__card,
+html[data-season="ny"] .bk .bk__card {
+  color: var(--bk-ink);
+  background:
+    radial-gradient(55% 70% at 100% 0%, rgba(216, 197, 142, 0.32), transparent 62%),
+    radial-gradient(50% 60% at 0% 100%, rgba(216, 197, 142, 0.16), transparent 65%),
+    linear-gradient(180deg, var(--bk-paper), var(--bk-paper-2)) !important;
+  border: 1px solid rgba(184, 164, 108, 0.5) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 60px 120px -50px rgba(0, 0, 0, 0.85) !important;
+}
+.bk .bk__card::after { display: none; }
+
+.bk__label { color: var(--bk-gold) !important; }
+.bk__mark i { background: var(--bk-gold); }
+
+/* title: serif, large, the second half in gold italic */
+.bk__title,
+.win .wbk__title {
+  font-family: var(--bk-serif) !important;
+  font-weight: 500 !important;
+  font-size: clamp(54px, 5.8vw, 100px) !important;
+  line-height: 0.94 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--bk-ink) !important;
+  max-width: none;
+  text-wrap: balance;
+}
+.bk__title em,
+.wbk__title em {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--bk-gold);
+}
+.bk__title em .rw > span { font-style: italic; }
+
+.bk__lead,
+.win .wbk__lead {
+  max-width: 38ch;
+  font-size: clamp(17px, 1.25vw, 19px) !important;
+  line-height: 1.6 !important;
+  color: var(--bk-text) !important;
+}
+
+/* phone: "Або зателефонуйте" + the number set large in the serif */
+.bk__call {
+  display: inline-grid; gap: 6px; justify-self: start; align-self: flex-start;
+  margin-top: 34px; padding-top: 18px; min-width: 260px;
+  border-top: 1px solid rgba(138, 114, 64, 0.45);
+  color: var(--bk-ink); text-decoration: none;
+}
+.bk__call-label { font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bk-muted); }
+.bk__call-num { font-family: var(--bk-serif); font-size: clamp(28px, 2.4vw, 36px); font-weight: 500; line-height: 1.1; letter-spacing: 0; transition: color 0.3s; }
+@media (hover: hover) { .bk__call:hover .bk__call-num { color: var(--bk-gold); } }
+.bk__call:focus-visible { outline: 2px solid var(--bk-gold); outline-offset: 6px; border-radius: 4px; }
+
+/* ── fields (block + window) ────────────────────────────────────────── */
+.bk__form,
+.wbk__panel .bk__form { display: grid; gap: 16px !important; }
+
+.bk__form .bk__field {
+  gap: 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.bk__form .bk__field::before { display: none; }
+.bk__form .bk__field label {
+  font-size: 13.5px !important; font-weight: 600; line-height: 1.2 !important;
+  letter-spacing: 0.01em; text-transform: none;
+  color: var(--bk-ink); opacity: 0.86;
+}
+.bk__form .bk__field:focus-within label { color: var(--bk-gold); opacity: 1; }
+
+.bk__form .bk__field input,
+.bk__form .bk__field select {
+  height: 58px; min-height: 0;
+  padding: 0 18px !important;
+  border: 1px solid var(--bk-line); border-radius: 14px;
+  background: #fff;
+  font: 500 17px/1.3 var(--font-manrope), "Manrope", sans-serif !important;
+  color: var(--bk-ink);
+  box-shadow: 0 1px 2px rgba(23, 20, 14, 0.04);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.bk__form .bk__field select { padding-right: 46px !important; }
+.bk__form .bk__field input::placeholder { color: rgba(23, 20, 14, 0.36); font-weight: 400; }
+.bk__form .bk__field select:invalid,
+.bk__form .bk__field select:has(option[value=""]:checked) { color: rgba(23, 20, 14, 0.4); font-weight: 400; }
+.bk__form .bk__field select option { color: var(--bk-ink); background: #fff; }
+@media (hover: hover) { .bk__form .bk__field :is(input, select):hover { border-color: rgba(23, 20, 14, 0.28); } }
+.bk__form .bk__field :is(input, select):focus {
+  border-color: var(--bk-gold);
+  box-shadow: 0 0 0 4px rgba(184, 164, 108, 0.24);
+}
+
+/* select chevron, centred on the 58px box */
+.bk__form .bk__field--select::after,
+.wbk__panel .bk__field--select::after {
+  top: auto !important; bottom: 26px !important; right: 22px;
+  border-color: var(--bk-gold);
+}
+.bk__form .bk__field--select.is-error::after,
+.wbk__panel .bk__field--select.is-error::after { bottom: 59px !important; }
+
+/* errors */
+.bk__form .bk__field.is-error :is(input, select) { border-color: var(--bk-err); box-shadow: 0 0 0 4px rgba(168, 68, 47, 0.12); }
+.bk__form .bk__field.is-error label { color: var(--bk-err); opacity: 1; }
+.bk__form .bk__err, .bk__fail { font-size: 13px !important; font-weight: 500; color: var(--bk-err); }
+
+/* submit: ink pill, gold arrow */
+.bk__form .bk__submit {
+  margin-top: 10px !important; min-height: 62px !important;
+  background: var(--bk-ink); color: var(--bk-paper);
+  font: 600 16px/1 var(--font-manrope), "Manrope", sans-serif;
+  letter-spacing: 0.01em;
+  box-shadow: 0 18px 40px -18px rgba(23, 20, 14, 0.6);
+}
+.bk__form .bk__submit .bk__submit-arrow { color: #d8c58e; }
+@media (hover: hover) { .bk__form .bk__submit:hover { background: #2b261c; } }
+.bk__form .bk__submit:focus-visible { outline: 2px solid var(--bk-gold); outline-offset: 3px; }
+.bk__form .bk__submit::after { background: linear-gradient(105deg, transparent 30%, rgba(216, 197, 142, 0.35) 50%, transparent 70%); }
+
+/* thank-you state */
+.bk__done-icon { border-color: var(--bk-gold) !important; color: var(--bk-gold) !important; }
+.bk__done-title { font-family: var(--bk-serif); font-size: clamp(32px, 2.8vw, 42px) !important; font-weight: 500 !important; letter-spacing: -0.01em !important; color: var(--bk-ink) !important; }
+.bk__done-text { color: var(--bk-text) !important; }
+.bk__again { color: var(--bk-ink) !important; border-bottom-color: rgba(23, 20, 14, 0.3) !important; }
+.bk__again:hover { color: var(--bk-gold) !important; border-bottom-color: var(--bk-gold) !important; }
+
+/* ── the booking window ─────────────────────────────────────────────── */
+.win.win--booking {
+  --line: rgba(23, 20, 14, 0.12);
+  --muted: var(--bk-muted);
+  color: var(--bk-ink);
+  background:
+    radial-gradient(55% 45% at 88% 0%, rgba(216, 197, 142, 0.4), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgba(216, 197, 142, 0.2), transparent 70%),
+    linear-gradient(180deg, var(--bk-paper), var(--bk-paper-2));
+}
+.win.win--booking::backdrop { background: var(--bk-paper-2); }
+.win.win--booking::before {
+  background-image: linear-gradient(rgba(23, 20, 14, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 20, 14, 0.045) 1px, transparent 1px);
+}
+.win--booking .ilogo { color: var(--bk-ink); }
+.win--booking .ilogo__e i { background: var(--bk-gold); }
+.win--booking .win__ghost { opacity: 0.045; }
+.win--booking .win__kicker { color: var(--bk-gold); }
+.win--booking .win__close { border-color: rgba(23, 20, 14, 0.18); background: rgba(255, 255, 255, 0.55); color: var(--bk-ink); }
+@media (hover: hover) { .win--booking .win__close:hover { border-color: var(--bk-gold); background: #fff; } }
+.win--booking .win__close:focus-visible { outline: 2px solid var(--bk-gold); outline-offset: 3px; }
+
+.win--booking .wbk__facts > div { border-top-color: rgba(138, 114, 64, 0.45); }
+.win--booking .wbk__facts dt { color: var(--bk-muted); }
+.win--booking .wbk__facts dd { color: var(--bk-ink); }
+.win--booking .wbk__tel dd { font-family: var(--bk-serif); font-size: clamp(26px, 2.2vw, 34px); font-weight: 500; line-height: 1.1; }
+.win--booking .wbk__tel a { font: inherit; letter-spacing: 0; }
+.win--booking .wbk__facts a:hover { color: var(--bk-gold); }
+/* the serif's default old-style figures make a phone number look small */
+.bk__call-num, .win--booking .wbk__tel dd { font-variant-numeric: lining-nums; }
+
+@media (min-width: 900px) {
+  .win--booking .wbk__panel {
+    padding: 34px 36px 36px;
+    border: 1px solid rgba(184, 164, 108, 0.4);
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: inset 0 1px 0 #fff, 0 50px 100px -50px rgba(80, 60, 25, 0.35);
+  }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .win .wbk__title { font-size: clamp(48px, 4.8vw, 76px) !important; }
+  .win--booking .wbk__panel { padding: 24px 30px 26px; }
+  .wbk__panel .bk__form { gap: 12px !important; }
+  .wbk__panel .bk__form .bk__field :is(input, select) { height: 52px; }
+  .wbk__panel .bk__field--select::after { bottom: 23px !important; }
+}
+
+/* ── phones ─────────────────────────────────────────────────────────── */
+@media (max-width: 899px) {
+  .win .wbk__title { font-size: clamp(44px, 12vw, 56px) !important; line-height: 0.95 !important; }
+  .win--booking .wbk__tel dd { font-size: 26px; }
+}
+@media (max-width: 767px) {
+  .bk__title { font-size: clamp(46px, 13vw, 58px) !important; }
+  .bk__lead { font-size: 16px !important; }
+  .bk__call { margin-top: 24px; min-width: 0; width: 100%; }
+  .bk__call-num { font-size: 28px; }
+  .bk__form, .wbk__panel .bk__form { gap: 14px !important; }
+  .bk__form .bk__field :is(input, select) { height: 54px; font-size: 16px !important; }
+  .bk__form .bk__field--select::after, .wbk__panel .bk__field--select::after { bottom: 24px !important; }
+  .bk__form .bk__field--select.is-error::after, .wbk__panel .bk__field--select.is-error::after { bottom: 57px !important; }
+  .bk__form .bk__submit { min-height: 58px !important; }
+}
+/* short phones: the window keeps title + form on one screen */
+@media (max-width: 899px) and (max-height: 780px) {
+  .win .wbk__title { font-size: 42px !important; }
+  .wbk__panel .bk__form { gap: 10px !important; }
+  .wbk__panel .bk__form .bk__field { gap: 5px !important; }
+  .wbk__panel .bk__form .bk__field :is(input, select) { height: 48px; }
+  .wbk__panel .bk__field--select::after { bottom: 21px !important; }
+  .wbk__panel .bk__form .bk__submit { min-height: 54px !important; }
+}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { SITE_URL } from "./site";
 import { IS_NY } from "@/components/sites/intense/edition";
 
@@ -7,6 +7,15 @@ const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-manrope",
+  display: "swap",
+});
+
+// Display serif for the booking titles (light booking skin, 18 Dec 2026).
+const serif = Cormorant_Garamond({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -19,7 +28,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="uk" className={manrope.variable} {...(IS_NY ? { "data-season": "ny" } : {})}>
+    <html lang="uk" className={`${manrope.variable} ${serif.variable}`} {...(IS_NY ? { "data-season": "ny" } : {})}>
       <body className="home page">{children}</body>
     </html>
   );
