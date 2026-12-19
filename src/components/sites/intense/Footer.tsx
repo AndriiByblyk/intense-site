@@ -136,12 +136,12 @@ export function Footer() {
               {CONTACTS.map((c) => (
                 <li key={c.id}>
                   {c.href ? (
-                    <a className="ifoot__icon" href={c.href} aria-label={c.label} title={c.label} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                    <a className="ifoot__icon" data-brand={c.id} href={c.href} aria-label={c.label} title={c.label} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                       <ContactIcon id={c.id} />
                     </a>
                   ) : (
                     // no number / address from the clinic yet: shown, but not a link
-                    <span className="ifoot__icon is-todo" aria-label={`${c.label} — незабаром`} title={`${c.label} — незабаром`}>
+                    <span className="ifoot__icon is-todo" data-brand={c.id} aria-label={`${c.label} — незабаром`} title={`${c.label} — незабаром`}>
                       <ContactIcon id={c.id} />
                     </span>
                   )}

@@ -329,8 +329,8 @@ html.mo-ready [data-reveal]:not(.is-in) .rw > span { transform: none; }
   /* pills: champagne edge on hover */
   .svc-nav button:hover, .case-filter button:hover { border-color: rgba(220, 203, 152, 0.5) !important; color: var(--paper); }
   /* footer columns' links: a gold underline draws from the left */
-  .ifoot__col a:not(.ifoot__social) { background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out), color 0.3s; }
-  .ifoot__col a:not(.ifoot__social):hover { background-size: 100% 1px; color: var(--paper); }
+  .ifoot__col a:not(.ifoot__social):not(.ifoot__icon) { background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out), color 0.3s; }
+  .ifoot__col a:not(.ifoot__social):not(.ifoot__icon):hover { background-size: 100% 1px; color: var(--paper); }
   /* about cards: the number fills with the gold gradient */
   .abx__card:hover .abx__num { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-stroke-color: transparent !important; }
 }
